@@ -1,10 +1,10 @@
-/* AI 팀 작업 보드 — 오프라인 캐시 서비스워커
+/* AI 팀 작업 보드 v1.6 — 오프라인 캐시 서비스워커
    앱은 단일 HTML 파일이라 화면 전체(HTML·CSS·JS·로고)가 캐시 하나로 열린다.
    구글 시트(script.google.com) 같은 바깥 주소 요청은 가로채지도 캐시하지도 않는다.
    같은 주소의 다른 앱(예: 다른 폴더)도 건드리지 않는다. */
 'use strict';
 
-const CACHE = 'ai-team-board-v1.5';
+const CACHE = 'ai-team-board-v1.6';
 const CACHE_PREFIX = 'ai-team-board-';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 

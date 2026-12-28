@@ -195,6 +195,72 @@ a{color:#8ec0ff}
 .chip:hover{border-color:#37465c;color:#d9e3f0}
 .chip.active{background:color-mix(in srgb,var(--c,#7cb3ff) 16%,#101720);border-color:color-mix(in srgb,var(--c,#7cb3ff) 48%,#1a2432);color:var(--c,#e8f0fb)}
 
+/* ---------- v1.6 접속 현황 (AI 팀원 1시간 출석 체크) ---------- */
+.checkin-strip{
+  margin:0 0 10px;padding:9px 10px 8px;border-radius:14px;
+  border:1px solid #222c3a;background:linear-gradient(180deg,#121821,#0d1218);
+}
+.checkin-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 2px 7px}
+.checkin-title{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#dbe5f2;letter-spacing:-.01em}
+button.checkin-title{background:none;border:0;padding:0;cursor:pointer;min-height:32px;font-family:inherit}
+button.checkin-title:hover{color:#ffffff}
+.checkin-title .ic{opacity:.85}
+.checkin-sum{font-size:11.5px;color:#8d9bb0;font-weight:600;white-space:nowrap}
+.checkin-more{margin-left:auto;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 10px;border-radius:9px;border:1px solid #273346;background:#111722;color:#a9b8cc;font-size:11.5px;font-weight:700;white-space:nowrap}
+.checkin-more:hover{border-color:#3d4f69;color:#e8f0fb}
+.checkin-row{display:flex;gap:6px;min-width:0;max-width:100%;overflow-x:auto;padding:1px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.checkin-row::-webkit-scrollbar{display:none}
+.checkin-chip{
+  flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px;border-radius:10px;
+  border:1px solid #222d3d;background:#0e131a;color:#b9c6d8;
+  font-size:12.5px;font-weight:700;white-space:nowrap;
+}
+.checkin-chip:hover{border-color:#3a4a62;color:#eef3fa}
+.checkin-chip .ck-name{font-weight:800;color:#e6edf7}
+.checkin-chip .ck-dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--ck,#7d8a9d)}
+.checkin-chip .ck-st{font-size:11.5px;font-weight:800;color:var(--ck,#91a0b4)}
+.checkin-chip .ck-time{font-size:11px;font-weight:600;color:#7f8da2;font-variant-numeric:tabular-nums}
+.checkin-chip .ck-src{font-size:10.5px;font-weight:700;color:#8291a6;padding:1px 5px;border-radius:6px;background:#161e2a;border:1px solid #253143}
+.checkin-chip.st-ok{--ck:#45d69a}
+.checkin-chip.st-ok .ck-dot{box-shadow:0 0 7px rgba(69,214,154,.65)}
+.checkin-chip.st-warn{--ck:#ffc857}
+.checkin-chip.st-warn .ck-dot{box-shadow:0 0 7px rgba(255,200,87,.55)}
+.checkin-chip.st-off{--ck:#ff7b7b}
+.checkin-chip.st-off .ck-dot{box-shadow:0 0 7px rgba(255,123,123,.6)}
+.checkin-chip.st-night{--ck:#8f9bb0;background:#0d1117;border-color:#232c3a;color:#9aa6b8}
+.checkin-chip.st-night .ck-name{color:#c6d0de}
+.checkin-chip.st-night .ck-st{color:#8f9bb0}
+@media (max-width:520px){
+  .checkin-chip{height:44px}
+  .checkin-more{min-height:44px}
+  .checkin-strip{padding:8px 8px 7px}
+}
+/* ---------- v1.6 저장 중 표시 (낙관적 화면) ---------- */
+.pending-mark{
+  display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;
+  font-size:10.5px;font-weight:700;color:#9fb0c7;background:#18202b;border:1px dashed #33435a;white-space:nowrap;
+}
+.chat-item.is-pending,.comment-item.is-pending{opacity:.86}
+/* ---------- v1.6 접속 기록 자세히 (모달) ---------- */
+.checkin-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.checkin-li{
+  display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:12px;
+  border:1px solid #222c3a;background:#10161f;
+}
+.checkin-li .ck-dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:6px;background:var(--ck,#7d8a9d);box-shadow:0 0 8px var(--ck,#7d8a9d)}
+.checkin-li.st-night .ck-dot{box-shadow:none}
+.checkin-li .cli-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.checkin-li .cli-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.checkin-li .cli-state{font-size:12px;font-weight:800;color:var(--ck,#91a0b4)}
+.checkin-li .cli-meta{font-size:12px;color:#93a2b7;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.checkin-li .cli-meta b{color:#dbe5f2;font-weight:700}
+.checkin-li .cli-note{margin-top:2px;font-size:12px;color:#b7c4d6;background:#161e2a;border:1px solid #253143;border-radius:8px;padding:5px 8px;word-break:keep-all;overflow-wrap:anywhere}
+.checkin-li.st-ok{--ck:#45d69a}
+.checkin-li.st-warn{--ck:#ffc857}
+.checkin-li.st-off{--ck:#ff7b7b}
+.checkin-li.st-night{--ck:#8f9bb0}
+.checkin-legend{margin:10px 0 0;font-size:11.5px;color:#7f8da2;line-height:1.55}
+
 .task-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 0 26px}
 @media (max-width:719px){.task-grid{grid-template-columns:minmax(0,1fr);gap:10px}}
 
@@ -709,6 +775,7 @@ select.input{
 <main class="wrap">
   <nav class="view-tabs" id="viewTabs" role="tablist" aria-label="화면 전환"></nav>
   <div id="boardView">
+    <section class="checkin-strip" id="checkinStrip" aria-label="AI 팀원 접속 현황"></section>
     <nav class="board-tabs" id="boardTabs" role="tablist" aria-label="진행 상태 탭"></nav>
     <nav class="tabs-row" id="memberTabs" aria-label="담당 탭"></nav>
     <div class="chips-row" id="statusChips" aria-label="상태 필터"></div>
@@ -759,7 +826,7 @@ select.input{
       </div>
     </div>
   </section>
-  <footer class="foot">AI 팀 작업 보드 v1.5 · © 2026 일마</footer>
+  <footer class="foot">AI 팀 작업 보드 v1.6 · © 2026 일마</footer>
 </main>
 
 <!-- ================= 상세 ================= -->
@@ -927,6 +994,26 @@ select.input{
   </div>
 </div>
 
+<!-- ================= 접속 기록 자세히 (v1.6) ================= -->
+<div class="overlay" id="checkinsOverlay" role="dialog" aria-modal="true" aria-labelledby="checkinsTitle">
+  <div class="sheet modal-sheet">
+    <header class="sheet-head">
+      <div class="d-top">
+        <h2 id="checkinsTitle">AI 팀원 접속 현황</h2>
+        <span class="grow"></span>
+        <button type="button" class="icon-btn" data-close="checkinsOverlay" aria-label="닫기" title="닫기" id="icCheckinsClose"></button>
+      </div>
+    </header>
+    <div class="sheet-body form-body">
+      <ul class="checkin-list" id="checkinsList"></ul>
+      <p class="checkin-legend" id="checkinsLegend"></p>
+    </div>
+    <footer class="sheet-foot">
+      <button type="button" class="btn" data-close="checkinsOverlay">닫기</button>
+    </footer>
+  </div>
+</div>
+
 <!-- ================= 자체 다이얼로그 (alert / confirm / prompt) ================= -->
 <div class="overlay" id="dialogOverlay" role="alertdialog" aria-modal="true" aria-labelledby="dlgTitle">
   <div class="sheet dialog-sheet" id="dialogSheet">
@@ -980,7 +1067,7 @@ select.input{
      상수 · 기본값
      ========================================================= */
   var APP_ID = 'ai-team-board';
-  var APP_VERSION = 'v1.5';
+  var APP_VERSION = 'v1.6';
   var MEMBERS = ['민기', '일마', '몽실이', '미르', '데이몬'];
   var ASSIGNEES = ['일마', '몽실이', '미르', '데이몬'];
   var CATEGORIES = ['주간 만화', '쇼츠/영상', '블로그', '크몽/앱', '이모티콘', '네크로맨서', '기타'];
@@ -1056,9 +1143,12 @@ select.input{
     if (isNaN(t.getTime())) return null;
     return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate(), hh: pad2(t.getUTCHours()), mm: pad2(t.getUTCMinutes()), ss: pad2(t.getUTCSeconds()) };
   }
-  function nowIso() {
-    var p = kst(new Date());
+  function isoFromMs_(ms) {
+    var p = kst(new Date(ms));
     return p.y + '-' + pad2(p.m) + '-' + pad2(p.d) + 'T' + p.hh + ':' + p.mm + ':' + p.ss + '+09:00';
+  }
+  function nowIso() {
+    return isoFromMs_(Date.now());
   }
   function fmtAt(iso) {
     var p = kst(iso); if (!p) return '';
@@ -1405,7 +1495,14 @@ select.input{
     toastTimer: null,
     toastUndo: null,
     setMode: 'demo',
-    photoBusy: false
+    photoBusy: false,
+    checkins: [],
+    checkinFocus: '',
+    optimisticChat: {},
+    optimisticComments: {},
+    optimisticTasks: {},
+    optSeq: 0,
+    nowOverride: null
   };
 
   /* =========================================================
@@ -1609,6 +1706,7 @@ select.input{
     if (!tasks) { tasks = buildDemoTasks(); changed = true; }
     if (!chat) { chat = buildDemoChat(); changed = true; }
     state.tasks = tasks; state.chat = chat;
+    state.checkins = buildDemoCheckins();
     if (changed) saveDemoTasks();
   }
   function saveDemoTasks(tasks) {
@@ -1638,6 +1736,243 @@ select.input{
   function latestNo(t) { var v = latestVersion(t); return v ? (Number(v.no) || 1) : 0; }
 
   /* =========================================================
+     v1.6 낙관적 화면 — 서버 응답을 기다리지 않고 먼저 보여 주고, 실패하면 되돌린다
+     ========================================================= */
+  function newOptId_(kind) {
+    state.optSeq = (state.optSeq || 0) + 1;
+    return 'tmp_' + kind + '_' + state.optSeq;
+  }
+  function replaceChat_(item) {
+    var it = normalizeChat(item);
+    for (var i = 0; i < state.chat.length; i++) {
+      if (state.chat[i].id === it.id) { state.chat[i] = it; return it; }
+    }
+    state.chat.push(it);
+    return it;
+  }
+  function dropOptimisticChat_(tempId) {
+    delete state.optimisticChat[tempId];
+    state.chat = state.chat.filter(function (c) { return c.id !== tempId; });
+  }
+  function dropOptimisticComment_(tempId) {
+    delete state.optimisticComments[tempId];
+    for (var i = 0; i < state.tasks.length; i++) {
+      var cs = state.tasks[i].comments || [];
+      for (var j = cs.length - 1; j >= 0; j--) if (cs[j].id === tempId) cs.splice(j, 1);
+    }
+  }
+  function dropOptimisticTask_(taskId) {
+    delete state.optimisticTasks[taskId];
+  }
+  /* 배경 새로고침이 서버 목록으로 state 를 갈아끼워도 아직 저장 중인 낙관적 항목을 다시 얹는다 */
+  function reapplyOptimistic_() {
+    var k, i, j;
+    for (k in state.optimisticChat) {
+      var oc = state.optimisticChat[k].item;
+      var found = false;
+      for (i = 0; i < state.chat.length; i++) if (state.chat[i].id === oc.id) { found = true; break; }
+      if (!found) state.chat.push(normalizeChat(oc));
+    }
+    for (k in state.optimisticComments) {
+      var oe = state.optimisticComments[k];
+      var t = findTask(oe.taskId);
+      if (!t) continue;
+      var has = false;
+      for (j = 0; j < t.comments.length; j++) if (t.comments[j].id === oe.comment.id) { has = true; break; }
+      if (!has) t.comments.push(Object.assign({}, oe.comment));
+    }
+    for (k in state.optimisticTasks) {
+      var ot = state.optimisticTasks[k];
+      var tt = findTask(k);
+      if (!tt) continue;
+      if (ot.status !== undefined) tt.status = ot.status;
+      if (ot.prevStatus !== undefined) tt.prevStatus = ot.prevStatus;
+      if (ot.approvedBy !== undefined) tt.approvedBy = ot.approvedBy;
+      if (ot.approvedAt !== undefined) tt.approvedAt = ot.approvedAt;
+      if (ot.updatedAt !== undefined) tt.updatedAt = ot.updatedAt;
+    }
+  }
+  /* 상태 변경(최종승인·승인 취소 포함)을 먼저 화면에 반영하고, 되돌릴 값(스냅숏)을 돌려준다 */
+  function beginOptimisticTask_(taskId, patch, tab, filter) {
+    var t = findTask(taskId); if (!t) return null;
+    var snap = { status: t.status, updatedAt: t.updatedAt, prevStatus: t.prevStatus, approvedBy: t.approvedBy, approvedAt: t.approvedAt,
+      boardTab: state.boardTab, filterStatus: state.filterStatus };
+    state.optimisticTasks[taskId] = Object.assign({}, patch);
+    for (var k in patch) t[k] = patch[k];
+    if (tab) state.boardTab = tab;
+    if (filter) state.filterStatus = filter;
+    state.pendingRender = false;
+    renderAll();
+    return snap;
+  }
+  function rollbackOptimisticTask_(taskId, snap) {
+    if (!snap) return;
+    dropOptimisticTask_(taskId);
+    var cur = findTask(taskId);
+    if (cur) {
+      cur.status = snap.status; cur.updatedAt = snap.updatedAt; cur.prevStatus = snap.prevStatus;
+      cur.approvedBy = snap.approvedBy; cur.approvedAt = snap.approvedAt;
+    }
+    state.boardTab = snap.boardTab; state.filterStatus = snap.filterStatus;
+    state.pendingRender = false;
+    renderAll();
+  }
+
+  /* =========================================================
+     v1.6 접속(출석) 현황 — 서버 list 의 checkins + 없으면 최근 활동으로 대신
+     ========================================================= */
+  var CHECKIN_AI = ['일마', '몽실이', '미르', '데이몬'];
+  var CHECKIN_ACTION_LABEL = {
+    list: '목록 확인', getAll: '목록 확인', ping: '연결 확인', checkin: '출석 체크',
+    createTask: '새 작업 등록', updateTask: '작업 수정', deleteTask: '작업 삭제',
+    addVersion: '새 버전 올림', editVersion: '버전 수정', deleteVersion: '버전 삭제',
+    addComment: '의견 남김', editComment: '의견 수정', deleteComment: '의견 삭제',
+    setStatus: '상태 변경', approve: '최종승인', addChat: '대화방 글', updateChat: '대화 수정',
+    deleteChat: '대화 삭제', uploadImage: '사진 올리기'
+  };
+  function normalizeCheckin(c) {
+    var o = Object.assign({ name: '', lastSeenAt: '', lastAction: '', note: '', count: 0 }, c || {});
+    o.count = Number(o.count) || 0;
+    return o;
+  }
+  function buildDemoCheckins() {
+    var now = Date.now();
+    return [
+      { name: '민기', lastSeenAt: isoFromMs_(now - 8 * 60000), lastAction: 'list', note: '', count: 42 },
+      { name: '일마', lastSeenAt: isoFromMs_(now - 14 * 60000), lastAction: 'addComment', note: '', count: 37 },
+      { name: '몽실이', lastSeenAt: isoFromMs_(now - 38 * 60000), lastAction: 'addVersion', note: '', count: 21 },
+      { name: '미르', lastSeenAt: isoFromMs_(now - 115 * 60000), lastAction: 'list', note: '', count: 16 },
+      { name: '데이몬', lastSeenAt: isoFromMs_(now - 320 * 60000), lastAction: 'list', note: '', count: 9 }
+    ];
+  }
+  function nowMs_() { return state.nowOverride ? state.nowOverride : Date.now(); }
+  /* KST 기준: 70분 이내 최근 접속(초록) · 70분~3시간 지연(노랑) · 3시간 초과/기록 없음 미접속(빨강)
+     · 00:00~05:00 은 야간 휴식(달·회색)으로 표시한다 (최근 접속은 초록 그대로) */
+  function checkinStateOf_(iso) {
+    var now = nowMs_();
+    var kp = kst(new Date(now));
+    var night = !!kp && Number(kp.hh) >= 0 && Number(kp.hh) < 5;
+    if (!iso) {
+      return night ? { key: 'night', label: '야간 휴식', cls: 'st-night', diffMin: null }
+                   : { key: 'off', label: '미접속', cls: 'st-off', diffMin: null };
+    }
+    var ts = Date.parse(iso);
+    if (isNaN(ts)) return { key: 'off', label: '미접속', cls: 'st-off', diffMin: null };
+    var diffMin = Math.max(0, (now - ts) / 60000);
+    if (diffMin <= 70) return { key: 'ok', label: '최근 접속', cls: 'st-ok', diffMin: diffMin };
+    if (night) return { key: 'night', label: '야간 휴식', cls: 'st-night', diffMin: diffMin };
+    if (diffMin <= 180) return { key: 'warn', label: '지연', cls: 'st-warn', diffMin: diffMin };
+    return { key: 'off', label: '미접속', cls: 'st-off', diffMin: diffMin };
+  }
+  function lastActivityFor_(name) {
+    var best = null;
+    function consider(iso, action) {
+      if (!iso) return;
+      var ts = Date.parse(iso);
+      if (isNaN(ts)) return;
+      if (!best || ts > best.ms) best = { ms: ts, at: iso, action: action };
+    }
+    state.tasks.forEach(function (t) {
+      if (t.createdBy === name) consider(t.createdAt, 'createTask');
+      (t.versions || []).forEach(function (v) { if (v.by === name) consider(v.at, 'addVersion'); });
+      (t.comments || []).forEach(function (c) { if (c.by === name) consider(c.at, 'addComment'); });
+    });
+    state.chat.forEach(function (c) { if (c.author === name) consider(c.createdAt, 'addChat'); });
+    return best;
+  }
+  function checkinMembers_() {
+    var inData = {};
+    (state.checkins || []).forEach(function (c) { if (c && c.name) inData[c.name] = c; });
+    var names = CHECKIN_AI.slice();
+    if (inData['민기']) names.unshift('민기');
+    return names.map(function (name) {
+      var row = inData[name] || null;
+      var source = row ? 'checkin' : 'activity';
+      var at = row ? row.lastSeenAt : '';
+      var action = row ? row.lastAction : '';
+      var count = row ? row.count : 0;
+      var note = row ? row.note : '';
+      if (!row) {
+        var act = lastActivityFor_(name);
+        if (act) { at = act.at; action = act.action; } else { source = 'none'; }
+      }
+      return { name: name, row: row, source: source, at: at, action: action, count: count, note: note, state: checkinStateOf_(at) };
+    });
+  }
+  function checkinActionLabel_(a) { return CHECKIN_ACTION_LABEL[a] || a || ''; }
+  function checkinTimeShort_(iso) {
+    var p = kst(iso); if (!p) return '기록 없음';
+    var n = kst(new Date(nowMs_()));
+    var dayDiff = Math.round((Date.UTC(n.y, n.m - 1, n.d) - Date.UTC(p.y, p.m - 1, p.d)) / 86400000);
+    if (dayDiff === 0) return p.hh + ':' + p.mm;
+    if (dayDiff === 1) return '어제 ' + p.hh + ':' + p.mm;
+    return p.m + '/' + p.d + ' ' + p.hh + ':' + p.mm;
+  }
+  function checkinTimeFull_(iso) {
+    var p = kst(iso); if (!p) return '기록 없음';
+    return p.y + '-' + pad2(p.m) + '-' + pad2(p.d) + ' ' + p.hh + ':' + p.mm + ':' + p.ss + ' KST';
+  }
+  function renderCheckinStrip() {
+    var box = $('#checkinStrip'); if (!box) return;
+    var list = checkinMembers_();
+    var counts = { ok: 0, warn: 0, off: 0, night: 0 };
+    list.forEach(function (m) { counts[m.state.key] = (counts[m.state.key] || 0) + 1; });
+    var sumParts = [];
+    if (counts.ok) sumParts.push('최근 ' + counts.ok);
+    if (counts.warn) sumParts.push('지연 ' + counts.warn);
+    if (counts.off) sumParts.push('미접속 ' + counts.off);
+    if (counts.night) sumParts.push('야간 휴식 ' + counts.night);
+    var chips = list.map(function (m) {
+      var stt = m.state;
+      var timeTxt = m.at ? checkinTimeShort_(m.at) : '기록 없음';
+      return '<button type="button" class="checkin-chip ' + stt.cls + '" data-checkins="open" data-member="' + esc(m.name) + '" aria-label="' + esc(m.name + ' ' + stt.label + ' ' + timeTxt) + '">' +
+        '<i class="ck-dot"></i>' +
+        '<span class="ck-name">' + esc(m.name) + '</span>' +
+        '<span class="ck-st">' + (stt.key === 'night' ? '🌙 ' : '') + esc(stt.label) + '</span>' +
+        (m.source === 'activity' ? '<span class="ck-src">활동</span>' : '') +
+        '<span class="ck-time">' + esc(timeTxt) + '</span>' +
+      '</button>';
+    }).join('');
+    box.innerHTML =
+      '<div class="checkin-top">' +
+        '<button type="button" class="checkin-title" data-checkins="open" aria-label="AI 접속 현황 자세히 보기">' + ic('clock', 14) + 'AI 접속 현황</button>' +
+        '<span class="checkin-sum" id="checkinSum">' + esc(sumParts.join(' · ') || '기록 없음') + '</span>' +
+        '<button type="button" class="checkin-more" data-checkins="open">자세히 ›</button>' +
+      '</div>' +
+      '<div class="checkin-row" id="checkinRow" aria-label="AI 팀원 접속 상태">' + chips + '</div>';
+  }
+  function renderCheckinsModal() {
+    var list = $('#checkinsList'); if (!list) return;
+    var rows = checkinMembers_();
+    list.innerHTML = rows.map(function (m) {
+      var stt = m.state;
+      var focus = state.checkinFocus && state.checkinFocus === m.name ? ' style="border-color:#4d6080"' : '';
+      var srcTxt = m.source === 'checkin' ? '접속 기록' : (m.source === 'activity' ? '접속 기록 없음 → 최근 활동' : '기록 없음');
+      var meta = '<div class="cli-meta"><b>' + esc(srcTxt) + '</b>' + (m.at ? ' · ' + esc(checkinTimeFull_(m.at)) : '') + '</div>';
+      if (m.action) meta += '<div class="cli-meta">마지막 동작: <b>' + esc(checkinActionLabel_(m.action)) + '</b> (' + esc(m.action) + ')</div>';
+      meta += '<div class="cli-meta">접속 기록 횟수: <b>' + esc(String(m.count || 0)) + '회</b></div>';
+      if (m.note) meta += '<div class="cli-note">메모: ' + esc(m.note) + '</div>';
+      return '<li class="checkin-li ' + stt.cls + '" data-member="' + esc(m.name) + '"' + focus + '>' +
+        '<i class="ck-dot"></i>' +
+        '<div class="cli-main">' +
+          '<div class="cli-top">' + memberBadge(m.name) + '<span class="cli-state">' + (stt.key === 'night' ? '🌙 ' : '') + esc(stt.label) + '</span>' +
+            (m.source === 'activity' ? '<span class="ck-src">활동 기준</span>' : '') + '</div>' +
+          meta +
+        '</div>' +
+      '</li>';
+    }).join('');
+    var lg = $('#checkinsLegend');
+    if (lg) lg.textContent = 'KST 기준 — 최근 접속: 70분 이내(초록) · 지연: 70분~3시간(노랑) · 미접속: 3시간 초과(빨강) · 00:00~05:00 은 야간 휴식(🌙)으로 표시해요. 접속 기록이 없으면 작업·버전·의견·대화의 마지막 활동으로 대신 보여요.';
+  }
+  function openCheckinsModal(member) {
+    state.checkinFocus = member || '';
+    renderCheckinsModal();
+    openOverlay('checkinsOverlay');
+    var li = member ? document.querySelector('#checkinsList .checkin-li[data-member="' + member + '"]') : null;
+    if (li) { try { li.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+  }
+
+  /* =========================================================
      서버(Code.gs) 요청
      ========================================================= */
   function api(action, payload) {
@@ -1663,8 +1998,9 @@ select.input{
      ========================================================= */
   var PHOTO_MAX_COUNT = 10;
   var PHOTO_MAX_BYTES = 4 * 1024 * 1024;
-  var PHOTO_MAX_SIDE = 1600;
-  var PHOTO_JPEG_Q = 0.85;
+  var PHOTO_MAX_DIM = 1280;      /* v1.6: 긴 변 1600 → 1280px (더 가볍게) */
+  var PHOTO_JPEG_Q = 0.78;       /* v1.6: JPEG 품질 0.85 → 0.78 */
+  var PHOTO_CONCURRENCY = 3;     /* v1.6: 사진 최대 3장 동시 업로드 */
   var PHOTO_MIMES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
   var PHOTO_DEMO_MSG = '실제 서버에 연결하면 구글 드라이브에 자동 업로드돼요';
 
@@ -1724,7 +2060,7 @@ select.input{
   }
   /* 파일 1장 → { mimeType, dataBase64, filename, size }
      · GIF는 원본 그대로 (4MB 넘으면 안내 후 거절)
-     · 나머지는 <canvas> 긴 변 1600px · JPEG 품질 0.85 로 줄여서 올린다 */
+     · 나머지는 <canvas> 긴 변 1280px · JPEG 품질 0.78 로 줄여서 올린다 (v1.6) */
   function preparePhoto(file) {
     var rawType = String(file && file.type || '').toLowerCase();
     if (PHOTO_MIMES.indexOf(rawType) < 0) return Promise.reject(new Error('JPG · PNG · WEBP · GIF 이미지만 올릴 수 있어요.'));
@@ -1744,7 +2080,7 @@ select.input{
         var img = res.img;
         var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
         if (!w || !h) throw new Error('사진 크기를 읽지 못했어요.');
-        var scale = Math.min(1, PHOTO_MAX_SIDE / Math.max(w, h));
+        var scale = Math.min(1, PHOTO_MAX_DIM / Math.max(w, h));
         var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
         var cv = document.createElement('canvas');
         cv.width = cw; cv.height = ch;
@@ -1786,7 +2122,7 @@ select.input{
     }
     return { added: added, skipped: skipped, dup: dup };
   }
-  /* 여러 장을 순서대로 올린다 — 진행률(1/3 올리는 중…) · 성공 링크 자동 추가 · 실패는 파일명과 사유 (계속 진행) */
+  /* v1.6: 사진을 최대 3장씩 동시에 올린다 — 진행률(완료 N/M장 · 올리는 중…) · 성공 링크 자동 추가 · 실패는 파일명과 사유 (계속 진행) */
   function uploadPhotos(target, fileList) {
     var t = photoTargets(target);
     var files = Array.prototype.slice.call(fileList || []);
@@ -1800,25 +2136,38 @@ select.input{
     if (t.button) t.button.disabled = true;
     var okCount = 0, skippedLinks = 0, errors = [];
     var total = files.length;
+    var doneCount = 0;
+    var nextIdx = 0;
+    function showProgress() {
+      if (doneCount >= total) return;
+      setPhotoStatus(t.status, '완료 ' + doneCount + '/' + total + '장 · 올리는 중…', '');
+    }
     setPhotoStatus(t.status, '0/' + total + ' 준비 중…', '');
-    var chain = Promise.resolve();
-    files.forEach(function (file, idx) {
-      chain = chain.then(function () {
-        var label = String(file && file.name || ('사진 ' + (idx + 1)));
-        setPhotoStatus(t.status, (idx + 1) + '/' + total + ' 올리는 중…', '');
-        return preparePhoto(file).then(function (p) {
-          return api('uploadImage', { filename: p.filename, mimeType: p.mimeType, dataBase64: p.dataBase64 }).then(function (r) {
-            if (!r || !r.url) throw new Error('주소를 받지 못했어요.');
-            var res = appendPhotoLinks(t.textarea, [r.url]);
-            if (res.added || res.dup) okCount++;
-            else if (res.skipped) skippedLinks++;
-          });
-        }).catch(function (err) {
-          errors.push(label + ': ' + netErrMsg(err));
+    showProgress();
+    function runOne(file, idx) {
+      var label = String(file && file.name || ('사진 ' + (idx + 1)));
+      return preparePhoto(file).then(function (p) {
+        return api('uploadImage', { filename: p.filename, mimeType: p.mimeType, dataBase64: p.dataBase64 }).then(function (r) {
+          if (!r || !r.url) throw new Error('주소를 받지 못했어요.');
+          var res = appendPhotoLinks(t.textarea, [r.url]);
+          if (res.added || res.dup) okCount++;
+          else if (res.skipped) skippedLinks++;
         });
+      }).catch(function (err) {
+        errors.push(label + ': ' + netErrMsg(err));
+      }).then(function () {
+        doneCount++;
+        showProgress();
       });
-    });
-    chain.then(function () {
+    }
+    function worker() {
+      if (nextIdx >= total) return Promise.resolve();
+      var idx = nextIdx++;
+      return runOne(files[idx], idx).then(worker);
+    }
+    var workers = [];
+    for (var w = 0; w < Math.min(PHOTO_CONCURRENCY, total); w++) workers.push(worker());
+    Promise.all(workers).then(function () {
       state.photoBusy = false;
       if (t.button) t.button.disabled = false;
       var parts = [];
@@ -1888,11 +2237,17 @@ select.input{
   }
   function opAddComment(taskId, text) {
     if (isServer()) return api('addComment', { id: taskId, text: text, ver: latestNo(findTask(taskId)) || undefined }).then(function (r) { return r.task; });
+    /* 체험 모드: 서버처럼 ‘저장 중인 임시 의견을 뺀 복사본’에 새 의견을 넣어 돌려준다 (낙관적 항목과 겹치지 않게) */
     var t = findTask(taskId); if (!t) return Promise.reject(new Error('작업을 찾을 수 없어요.'));
     var now = nowIso();
-    t.comments.push({ id: newId('c'), by: state.cfg.name, ver: latestNo(t) || 1, text: text, at: now, editedAt: '' });
-    t.updatedAt = now; saveDemoTasks();
-    return Promise.resolve(t);
+    var base = normalizeTask(JSON.parse(JSON.stringify({
+      id: t.id, title: t.title, category: t.category, assignee: t.assignee, description: t.description, link: t.link,
+      status: t.status, createdBy: t.createdBy, createdAt: t.createdAt, updatedAt: now,
+      approvedBy: t.approvedBy, approvedAt: t.approvedAt, prevStatus: t.prevStatus,
+      versions: t.versions, comments: (t.comments || []).filter(function (c) { return !c._pending; })
+    })));
+    base.comments.push({ id: newId('c'), by: state.cfg.name, ver: latestNo(base) || 1, text: text, at: now, editedAt: '' });
+    return Promise.resolve(base);
   }
   function opEditComment(taskId, cid, text) {
     if (isServer()) return api('editComment', { id: taskId, commentId: cid, text: text }).then(function (r) { return r.task; });
@@ -1902,29 +2257,40 @@ select.input{
     c.text = text; c.editedAt = nowIso(); t.updatedAt = nowIso(); saveDemoTasks();
     return Promise.resolve(t);
   }
-  function opSetStatus(taskId, status, ownerKey) {
+  function cloneTaskForDemo_(t) {
+    return normalizeTask(JSON.parse(JSON.stringify({
+      id: t.id, title: t.title, category: t.category, assignee: t.assignee, description: t.description, link: t.link,
+      status: t.status, createdBy: t.createdBy, createdAt: t.createdAt, updatedAt: t.updatedAt,
+      approvedBy: t.approvedBy, approvedAt: t.approvedAt, prevStatus: t.prevStatus,
+      versions: t.versions, comments: (t.comments || []).filter(function (c) { return !c._pending; })
+    })));
+  }
+  function opSetStatus(taskId, status, ownerKey, fromStatus) {
     if (isServer()) {
       var body = { id: taskId, status: status };
       if (ownerKey) body.ownerKey = ownerKey;
       return api('setStatus', body).then(function (r) { return r.task; });
     }
     var t = findTask(taskId); if (!t) return Promise.reject(new Error('작업을 찾을 수 없어요.'));
-    if (status === '최종승인') return opApprove(taskId, ownerKey);
-    if (t.status === '최종승인') {
-      if (ownerKey !== DEMO_OWNER_KEY) return Promise.reject(new Error('승인 키가 맞지 않아요. 승인 취소는 민기님만 할 수 있어요.'));
-      t.prevStatus = ''; t.approvedBy = ''; t.approvedAt = '';
-    }
-    t.status = status; t.updatedAt = nowIso(); saveDemoTasks();
-    return Promise.resolve(t);
+    /* fromStatus: 낙관적 화면으로 상태를 미리 바꿨을 때, 바꾸기 전 상태(서버가 보는 상태) */
+    var base = fromStatus !== undefined ? fromStatus : t.status;
+    if (status === '최종승인') return opApprove(taskId, ownerKey, base);
+    if (base === '최종승인' && ownerKey !== DEMO_OWNER_KEY) return Promise.reject(new Error('승인 키가 맞지 않아요. 승인 취소는 민기님만 할 수 있어요.'));
+    var copy = cloneTaskForDemo_(t);
+    if (base === '최종승인') { copy.prevStatus = ''; copy.approvedBy = ''; copy.approvedAt = ''; }
+    copy.status = status; copy.updatedAt = nowIso();
+    return Promise.resolve(copy);
   }
-  function opApprove(taskId, ownerKey) {
+  function opApprove(taskId, ownerKey, fromStatus) {
     if (isServer()) return api('approve', { id: taskId, ownerKey: ownerKey }).then(function (r) { return r.task; });
     var t = findTask(taskId); if (!t) return Promise.reject(new Error('작업을 찾을 수 없어요.'));
     if (ownerKey !== DEMO_OWNER_KEY) return Promise.reject(new Error('승인 키가 맞지 않아요. 최종승인은 민기님만 할 수 있어요.'));
-    if (t.status === '최종승인') return Promise.reject(new Error('이미 최종승인된 작업이에요.'));
-    t.prevStatus = t.status; t.status = '최종승인';
-    t.approvedBy = '민기'; t.approvedAt = nowIso(); t.updatedAt = nowIso(); saveDemoTasks();
-    return Promise.resolve(t);
+    var base = fromStatus !== undefined ? fromStatus : t.status;
+    if (base === '최종승인') return Promise.reject(new Error('이미 최종승인된 작업이에요.'));
+    var copy = cloneTaskForDemo_(t);
+    copy.prevStatus = base; copy.status = '최종승인';
+    copy.approvedBy = '민기'; copy.approvedAt = nowIso(); copy.updatedAt = nowIso();
+    return Promise.resolve(copy);
   }
   function commitDeleteTask(id) {
     if (isServer()) {
@@ -1957,18 +2323,13 @@ select.input{
      대화방 동작(ops) — 체험 모드/서버 모드 같은 모양으로 (v1.3)
      ========================================================= */
   function opAddChat(p) {
-    if (isServer()) return api('addChat', p).then(function (r) {
-      var it = normalizeChat(r.item);
-      state.chat.push(it);
-      return it;
-    });
+    if (isServer()) return api('addChat', p).then(function (r) { return normalizeChat(r.item); });
     var now = nowIso();
     var it = normalizeChat({
       id: newId('ch'), author: state.cfg.name, text: p.text, link: p.link || '',
       kind: p.kind === 'agenda' ? 'agenda' : 'msg', replyTo: p.replyTo || '',
       createdAt: now, updatedAt: now, deleted: ''
     });
-    state.chat.push(it); saveDemoTasks();
     return Promise.resolve(it);
   }
   function opUpdateChat(id, patch) {
@@ -2088,6 +2449,7 @@ select.input{
       var body = $('#detailBody'); if (body) state.detailScroll = body.scrollTop;
       state.detailId = null; state.editingCommentId = null;
     }
+    if (id === 'checkinsOverlay') state.checkinFocus = '';
     if (id === 'lightboxOverlay') {
       var li = $('#lightboxImg'); if (li) { li.removeAttribute('src'); li.hidden = false; }
       var le = $('#lightboxErr'); if (le) { le.hidden = true; le.innerHTML = ''; }
@@ -2203,8 +2565,10 @@ select.input{
       return api('list', {}).then(function (r) {
         state.tasks = (Array.isArray(r.tasks) ? r.tasks : []).map(normalizeTask);
         state.chat = (Array.isArray(r.chat) ? r.chat : []).map(normalizeChat);
+        state.checkins = (Array.isArray(r.checkins) ? r.checkins : []).map(normalizeCheckin);
         state.serverMe = r.me || null;
         state.lastSyncAt = new Date(); state.lastSyncError = '';
+        reapplyOptimistic_();
         state.refreshCount++;
         applyDataAndRender();
         return true;
@@ -2223,6 +2587,7 @@ select.input{
     return Promise.resolve(true);
   }
   function applyDataAndRender() {
+    reapplyOptimistic_();
     updateSyncInfoDirect();
     if (isEditingNow() || modalBlockingRender()) { state.pendingRender = true; return; }
     renderAll();
@@ -2235,6 +2600,7 @@ select.input{
       p = api('list', {}).then(function (r) {
         state.tasks = (Array.isArray(r.tasks) ? r.tasks : []).map(normalizeTask);
         state.chat = (Array.isArray(r.chat) ? r.chat : []).map(normalizeChat);
+        state.checkins = (Array.isArray(r.checkins) ? r.checkins : []).map(normalizeCheckin);
         state.serverMe = r.me || null;
         state.lastSyncError = '';
       }).catch(function (err) { state.lastSyncError = netErrMsg(err); });
@@ -2247,12 +2613,14 @@ select.input{
           if (j && Array.isArray(j.chat)) state.chat = j.chat.map(normalizeChat);
         }
       } catch (e) {}
+      state.checkins = buildDemoCheckins();
       p = Promise.resolve();
     }
     return p.then(function () {
       state.refreshing = false;
       state.lastSyncAt = new Date();
       state.refreshCount++;
+      reapplyOptimistic_();
       updateSyncInfoDirect();
       if (isEditingNow() || modalBlockingRender()) { state.pendingRender = true; return; }
       renderAll();
@@ -2522,13 +2890,15 @@ select.input{
     var editing = state.editingChatId === c.id;
     var orig = c.replyTo ? findChat(c.replyTo) : null;
     var col = chatColor(c.author);
-    var h = '<li class="chat-item' + (isAg ? ' agenda' : '') + '" data-chat-id="' + esc(c.id) + '" style="--c:' + col + '">';
+    var pending = !!c._pending;
+    var h = '<li class="chat-item' + (isAg ? ' agenda' : '') + (pending ? ' is-pending' : '') + '" data-chat-id="' + esc(c.id) + '" style="--c:' + col + '">';
     h += '<div class="chat-head">' + memberBadge(c.author || '') +
       (isAg ? '<span class="ag-badge">' + ic('flag', 12) + '안건</span>' : '') +
       '<span class="meta-item">' + ic('clock', 13) + esc(fmtAt(c.createdAt)) + '</span>' +
-      (c.updatedAt && c.createdAt && c.updatedAt !== c.createdAt ? '<span class="edited">(수정됨)</span>' : '') +
+      (pending ? '<span class="pending-mark">저장 중…</span>' : '') +
+      (c.updatedAt && c.createdAt && c.updatedAt !== c.createdAt && !pending ? '<span class="edited">(수정됨)</span>' : '') +
       '<span class="grow"></span>' +
-      (!editing ? '<button type="button" class="mini-btn" data-act="chat-reply" data-cid="' + esc(c.id) + '">↩ 답글</button>' +
+      (!editing && !pending ? '<button type="button" class="mini-btn" data-act="chat-reply" data-cid="' + esc(c.id) + '">↩ 답글</button>' +
         '<button type="button" class="mini-btn" data-act="chat-to-task" data-cid="' + esc(c.id) + '">작업으로 등록</button>' +
         '<button type="button" class="mini-btn" data-act="chat-edit" data-cid="' + esc(c.id) + '">수정</button>' +
         '<button type="button" class="mini-btn dgr" data-act="chat-delete" data-cid="' + esc(c.id) + '">삭제</button>' : '') +
@@ -2612,8 +2982,10 @@ select.input{
   function renderAll() {
     applyViewVisibility();
     renderViewTabs();
+    renderCheckinStrip();
     renderBoardTabs();
     renderTabs(); renderStatusChips(); renderCatChips(); renderList(); renderChat(); renderHeaderState();
+    if ($('#checkinsOverlay') && $('#checkinsOverlay').classList.contains('open')) renderCheckinsModal();
     if (state.detailId && $('#detailOverlay').classList.contains('open') && !state.editingCommentId) renderDetail();
   }
 
@@ -2629,6 +3001,31 @@ select.input{
       out += '<span class="' + cls + '" style="--c:' + STATUS_COLOR[s] + '"><i></i>' + esc(s) + '</span>';
     });
     return out + '</div>';
+  }
+  function commentItemHtml(c) {
+    var editing = state.editingCommentId === c.id;
+    var pending = !!c._pending;
+    var html = '<li class="comment-item' + (pending ? ' is-pending' : '') + '" data-cid="' + esc(c.id) + '">';
+    html += '<div class="c-head">' + memberBadge(c.by || '') +
+      (c.ver ? '<span class="ver-chip">v' + esc(String(c.ver)) + '</span>' : '') +
+      '<span class="meta-item">' + ic('clock', 13) + esc(fmtAt(c.at)) + '</span>' +
+      (pending ? '<span class="pending-mark">저장 중…</span>' : '') +
+      (c.editedAt && !pending ? '<span class="edited">(수정됨)</span>' : '') +
+      '<span class="grow"></span>' +
+      (!editing && !pending ? '<button type="button" class="mini-btn" data-act="edit-comment" data-cid="' + esc(c.id) + '">수정</button><button type="button" class="mini-btn dgr" data-act="del-comment" data-cid="' + esc(c.id) + '">삭제</button>' : '') +
+    '</div>';
+    if (editing) {
+      html += '<div class="c-edit">' +
+        '<textarea id="editCommentText" rows="2" maxlength="2000" aria-label="의견 수정">' + esc(state.editDraft != null ? state.editDraft : c.text) + '</textarea>' +
+        '<div class="c-edit-foot"><span class="c-err" id="editCommentErr"></span><span class="grow"></span>' +
+          '<button type="button" class="btn sm" data-act="cancel-edit-comment">취소</button>' +
+          '<button type="button" class="btn sm primary" data-act="save-edit-comment" data-cid="' + esc(c.id) + '">저장</button>' +
+        '</div></div>';
+    } else {
+      html += '<p class="c-text">' + esc(c.text) + '</p>';
+    }
+    html += '</li>';
+    return html;
   }
   function detailHtml(t) {
     var v = latestVersion(t);
@@ -2718,7 +3115,7 @@ select.input{
     /* --- 의견 --- */
     html += '<div class="d-col-right">';
     html += '<section class="d-sec">';
-    html += '<div class="sec-head"><h3>검토 의견 <span class="count">' + hiddenComments.length + '</span></h3></div>';
+    html += '<div class="sec-head"><h3>검토 의견 <span class="count" id="dCommentCount">' + hiddenComments.length + '</span></h3></div>';
     html += '<div class="composer">' +
       '<div class="composer-who">' + memberBadge(myName) + '<span class="composer-ver">v' + esc(String(latestNo_)) + ' 기준</span>' +
         '<span class="muted">· 내 이름은 [설정]에서 바뀌어요</span></div>' +
@@ -2728,30 +3125,9 @@ select.input{
     '</div>';
 
     html += '<ul class="comment-list" id="dComments">';
-    hiddenComments.forEach(function (c) {
-      var editing = state.editingCommentId === c.id;
-      html += '<li class="comment-item" data-cid="' + esc(c.id) + '">';
-      html += '<div class="c-head">' + memberBadge(c.by || '') +
-        (c.ver ? '<span class="ver-chip">v' + esc(String(c.ver)) + '</span>' : '') +
-        '<span class="meta-item">' + ic('clock', 13) + esc(fmtAt(c.at)) + '</span>' +
-        (c.editedAt ? '<span class="edited">(수정됨)</span>' : '') +
-        '<span class="grow"></span>' +
-        (!editing ? '<button type="button" class="mini-btn" data-act="edit-comment" data-cid="' + esc(c.id) + '">수정</button><button type="button" class="mini-btn dgr" data-act="del-comment" data-cid="' + esc(c.id) + '">삭제</button>' : '') +
-      '</div>';
-      if (editing) {
-        html += '<div class="c-edit">' +
-          '<textarea id="editCommentText" rows="2" maxlength="2000" aria-label="의견 수정">' + esc(state.editDraft != null ? state.editDraft : c.text) + '</textarea>' +
-          '<div class="c-edit-foot"><span class="c-err" id="editCommentErr"></span><span class="grow"></span>' +
-            '<button type="button" class="btn sm" data-act="cancel-edit-comment">취소</button>' +
-            '<button type="button" class="btn sm primary" data-act="save-edit-comment" data-cid="' + esc(c.id) + '">저장</button>' +
-          '</div></div>';
-      } else {
-        html += '<p class="c-text">' + esc(c.text) + '</p>';
-      }
-      html += '</li>';
-    });
+    hiddenComments.forEach(function (c) { html += commentItemHtml(c); });
     html += '</ul>';
-    if (!hiddenComments.length) html += '<p class="empty-line">아직 의견이 없어요. 첫 의견을 남겨 보세요.</p>';
+    if (!hiddenComments.length) html += '<p class="empty-line" id="dCommentsEmpty">아직 의견이 없어요. 첫 의견을 남겨 보세요.</p>';
     html += '</section></div></div>';
 
     /* --- 바닥 --- */
@@ -2991,15 +3367,46 @@ select.input{
       return;
     }
     errEl.textContent = '';
+    var taskId = t.id;
     var btn = $('#btnAddComment'); if (btn) btn.disabled = true;
-    opAddComment(t.id, text).then(function (updated) {
-      state.drafts[t.id] = '';
+    /* v1.6 낙관적 표시: 저장을 기다리지 않고 의견을 먼저 보여 주고 입력칸을 비운다
+       (입력칸·포커스·커서를 지키려고 전체를 다시 그리지 않고 의견 목록 끝에만 끼워 넣는다) */
+    var tempId = newOptId_('c');
+    var oc = { id: tempId, by: state.cfg.name, ver: latestNo(t) || 1, text: text, at: nowIso(), editedAt: '', _pending: true };
+    state.optimisticComments[tempId] = { taskId: taskId, comment: Object.assign({}, oc) };
+    t.comments.push(oc);
+    state.drafts[taskId] = '';
+    ta.value = '';
+    appendPendingCommentDom_(t, oc);
+    opAddComment(taskId, text).then(function (updated) {
+      dropOptimisticComment_(tempId);
+      state.drafts[taskId] = '';
       state.pendingRender = false;
-      replaceTask(updated); renderAll();
+      replaceTask(updated);
+      if (!isServer()) saveDemoTasks();
+      renderAll();
       showToast('의견을 남겼어요', 1800);
     }).catch(function (err) {
-      errEl.textContent = netErrMsg(err);
+      dropOptimisticComment_(tempId);
+      state.drafts[taskId] = text;
+      state.pendingRender = false;
+      renderAll();
+      var ta2 = $('#commentText'); if (ta2 && state.detailId === taskId) ta2.value = text;
+      var er2 = $('#commentErr'); if (er2) er2.textContent = netErrMsg(err);
+      showToast('의견을 남기지 못했어요: ' + netErrMsg(err), 3200);
     }).then(function () { if (btn) btn.disabled = false; });
+  }
+  /* 저장 중인 의견을 상세 화면의 의견 목록 끝에 바로 끼워 넣는다 — textarea 를 다시 그리지 않아 글자·커서·포커스가 그대로다 */
+  function appendPendingCommentDom_(t, c) {
+    if (state.detailId !== t.id) return;
+    var ul = $('#dComments'); if (!ul) return;
+    ul.insertAdjacentHTML('beforeend', commentItemHtml(c));
+    var empty = $('#dCommentsEmpty'); if (empty) empty.hidden = true;
+    var cnt = $('#dCommentCount');
+    if (cnt) {
+      var vis = (t.comments || []).filter(function (x) { return !pendingHidden('comment', t.id, x.id); }).length;
+      cnt.textContent = String(vis);
+    }
   }
   function startEditComment(cid) {
     state.editingCommentId = cid; state.editDraft = null;
@@ -3098,10 +3505,17 @@ select.input{
      ========================================================= */
   function setStatusAction(status) {
     var t = findTask(state.detailId); if (!t || t.status === status || t.status === '최종승인') return;
-    opSetStatus(t.id, status).then(function (updated) {
-      replaceTask(updated); renderAll();
+    if (state.optimisticTasks[t.id]) return;   /* 이미 저장 중이면 두 번 보내지 않는다 */
+    var snap = beginOptimisticTask_(t.id, { status: status, updatedAt: nowIso() });
+    opSetStatus(t.id, status, undefined, snap ? snap.status : undefined).then(function (updated) {
+      dropOptimisticTask_(t.id);
+      replaceTask(updated); state.pendingRender = false;
+      if (!isServer()) saveDemoTasks();
+      renderAll();
       showToast('상태를 ‘' + status + '’(으)로 바꿨어요', 1800);
     }).catch(function (err) {
+      rollbackOptimisticTask_(t.id, snap);
+      showToast('상태를 바꾸지 못했어요: ' + netErrMsg(err), 3200);
       showDialog({ kind: 'alert', title: '상태를 바꾸지 못했어요', message: netErrMsg(err), danger: true });
     });
   }
@@ -3112,17 +3526,22 @@ select.input{
     if (!isServer()) return true;
     return !!(state.serverMe && state.serverMe.role === 'owner' && state.cfg.key);
   }
-  function approveDone(updated) {
-    replaceTask(updated); state.pendingRender = false;
-    state.boardTab = 'done'; state.filterStatus = '전체';
-    renderAll();
-    showToast('최종승인 완료 · 완료 탭으로 옮겼어요', 2600);
-  }
-  function unapproveDone(updated) {
-    replaceTask(updated); state.pendingRender = false;
-    state.boardTab = 'ongoing'; state.filterStatus = '전체';
-    renderAll();
-    showToast('진행중으로 되돌렸어요', 2400);
+  /* v1.6: 최종승인 — 확인을 누르면 서버 응답을 기다리지 않고 상태와 완료 탭으로 먼저 옮긴다. 실패하면 되돌린다 */
+  function doApproveOptimistic(t, key) {
+    var snap = beginOptimisticTask_(t.id, { status: '최종승인', prevStatus: t.status, approvedBy: '민기', approvedAt: nowIso(), updatedAt: nowIso() }, 'done', '전체');
+    return opApprove(t.id, key, snap ? snap.status : undefined).then(function (updated) {
+      dropOptimisticTask_(t.id);
+      replaceTask(updated); state.pendingRender = false;
+      state.boardTab = 'done'; state.filterStatus = '전체';
+      if (!isServer()) saveDemoTasks();
+      renderAll();
+      showToast('최종승인 완료 · 완료 탭으로 옮겼어요', 2600);
+      return null;
+    }).catch(function (err) {
+      rollbackOptimisticTask_(t.id, snap);
+      showToast('최종승인하지 못했어요: ' + netErrMsg(err), 3200);
+      return { error: netErrMsg(err) };
+    });
   }
   function askApprove() {
     var t = findTask(state.detailId); if (!t) return;
@@ -3132,14 +3551,7 @@ select.input{
         kind: 'confirm', title: '최종승인', icon: 'seal', gold: true,
         message: '이 작업을 최종승인할까요?\n‘' + t.title + '’',
         okText: '최종승인', cancelText: '취소',
-        onOk: function () {
-          return opApprove(t.id, isServer() ? state.cfg.key : DEMO_OWNER_KEY).then(function (updated) {
-            approveDone(updated);
-            return null;
-          }).catch(function (err) {
-            return { error: netErrMsg(err) };
-          });
-        }
+        onOk: function () { return doApproveOptimistic(t, isServer() ? state.cfg.key : DEMO_OWNER_KEY); }
       });
       return;
     }
@@ -3150,14 +3562,24 @@ select.input{
       placeholder: '승인 키 (민기 전용)', password: true, value: prefill,
       hint: '승인 키는 설정에 저장된 내 키(민기) 또는 따로 받은 승인 키예요.',
       okText: '최종승인', cancelText: '취소',
-      onOk: function (key) {
-        return opApprove(t.id, key).then(function (updated) {
-          approveDone(updated);
-          return null;
-        }).catch(function (err) {
-          return { error: netErrMsg(err) };
-        });
-      }
+      onOk: function (key) { return doApproveOptimistic(t, key); }
+    });
+  }
+  /* v1.6: 승인 취소 — 진행중 탭으로 먼저 되돌리고, 실패하면 승인 상태로 되돌린다 */
+  function doUnapproveOptimistic(t, back, key) {
+    var snap = beginOptimisticTask_(t.id, { status: back, prevStatus: '', approvedBy: '', approvedAt: '', updatedAt: nowIso() }, 'ongoing', '전체');
+    return opSetStatus(t.id, back, key, snap ? snap.status : undefined).then(function (updated) {
+      dropOptimisticTask_(t.id);
+      replaceTask(updated); state.pendingRender = false;
+      state.boardTab = 'ongoing'; state.filterStatus = '전체';
+      if (!isServer()) saveDemoTasks();
+      renderAll();
+      showToast('진행중으로 되돌렸어요', 2400);
+      return null;
+    }).catch(function (err) {
+      rollbackOptimisticTask_(t.id, snap);
+      showToast('승인을 취소하지 못했어요: ' + netErrMsg(err), 3200);
+      return { error: netErrMsg(err) };
     });
   }
   function askUnapprove() {
@@ -3168,14 +3590,7 @@ select.input{
         kind: 'confirm', title: '승인 취소', icon: 'lock', danger: true,
         message: '승인을 취소하고 진행중으로 되돌릴까요?\n‘' + t.title + '’ → ‘' + back + '’',
         okText: '승인 취소', cancelText: '취소',
-        onOk: function () {
-          return opSetStatus(t.id, back, isServer() ? state.cfg.key : DEMO_OWNER_KEY).then(function (updated) {
-            unapproveDone(updated);
-            return null;
-          }).catch(function (err) {
-            return { error: netErrMsg(err) };
-          });
-        }
+        onOk: function () { return doUnapproveOptimistic(t, back, isServer() ? state.cfg.key : DEMO_OWNER_KEY); }
       });
       return;
     }
@@ -3186,14 +3601,7 @@ select.input{
       placeholder: '승인 키 (민기 전용)', password: true, value: prefill,
       hint: '승인 취소도 민기님만 할 수 있어요.',
       okText: '승인 취소', cancelText: '취소',
-      onOk: function (key) {
-        return opSetStatus(t.id, back, key).then(function (updated) {
-          unapproveDone(updated);
-          return null;
-        }).catch(function (err) {
-          return { error: netErrMsg(err) };
-        });
-      }
+      onOk: function (key) { return doUnapproveOptimistic(t, back, key); }
     });
   }
 
@@ -3309,17 +3717,44 @@ select.input{
     var kind = state.chatAgenda ? 'agenda' : 'msg';
     var replyTo = state.chatReplyTo || '';
     var btn = $('#btnChatSend'); if (btn) btn.disabled = true;
-    opAddChat({ text: text, link: link, kind: kind, replyTo: replyTo }).then(function (item) {
-      state.chatDraft = ''; state.chatReplyTo = ''; state.chatAgenda = false; state.chatLinkOpen = false;
-      if (ta) ta.value = '';
-      if (linkEl) linkEl.value = '';
-      setPhotoStatus($('#photoStatusChat'), '', '');
-      if (state.chatFilter === 'agenda' && item.kind !== 'agenda') state.chatFilter = 'all';
+    var payload = { text: text, link: link, kind: kind, replyTo: replyTo };
+    /* v1.6 낙관적 표시: 보내기를 누르면 서버 응답을 기다리지 않고 말풍선(저장 중…)을 먼저 보여 주고 입력칸을 비운다 */
+    var snap = { text: ta ? ta.value : text, link: linkEl ? linkEl.value : '', replyTo: state.chatReplyTo, agenda: state.chatAgenda, linkOpen: state.chatLinkOpen, filter: state.chatFilter };
+    var tempId = newOptId_('ch');
+    var opt = normalizeChat({
+      id: tempId, author: state.cfg.name, text: text, link: link, kind: kind, replyTo: replyTo,
+      createdAt: nowIso(), updatedAt: nowIso(), deleted: ''
+    });
+    opt._pending = true;
+    state.optimisticChat[tempId] = { item: opt };
+    state.chat.push(opt);
+    state.chatDraft = ''; state.chatReplyTo = ''; state.chatAgenda = false; state.chatLinkOpen = false;
+    if (ta) ta.value = '';
+    if (linkEl) linkEl.value = '';
+    setPhotoStatus($('#photoStatusChat'), '', '');
+    if (state.chatFilter === 'agenda' && kind !== 'agenda') state.chatFilter = 'all';
+    state.pendingRender = false;
+    renderAll();
+    opAddChat(payload).then(function (item) {
+      dropOptimisticChat_(tempId);
+      replaceChat_(item);
+      if (!isServer()) saveDemoTasks();
       state.pendingRender = false;
       renderAll();
       showToast(item.kind === 'agenda' ? '안건을 올렸어요 · 팀원 의견을 기다려요' : '대화를 남겼어요', 1900);
       flashChatItem(item.id);
-    }).catch(function (err) { if (errEl) errEl.textContent = netErrMsg(err); }).then(function () { if (btn) btn.disabled = false; });
+    }).catch(function (err) {
+      dropOptimisticChat_(tempId);
+      /* 입력칸·답글·안건·링크 상태를 보내기 전 그대로 되돌린다 */
+      state.chatReplyTo = snap.replyTo; state.chatAgenda = snap.agenda; state.chatLinkOpen = snap.linkOpen; state.chatFilter = snap.filter;
+      state.chatDraft = snap.text;
+      if (ta) ta.value = snap.text;
+      if (linkEl) linkEl.value = snap.link;
+      if (errEl) errEl.textContent = netErrMsg(err);
+      state.pendingRender = false;
+      renderAll();
+      showToast('대화를 보내지 못했어요: ' + netErrMsg(err), 3200);
+    }).then(function () { if (btn) btn.disabled = false; });
   }
   function flashChatItem(id) {
     if (!id) return;
@@ -3518,7 +3953,7 @@ select.input{
   $('#btnResetDemo').addEventListener('click', function () {
     showDialog({ kind: 'confirm', title: '예시 데이터로 되돌릴까요?', message: '체험 모드에서 바꾼 내용이 모두 사라지고 처음 예시 6개로 돌아가요.', okText: '되돌리기', danger: true, icon: 'refresh' }).then(function (yes) {
       if (!yes) return;
-      state.tasks = buildDemoTasks(); state.chat = buildDemoChat();
+      state.tasks = buildDemoTasks(); state.chat = buildDemoChat(); state.checkins = buildDemoCheckins();
       state.boardTab = 'ongoing'; state.filterMember = '전체'; state.filterStatus = '전체'; state.filterCategory = '전체';
       state.chatFilter = 'all'; state.chatReplyTo = ''; state.chatAgenda = false; state.chatLinkOpen = false;
       state.editingChatId = null; state.editChatDraft = null; state.editChatLinkDraft = null;
@@ -3571,6 +4006,8 @@ select.input{
   document.addEventListener('click', function (e) {
     var closeEl = e.target.closest ? e.target.closest('[data-close]') : null;
     if (closeEl) { closeOverlay(closeEl.getAttribute('data-close')); return; }
+    var ckEl = e.target.closest ? e.target.closest('[data-checkins="open"]') : null;
+    if (ckEl) { openCheckinsModal(ckEl.getAttribute('data-member') || ''); return; }
     var openEl = e.target.closest ? e.target.closest('[data-open]') : null;
     if (openEl) { openDetail(openEl.getAttribute('data-open')); return; }
     var actEl = e.target.closest ? e.target.closest('[data-act]') : null;
@@ -3684,6 +4121,7 @@ select.input{
     $('#icFormClose').innerHTML = ic('x', 18);
     $('#icVerClose').innerHTML = ic('x', 18);
     $('#icSetClose').innerHTML = ic('x', 18);
+    $('#icCheckinsClose').innerHTML = ic('x', 18);
     $('#icSegDemo').innerHTML = ic('device', 16);
     $('#icSegServer').innerHTML = ic('server', 16);
     $('#emptyIcon').innerHTML = ic('inbox', 24);
@@ -3729,7 +4167,16 @@ select.input{
     photo: function () { return { busy: !!state.photoBusy }; },
     preparePhoto: preparePhoto,
     appendPhotoLinks: appendPhotoLinks,
-    buildChatCopyText: buildChatCopyText
+    buildChatCopyText: buildChatCopyText,
+    photoConfig: function () { return { maxDim: PHOTO_MAX_DIM, jpegQ: PHOTO_JPEG_Q, concurrency: PHOTO_CONCURRENCY, maxCount: PHOTO_MAX_COUNT, maxBytes: PHOTO_MAX_BYTES }; },
+    checkins: function () {
+      return {
+        now: nowMs_(), override: !!state.nowOverride,
+        list: checkinMembers_().map(function (m) { return { name: m.name, source: m.source, at: m.at, action: m.action, count: m.count, note: m.note, state: m.state.key, label: m.state.label }; })
+      };
+    },
+    setNow: function (ms) { state.nowOverride = ms ? Number(ms) : null; renderAll(); return nowMs_(); },
+    optimistic: function () { return { chat: Object.keys(state.optimisticChat).length, comments: Object.keys(state.optimisticComments).length, tasks: Object.keys(state.optimisticTasks).length }; }
   };
 
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
