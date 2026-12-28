@@ -647,6 +647,19 @@ select.input{
   .chat-head .mini-btn{padding:0 7px;font-size:11.5px}
   .chat-thumb{width:112px;height:84px}
 }
+
+/* ---------- v1.4 사진 올리기 (구글 드라이브 자동 저장) ---------- */
+.photo-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px;min-width:0}
+.btn.photo-btn{min-height:44px;min-width:44px;padding:0 13px;border-radius:11px;border:1px solid #35507a;background:#16202e;color:#cfe0ff;font-size:13px;font-weight:800;white-space:nowrap}
+.btn.photo-btn:hover{background:#1b2a3e;border-color:#4a6da2}
+.btn.photo-btn:active{transform:scale(.98)}
+.btn.photo-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.btn.photo-btn:disabled{opacity:.45;cursor:not-allowed}
+.photo-status{flex:1 1 160px;min-width:0;font-size:12px;font-weight:700;color:#9aa8bd;line-height:1.45;overflow-wrap:anywhere;word-break:keep-all}
+.photo-status.ok{color:#9fceac}
+.photo-status.err{color:#ff9c9c}
+.photo-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.chat-link-wrap .photo-row{margin-top:7px}
 </style>
 </head>
 <body>
@@ -711,6 +724,11 @@ select.input{
       <textarea id="chatText" rows="2" maxlength="2000" placeholder="대화 내용을 적어 주세요 · @로 팀원 멘션 · [안건]을 켜면 의견을 요청하는 글이 돼요" aria-label="대화 입력"></textarea>
       <div id="chatLinkWrap" class="chat-link-wrap" hidden>
         <textarea id="chatLink" rows="2" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://… (선택 · 한 줄에 주소 하나씩, 최대 20개 · 이미지 주소는 썸네일로 보여요)" aria-label="링크 첨부"></textarea>
+        <div class="photo-row">
+          <button type="button" class="btn sm photo-btn" id="btnPhotoChat" data-target="chat" aria-controls="photoFileChat">📷 사진 올리기</button>
+          <span class="photo-status" id="photoStatusChat" role="status" aria-live="polite"></span>
+          <input type="file" id="photoFileChat" class="photo-file" accept="image/*" multiple hidden>
+        </div>
       </div>
       <div class="chat-options">
         <button type="button" class="toggle-btn" id="chatAgenda" aria-pressed="false" title="켜면 이 글은 ‘안건’이 돼요"><span id="icAgenda" aria-hidden="true"></span>안건(의견 요청)</button>
@@ -721,7 +739,7 @@ select.input{
       </div>
     </div>
   </section>
-  <footer class="foot">AI 팀 작업 보드 v1.3 · © 2026 일마</footer>
+  <footer class="foot">AI 팀 작업 보드 v1.4 · © 2026 일마</footer>
 </main>
 
 <!-- ================= 상세 ================= -->
@@ -763,6 +781,11 @@ select.input{
         <div class="field">
           <label for="fLink">대표 링크 <span class="muted">· 한 줄에 주소 하나씩 (최대 20개)</span></label>
           <textarea id="fLink" class="input" rows="3" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://… (선택 · 10컷 만화는 이미지 주소 10줄을 한 줄에 하나씩)"></textarea>
+          <div class="photo-row">
+            <button type="button" class="btn sm photo-btn" id="btnPhotoTask" data-target="task" aria-controls="photoFileTask">📷 사진 올리기</button>
+            <span class="photo-status" id="photoStatusTask" role="status" aria-live="polite"></span>
+            <input type="file" id="photoFileTask" class="photo-file" accept="image/*" multiple hidden>
+          </div>
         </div>
         <div class="field" id="fVNoteField">
           <label for="fVNote">첫 버전 v1 메모</label>
@@ -800,6 +823,11 @@ select.input{
         <div class="field">
           <label for="vLink">버전 링크 <span class="muted">· 한 줄에 주소 하나씩 (최대 20개)</span></label>
           <textarea id="vLink" class="input" rows="3" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://… (선택 · 10컷 만화는 이미지 주소 10줄을 한 줄에 하나씩)"></textarea>
+          <div class="photo-row">
+            <button type="button" class="btn sm photo-btn" id="btnPhotoVer" data-target="ver" aria-controls="photoFileVer">📷 사진 올리기</button>
+            <span class="photo-status" id="photoStatusVer" role="status" aria-live="polite"></span>
+            <input type="file" id="photoFileVer" class="photo-file" accept="image/*" multiple hidden>
+          </div>
         </div>
         <div class="f-err" id="verErr" hidden></div>
       </div>
@@ -932,7 +960,7 @@ select.input{
      상수 · 기본값
      ========================================================= */
   var APP_ID = 'ai-team-board';
-  var APP_VERSION = 'v1.3';
+  var APP_VERSION = 'v1.4';
   var MEMBERS = ['민기', '일마', '몽실이', '미르', '데이몬'];
   var ASSIGNEES = ['일마', '몽실이', '미르', '데이몬'];
   var CATEGORIES = ['주간 만화', '쇼츠/영상', '블로그', '크몽/앱', '이모티콘', '네크로맨서', '기타'];
@@ -1355,7 +1383,8 @@ select.input{
     pendingDelete: null,
     toastTimer: null,
     toastUndo: null,
-    setMode: 'demo'
+    setMode: 'demo',
+    photoBusy: false
   };
 
   /* =========================================================
@@ -1605,6 +1634,194 @@ select.input{
     }).then(function (j) {
       if (!j || j.ok !== true) throw new Error((j && j.error) || '요청을 처리하지 못했어요');
       return j;
+    });
+  }
+
+  /* =========================================================
+     사진 올리기 (v1.4) — canvas 리사이즈 → Code.gs uploadImage → 구글 드라이브
+     ========================================================= */
+  var PHOTO_MAX_COUNT = 10;
+  var PHOTO_MAX_BYTES = 4 * 1024 * 1024;
+  var PHOTO_MAX_SIDE = 1600;
+  var PHOTO_JPEG_Q = 0.85;
+  var PHOTO_MIMES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
+  var PHOTO_DEMO_MSG = '실제 서버에 연결하면 구글 드라이브에 자동 업로드돼요';
+
+  function photoTargets(target) {
+    if (target === 'ver') return { textarea: $('#vLink'), button: $('#btnPhotoVer'), input: $('#photoFileVer'), status: $('#photoStatusVer') };
+    if (target === 'chat') return { textarea: $('#chatLink'), button: $('#btnPhotoChat'), input: $('#photoFileChat'), status: $('#photoStatusChat') };
+    return { textarea: $('#fLink'), button: $('#btnPhotoTask'), input: $('#photoFileTask'), status: $('#photoStatusTask') };
+  }
+  function setPhotoStatus(el, text, kind) {
+    if (!el) return;
+    el.textContent = text || '';
+    el.classList.toggle('err', kind === 'err');
+    el.classList.toggle('ok', kind === 'ok');
+  }
+  function canUploadPhotos() {
+    return isServer() && !!String(state.cfg.url || '').trim();
+  }
+  function showDemoPhotoNotice() {
+    return showDialog({
+      kind: 'alert', title: '체험 모드예요', icon: 'info',
+      message: '체험 모드에서는 사진을 구글 드라이브에 올릴 수 없어요.\n' + PHOTO_DEMO_MSG + '.',
+      okText: '알았어요'
+    });
+  }
+  function photoOutName(name, mime) {
+    var base = String(name || 'photo').replace(/\.[A-Za-z0-9]{1,6}$/, '').replace(/^\s+|\s+$/g, '');
+    if (!base) base = 'photo';
+    var ext = mime === 'image/png' ? '.png' : (mime === 'image/webp' ? '.webp' : (mime === 'image/gif' ? '.gif' : '.jpg'));
+    return base + ext;
+  }
+  function readFileAsDataUrl(file) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(String(fr.result || '')); };
+      fr.onerror = function () { reject(new Error('파일을 읽지 못했어요.')); };
+      fr.readAsDataURL(file);
+    });
+  }
+  function loadPhotoImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () { resolve({ img: img, url: url }); };
+      img.onerror = function () {
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        reject(new Error('사진을 열지 못했어요. 손상된 파일일 수 있어요.'));
+      };
+      img.src = url;
+    });
+  }
+  function dataUrlBytes(dataUrl) {
+    var s = String(dataUrl || '');
+    var i = s.indexOf(',');
+    var b = i >= 0 ? s.slice(i + 1) : '';
+    var pad = /==$/.test(b) ? 2 : (/=$/.test(b) ? 1 : 0);
+    return Math.max(0, Math.floor(b.length * 3 / 4) - pad);
+  }
+  /* 파일 1장 → { mimeType, dataBase64, filename, size }
+     · GIF는 원본 그대로 (4MB 넘으면 안내 후 거절)
+     · 나머지는 <canvas> 긴 변 1600px · JPEG 품질 0.85 로 줄여서 올린다 */
+  function preparePhoto(file) {
+    var rawType = String(file && file.type || '').toLowerCase();
+    if (PHOTO_MIMES.indexOf(rawType) < 0) return Promise.reject(new Error('JPG · PNG · WEBP · GIF 이미지만 올릴 수 있어요.'));
+    var baseName = String(file && file.name || 'photo');
+    if (rawType === 'image/gif') {
+      if (Number(file.size) > PHOTO_MAX_BYTES) return Promise.reject(new Error('GIF는 원본 그대로 올리므로 4MB 이하만 가능해요.'));
+      return readFileAsDataUrl(file).then(function (dataUrl) {
+        var size = dataUrlBytes(dataUrl);
+        if (size > PHOTO_MAX_BYTES) throw new Error('GIF는 원본 그대로 올리므로 4MB 이하만 가능해요.');
+        if (!size) throw new Error('파일이 비어 있어요.');
+        var i = dataUrl.indexOf(',');
+        return { mimeType: 'image/gif', dataBase64: i >= 0 ? dataUrl.slice(i + 1) : '', filename: photoOutName(baseName, 'image/gif'), size: size };
+      });
+    }
+    return loadPhotoImage(file).then(function (res) {
+      try {
+        var img = res.img;
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        if (!w || !h) throw new Error('사진 크기를 읽지 못했어요.');
+        var scale = Math.min(1, PHOTO_MAX_SIDE / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+        var cv = document.createElement('canvas');
+        cv.width = cw; cv.height = ch;
+        var ctx = cv.getContext('2d');
+        if (!ctx) throw new Error('이 브라우저에서는 사진을 줄일 수 없어요.');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, 0, 0, cw, ch);
+        var out = cv.toDataURL('image/jpeg', PHOTO_JPEG_Q);
+        if (!/^data:image\/jpeg;base64,/.test(out)) throw new Error('사진을 JPEG로 바꾸지 못했어요.');
+        var size = dataUrlBytes(out);
+        if (size > PHOTO_MAX_BYTES) throw new Error('사진이 4MB를 넘어요. 조금 더 작은 사진이나 GIF로 올려 주세요.');
+        var i = out.indexOf(',');
+        return { mimeType: 'image/jpeg', dataBase64: out.slice(i + 1), filename: photoOutName(baseName, 'image/jpeg'), size: size };
+      } finally {
+        try { URL.revokeObjectURL(res.url); } catch (e) {}
+      }
+    });
+  }
+  /* 링크 <textarea>에 기존 줄을 유지한 채 새 주소를 줄바꿈으로 붙인다 (최대 20개) */
+  function appendPhotoLinks(textarea, urls) {
+    if (!textarea) return { added: 0, skipped: 0, dup: 0 };
+    var lines = String(textarea.value || '').replace(/\r\n?/g, '\n').split('\n')
+      .map(function (s) { return s.trim(); }).filter(Boolean);
+    var seen = {};
+    lines.forEach(function (u) { seen[u.replace(/^https?:\/\//i, '').replace(/\/$/, '')] = true; });
+    var added = 0, skipped = 0, dup = 0;
+    for (var i = 0; i < urls.length; i++) {
+      var u = String(urls[i] || '').trim();
+      if (!u) continue;
+      var k = u.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+      if (seen[k]) { dup++; continue; }
+      if (lines.length >= MAX_LINKS) { skipped++; continue; }
+      lines.push(u); seen[k] = true; added++;
+    }
+    if (added) {
+      textarea.value = lines.join('\n');
+      try { textarea.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+    }
+    return { added: added, skipped: skipped, dup: dup };
+  }
+  /* 여러 장을 순서대로 올린다 — 진행률(1/3 올리는 중…) · 성공 링크 자동 추가 · 실패는 파일명과 사유 (계속 진행) */
+  function uploadPhotos(target, fileList) {
+    var t = photoTargets(target);
+    var files = Array.prototype.slice.call(fileList || []);
+    if (t.input) { try { t.input.value = ''; } catch (e) {} }
+    if (!files.length) return;
+    if (!canUploadPhotos()) { showDemoPhotoNotice(); return; }
+    if (state.photoBusy) { setPhotoStatus(t.status, '사진을 올리는 중이에요. 잠시만 기다려 주세요.', 'err'); return; }
+    var extra = 0;
+    if (files.length > PHOTO_MAX_COUNT) { extra = files.length - PHOTO_MAX_COUNT; files = files.slice(0, PHOTO_MAX_COUNT); }
+    state.photoBusy = true;
+    if (t.button) t.button.disabled = true;
+    var okCount = 0, skippedLinks = 0, errors = [];
+    var total = files.length;
+    setPhotoStatus(t.status, '0/' + total + ' 준비 중…', '');
+    var chain = Promise.resolve();
+    files.forEach(function (file, idx) {
+      chain = chain.then(function () {
+        var label = String(file && file.name || ('사진 ' + (idx + 1)));
+        setPhotoStatus(t.status, (idx + 1) + '/' + total + ' 올리는 중…', '');
+        return preparePhoto(file).then(function (p) {
+          return api('uploadImage', { filename: p.filename, mimeType: p.mimeType, dataBase64: p.dataBase64 }).then(function (r) {
+            if (!r || !r.url) throw new Error('주소를 받지 못했어요.');
+            var res = appendPhotoLinks(t.textarea, [r.url]);
+            if (res.added || res.dup) okCount++;
+            else if (res.skipped) skippedLinks++;
+          });
+        }).catch(function (err) {
+          errors.push(label + ': ' + netErrMsg(err));
+        });
+      });
+    });
+    chain.then(function () {
+      state.photoBusy = false;
+      if (t.button) t.button.disabled = false;
+      var parts = [];
+      if (okCount) parts.push(okCount + '장 올려서 링크에 추가했어요.');
+      if (skippedLinks) parts.push('링크는 최대 ' + MAX_LINKS + '개까지라 ' + skippedLinks + '장은 주소를 넣지 못했어요.');
+      if (extra) parts.push(extra + '장은 한 번에 최대 ' + PHOTO_MAX_COUNT + '장까지라 빼고 올렸어요.');
+      if (errors.length) parts.push('실패 — ' + errors.join(' / '));
+      setPhotoStatus(t.status, parts.join(' '), errors.length ? 'err' : (okCount || skippedLinks ? 'ok' : ''));
+      if (t.textarea && okCount) { try { t.textarea.scrollTop = t.textarea.scrollHeight; } catch (e) {} }
+      if (okCount) showToast(okCount + '장을 구글 드라이브에 올려 링크에 추가했어요', 2600);
+    });
+  }
+  function bindPhotoButton(btnId, inputId, target) {
+    var btn = document.getElementById(btnId), inp = document.getElementById(inputId);
+    if (!btn || !inp) return;
+    btn.addEventListener('click', function () {
+      if (btn.disabled) return;
+      if (!canUploadPhotos()) { showDemoPhotoNotice(); return; }
+      inp.click();
+    });
+    inp.addEventListener('change', function () {
+      var files = inp.files ? Array.prototype.slice.call(inp.files) : [];
+      if (!files.length) return;
+      uploadPhotos(target, files);
     });
   }
 
@@ -2599,6 +2816,7 @@ select.input{
     $('#fVNote').value = '';
     $('#fVNoteField').hidden = mode === 'edit';
     $('#formErr').hidden = true; $('#formErr').textContent = '';
+    setPhotoStatus($('#photoStatusTask'), '', '');
     openOverlay('formOverlay');
     setTimeout(function () { $('#fTitle').focus(); }, 40);
   }
@@ -2660,6 +2878,7 @@ select.input{
     $('#vNote').value = v ? (v.note || '') : '';
     $('#vLink').value = v ? (v.link || '') : '';
     $('#verErr').hidden = true; $('#verErr').textContent = '';
+    setPhotoStatus($('#photoStatusVer'), '', '');
     $('#btnVerSave').textContent = v ? '수정 저장' : ('v' + nextNo + ' 올리기');
     openOverlay('verOverlay');
     setTimeout(function () { $('#vNote').focus(); }, 40);
@@ -2953,6 +3172,7 @@ select.input{
     state.chatLinkOpen = !state.chatLinkOpen;
     updateChatComposerUI();
     if (state.chatLinkOpen) { var lk = $('#chatLink'); if (lk) try { lk.focus(); } catch (e) {} }
+    else setPhotoStatus($('#photoStatusChat'), '', '');
   }
   function sendChatAction() {
     var ta = $('#chatText');
@@ -2976,6 +3196,7 @@ select.input{
       state.chatDraft = ''; state.chatReplyTo = ''; state.chatAgenda = false; state.chatLinkOpen = false;
       if (ta) ta.value = '';
       if (linkEl) linkEl.value = '';
+      setPhotoStatus($('#photoStatusChat'), '', '');
       if (state.chatFilter === 'agenda' && item.kind !== 'agenda') state.chatFilter = 'all';
       state.pendingRender = false;
       renderAll();
@@ -3324,6 +3545,9 @@ select.input{
   $('#chatAgenda').addEventListener('click', toggleChatAgenda);
   $('#chatLinkToggle').addEventListener('click', toggleChatLink);
   $('#chatReplyCancel').addEventListener('click', clearChatReply);
+  bindPhotoButton('btnPhotoTask', 'photoFileTask', 'task');
+  bindPhotoButton('btnPhotoVer', 'photoFileVer', 'ver');
+  bindPhotoButton('btnPhotoChat', 'photoFileChat', 'chat');
 
   /* =========================================================
      시동
@@ -3381,6 +3605,9 @@ select.input{
     normalizeLinkList: normalizeLinkList,
     buildCopyText: function () { var t = findTask(state.detailId); return t ? buildCopyText(t) : ''; },
     chat: function () { return { count: state.chat.length, view: state.view, filter: state.chatFilter, replyTo: state.chatReplyTo, agenda: state.chatAgenda, editing: state.editingChatId, linkOpen: state.chatLinkOpen }; },
+    photo: function () { return { busy: !!state.photoBusy }; },
+    preparePhoto: preparePhoto,
+    appendPhotoLinks: appendPhotoLinks,
     buildChatCopyText: buildChatCopyText
   };
 

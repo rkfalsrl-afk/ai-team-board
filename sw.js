@@ -4,7 +4,7 @@
    같은 주소의 다른 앱(예: 다른 폴더)도 건드리지 않는다. */
 'use strict';
 
-const CACHE = 'ai-team-board-v1.3';
+const CACHE = 'ai-team-board-v1.4';
 const CACHE_PREFIX = 'ai-team-board-';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
