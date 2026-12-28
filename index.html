@@ -471,6 +471,16 @@ button.checkin-title:hover{color:#ffffff}
 .ver-item .gallery-thumb .zoom-dot{width:18px;height:18px;right:4px;bottom:4px}
 .ver-item .gallery-videos .media-frame{max-width:300px}
 .ver-item .gallery-sum{min-height:20px;font-size:11px;padding:0 8px}
+/* ---------- v1.7 사진 직접 이미지 주소 복사 (lh3) ---------- */
+.direct-copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 13px;border-radius:11px;border:1px solid #35507a;background:#16263c;color:#dbe9ff;font-size:12.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.direct-copy-btn:hover{border-color:#5b84bd;background:#1c3049}
+.direct-copy-btn:active{transform:scale(.98)}
+.direct-copy-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.gallery-head .direct-copy-btn{margin-left:auto}
+.direct-copy-btn.compact{padding:0 10px;font-size:12px;border-radius:10px}
+.lb-direct{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border-radius:11px;border:1px solid #2b3d55;background:rgba(18,28,41,.86);color:#8ec0ff;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap}
+.lb-direct:hover{border-color:#48688f;color:#cbe2ff}
+.lb-direct:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 @media (max-width:719px){
   .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ver-item .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -629,6 +639,7 @@ select.input{
 }
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast #toastMsg{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:480px){.toast #toastMsg{white-space:normal;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}}
 .toast button{
   flex:none;min-height:36px;padding:0 12px;border-radius:9px;
   border:1px solid #ffd166;background:rgba(255,200,87,.13);color:#ffd166;font-size:13px;font-weight:800;
@@ -745,6 +756,17 @@ select.input{
 .photo-status.err{color:#ff9c9c}
 .photo-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .chat-link-wrap .photo-row{margin-top:7px}
+/* ---------- v1.7 손가락 탭 반응 (안드로이드 더블탭 지연 제거 · 누르는 즉시 피드백) ---------- */
+button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card,.lb-btn,.gallery-thumb,a[href],.reply-quote,.chat-thumb,.media-thumb,input,select,textarea,[role="button"]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.lb-btn,.direct-copy-btn,.task-card,.gallery-thumb{transition:transform 60ms ease,opacity 60ms ease,background .15s,border-color .15s,filter .15s}
+.btn:active:not(:disabled),.icon-btn:active,.tab:active,.chip:active,.btab:active,.vtab:active,.sbtn:active:not(:disabled),.mini-btn:active,.mini-ic:active,.lb-btn:active:not(:disabled),.direct-copy-btn:active,.task-card:active,.lb-direct:active,.reply-quote:active{transform:scale(.96);opacity:.85}
+.btn.is-busy{opacity:.55;pointer-events:none}
+.list-loading{display:flex;align-items:center;gap:7px;margin:6px 2px 0;padding:14px 6px;color:#9fb3ce;font-size:13px;font-weight:700}
+.list-loading .ic{color:#7cb3ff;animation:atbSpin 1s linear infinite}
+@keyframes atbSpin{to{transform:rotate(360deg)}}
+.sync-info.syncing{color:#9fb3ce}
+.sync-info.syncing::before{background:#7cb3ff;box-shadow:0 0 7px rgba(124,179,255,.7);animation:atbPulse 1s ease-in-out infinite}
+@keyframes atbPulse{0%,100%{opacity:.35}50%{opacity:1}}
 </style>
 </head>
 <body>
@@ -826,7 +848,7 @@ select.input{
       </div>
     </div>
   </section>
-  <footer class="foot">AI 팀 작업 보드 v1.6 · © 2026 일마</footer>
+  <footer class="foot">AI 팀 작업 보드 v1.7 · © 2026 일마</footer>
 </main>
 
 <!-- ================= 상세 ================= -->
@@ -1037,6 +1059,7 @@ select.input{
   <div class="lightbox-in">
     <div class="lightbox-bar">
       <span class="lightbox-title" id="lightboxTitle">이미지 크게 보기</span>
+      <a class="lb-direct" id="lightboxDirect" href="#" target="_blank" rel="noopener" hidden>📥 직접 받기</a>
       <a class="icon-btn" id="lightboxOpen" href="#" target="_blank" rel="noopener noreferrer" aria-label="원본 링크 열기" title="원본 링크 열기"></a>
       <button type="button" class="icon-btn" id="lightboxClose" data-close="lightboxOverlay" aria-label="닫기" title="닫기"></button>
     </div>
@@ -1067,7 +1090,7 @@ select.input{
      상수 · 기본값
      ========================================================= */
   var APP_ID = 'ai-team-board';
-  var APP_VERSION = 'v1.6';
+  var APP_VERSION = 'v1.7';
   var MEMBERS = ['민기', '일마', '몽실이', '미르', '데이몬'];
   var ASSIGNEES = ['일마', '몽실이', '미르', '데이몬'];
   var CATEGORIES = ['주간 만화', '쇼츠/영상', '블로그', '크몽/앱', '이모티콘', '네크로맨서', '기타'];
@@ -1083,6 +1106,8 @@ select.input{
   var DEMO_KEY = 'atb_demo';
   var POLL_MS = 15000;
   var UNDO_MS = 5000;
+  var SUBMIT_COOLDOWN_MS = 500;      /* v1.7: 제출 버튼 최소 잠금(연타·더블탭 방지) */
+  var SAME_TEXT_GUARD_MS = 3000;     /* v1.7: 3초 안 같은 사람이 같은 글 두 번 금지 */
   var URL_RE = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/(exec|dev)(\?.*)?$/;
 
   /* =========================================================
@@ -1259,6 +1284,67 @@ select.input{
     if (q && DRIVE_ID_RE.test(q)) return q;
     return '';
   }
+  /* =========================================================
+     v1.7 사진 직접 이미지 주소 — 서버(Code.gs)가 v1.6 이어도 · 체험 모드에서도
+     클라이언트에서 구글 드라이브 사진 링크를 ‘사진 바로열기 주소’로 바꿄다.
+     https://drive.google.com/file/d/<ID>/view · open?id= · uc?id= · thumbnail?id= ·
+     https://lh3.googleusercontent.com/d/<ID>(=w1600 같은 꼬리 포함) → https://lh3.googleusercontent.com/d/<ID>
+     폴더 링크(/drive/folders/...)는 바꾸지 않는다.
+     ========================================================= */
+  function driveFileId(url) {
+    var s = String(url == null ? '' : url).trim();
+    if (!s) return '';
+    var m = s.match(/^https?:\/\/([^\/?#]+)([^?#]*)(\?[^#]*)?/i);
+    if (!m) return '';
+    var host = String(m[1]).toLowerCase().replace(/^www\./, '');
+    var path = String(m[2] || '');
+    var query = String(m[3] || '');
+    if (host === 'lh3.googleusercontent.com') {
+      var ml = path.match(/^\/d\/([A-Za-z0-9_-]{8,})(?:=.*)?\/?$/);
+      return ml ? ml[1] : '';
+    }
+    if (host !== 'drive.google.com') return '';
+    if (/\/folders(\/|$)/.test(path)) return '';
+    var mf = path.match(/\/file\/d\/([A-Za-z0-9_-]{8,})/);
+    if (mf) return mf[1];
+    var mq = query.match(/[?&]id=([^&#]*)/);
+    if (mq) {
+      var id = '';
+      try { id = decodeURIComponent(String(mq[1])).trim(); } catch (e) { id = String(mq[1]).trim(); }
+      if (DRIVE_ID_RE.test(id)) return id;
+    }
+    return '';
+  }
+  function toDirectDriveUrl(url) {
+    var raw = String(url == null ? '' : url);
+    var id = driveFileId(raw);
+    if (!id) return raw;
+    return 'https://lh3.googleusercontent.com/d/' + id;
+  }
+  function directLinksOf(rawLinkText) {
+    return parseLinks(rawLinkText).map(function (u) { return toDirectDriveUrl(u); });
+  }
+  function driveLinkCount(links) {
+    var n = 0;
+    (links || []).forEach(function (u) { if (driveFileId(u)) n++; });
+    return n;
+  }
+  /* 돌려줄 directLinks — 서버 응답에 있으면 그대로, 없으면(v1.6 서버 · 체험 모드) 링크에서 바로 만든다 */
+  function directLinksFor_(obj) {
+    if (obj && Array.isArray(obj.directLinks) && obj.directLinks.length) return obj.directLinks.slice();
+    return directLinksOf(obj ? obj.link : '');
+  }
+  /* 링크 목록에 드라이브 사진이 하나라도 있으면 ‘직접 이미지 주소 복사’ 버튼 HTML */
+  function directCopyBtnHtml(links, where, vid, compact) {
+    var d = driveLinkCount(links);
+    if (!d) return '';
+    var n = (links || []).length;
+    var allDrive = d === n;
+    var label = '📥 직접 이미지 주소 복사' + (n > 1 ? ' (' + n + (allDrive ? '장' : '개') + ')' : '');
+    return '<button type="button" class="direct-copy-btn' + (compact ? ' compact' : '') + '" data-act="copy-direct" data-dwhere="' + esc(where) + '"' +
+      (vid ? ' data-vid="' + esc(vid) + '"' : '') +
+      ' title="미르(네이버 버드)에 붙여넣으면 바로 보여요" aria-label="' + esc(label.replace('📥 ', '')) + '">' + esc(label) + '</button>';
+  }
   /* 반환: { kind:'youtube', videoId, shorts, src, original } | { kind:'image', src, original, drive, fileId } | null */
   function parseMedia(raw) {
     var s = safeHref(raw);
@@ -1279,6 +1365,11 @@ select.input{
     if (host === 'drive.google.com') {
       var fid = driveIdFromUrl(u);
       if (fid) return { kind: 'image', drive: true, fileId: fid, src: 'https://drive.google.com/thumbnail?id=' + fid + '&sz=w1200', original: s };
+      return null;
+    }
+    if (host === 'lh3.googleusercontent.com') {
+      var lid = driveFileId(s);
+      if (lid) return { kind: 'image', drive: true, fileId: lid, src: s, original: s };
       return null;
     }
     if (IMG_EXT_RE.test(u.pathname)) return { kind: 'image', drive: false, src: s, original: s };
@@ -1336,7 +1427,14 @@ select.input{
     if (arr.length === 1) {
       var one = parseMedia(arr[0]);
       if (!one) return '';
-      return mediaPreviewHtml(one, { title: opts.title || '' });
+      var onePrev = mediaPreviewHtml(one, { title: opts.title || '' });
+      if (opts.directBtn) {
+        return '<div class="gallery-head direct-head">' +
+          (one.kind === 'image' ? '<span class="gallery-sum">' + ic('image', 13) + '이미지 1장 · 눌러서 크게 보기</span>' : '') +
+          opts.directBtn +
+        '</div>' + onePrev;
+      }
+      return onePrev;
     }
     var items = arr.map(function (u, i) { return { url: u, line: i + 1, media: parseMedia(u) }; });
     var imgs = items.filter(function (it) { return it.media && it.media.kind === 'image'; });
@@ -1353,6 +1451,7 @@ select.input{
         '<span class="gallery-sum" data-imgs="' + imgs.length + '">' + ic('image', 13) + imgs.length + '장 · 눌러서 크게 보기</span>' +
         (vids.length ? '<span class="gallery-extra">· 영상 ' + vids.length + '개</span>' : '') +
         (others.length ? '<span class="gallery-extra">· 링크 ' + others.length + '개</span>' : '') +
+        (opts.directBtn || '') +
       '</div>';
       h += '<div class="gallery-grid" role="group" aria-label="이미지 ' + imgs.length + '장 갤러리">';
       imgs.forEach(function (it, k) {
@@ -1490,6 +1589,24 @@ select.input{
     refreshCount: 0,
     lastSyncAt: null,
     lastSyncError: '',
+    syncing: false,
+    excludedCounts: {},
+    extraCats: {},
+    lazyLoadingCat: '',
+    fromCacheAt: 0,
+    commentInFlight: {},
+    commentCooldownUntil: {},
+    chatInFlight: false,
+    chatCooldownUntil: 0,
+    approveInFlight: {},
+    approveCooldownUntil: {},
+    createInFlight: false,
+    createCooldownUntil: 0,
+    lastCommentKey: '',
+    lastCommentAt: 0,
+    lastCommentTaskId: '',
+    lastChatKey: '',
+    lastChatAt: 0,
     serverMe: null,
     pendingDelete: null,
     toastTimer: null,
@@ -2389,11 +2506,25 @@ select.input{
   var layerSeq = 0;
   var pendingPopCount = 0;
   var pendingPopTimer = null;
+  /* v1.7: 레이어를 닫은 직후(history.go(-1) 가 아직 안 끝났을 때) 새 레이어를 열면
+     옛 pop 이 새 레이어를 닫아 버리는 경쟁을 막는다 — pop 이 끝난 뒤에 pushState 를 미뤄서 한다 */
+  var popInFlight = false;
+  var popInFlightTimer = null;
+  var deferredPush = false;
 
+  function flushDeferredPush_() {
+    if (!deferredPush || popInFlight || pendingPopCount > 0) return;
+    deferredPush = false;
+    for (var i = 0; i < layerStack.length; i++) layerStack[i].afterPop = false;
+    var top = layerStack[layerStack.length - 1];
+    if (top) { try { history.pushState({ atbLayer: top.token }, ''); } catch (e) {} }
+  }
   function layerOpen(id, closeFn) {
     if (layerStack.some(function (l) { return l.id === id; })) return;
     var token = 'L' + (++layerSeq);
-    layerStack.push({ id: id, token: token, close: closeFn });
+    var afterPop = !!(popInFlight || pendingPopCount > 0 || deferredPush);
+    layerStack.push({ id: id, token: token, close: closeFn, afterPop: afterPop });
+    if (afterPop) { deferredPush = true; return; }   /* 곧 도착할 popstate 뒤에 pushState */
     try { history.pushState({ atbLayer: token }, ''); } catch (e) {}
   }
   function layerClose(id, fromHistory) {
@@ -2406,20 +2537,38 @@ select.input{
       clearTimeout(pendingPopTimer);
       pendingPopTimer = setTimeout(function () {
         var n = pendingPopCount; pendingPopCount = 0;
-        if (n > 0) { try { history.go(-n); } catch (e) {} }
+        if (n > 0) {
+          popInFlight = true;
+          clearTimeout(popInFlightTimer);
+          popInFlightTimer = setTimeout(function () { popInFlight = false; flushDeferredPush_(); }, 400);
+          try { history.go(-n); } catch (e) { popInFlight = false; clearTimeout(popInFlightTimer); flushDeferredPush_(); }
+        }
       }, 0);
     }
     return true;
   }
   window.addEventListener('popstate', function () {
     var cur = (history.state && history.state.atbLayer) || null;
+    var curSeq = cur ? Number(String(cur).replace(/^L/, '')) : 0;
     var idx = -1;
     for (var i = 0; i < layerStack.length; i++) if (layerStack[i].token === cur) { idx = i; break; }
     while (layerStack.length > idx + 1) {
-      var top = layerStack.pop();
+      var top = layerStack[layerStack.length - 1];
+      /* v1.7: 이 pop 이 시작된 뒤에 열린 레이어(afterPop)는 닫지 않고, pop 이 끝나면 pushState 를 한다 */
+      if (top.afterPop) { deferredPush = true; break; }
+      /* v1.7: 레이어를 닫은 직후(history.go(-1) 가 뒤늦게 도착) 그 위에 새 레이어를 연 경우,
+         이 옛 pop 은 새 레이어보다 먼저 생긴 자리(cur)로 떨어지므로 새 레이어를 닫지 않는다 */
+      if (idx === -1 && curSeq > 0) {
+        var topSeq = Number(String(top.token).replace(/^L/, ''));
+        if (topSeq > curSeq) break;
+      }
+      layerStack.pop();
       try { top.close(true); } catch (e) {}
     }
+    popInFlight = false;
+    clearTimeout(popInFlightTimer);
     syncViewFromHistory_();
+    flushDeferredPush_();
   });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape' && e.key !== 'Esc') return;
@@ -2455,6 +2604,7 @@ select.input{
       var le = $('#lightboxErr'); if (le) { le.hidden = true; le.innerHTML = ''; }
       lbState = { items: [], idx: 0 };
       var ln = $('#lightboxNav'); if (ln) ln.hidden = true;
+      var ld = $('#lightboxDirect'); if (ld) { ld.setAttribute('href', '#'); ld.hidden = true; }
     }
     if (!document.querySelector('.overlay.open')) document.body.classList.remove('has-modal');
     setTimeout(flushPendingRender, 30);
@@ -2560,19 +2710,99 @@ select.input{
   /* =========================================================
      데이터 불러오기 / 새로고침
      ========================================================= */
+  /* ---------- v1.7: 서버 목록 빠른 열기 — 지난번 목록을 기기에 캐시해 두고 먼저 바로 그린다 ---------- */
+  var SRV_CACHE_KEY = 'atb_srv_cache';
+  function saveServerCache_() {
+    if (!isServer()) return;
+    try {
+      var payload = {
+        url: String(state.cfg.url || ''),
+        tasks: state.tasks.filter(function (t) { return !t._pending; }),
+        chat: state.chat.filter(function (c) { return !c._pending; }),
+        checkins: state.checkins || [],
+        excludedCounts: state.excludedCounts || {},
+        extraCats: state.extraCats || {},
+        at: Date.now()
+      };
+      localStorage.setItem(SRV_CACHE_KEY, JSON.stringify(payload));
+    } catch (e) { /* 용량 초과·사생활 모드 저장 불가는 조용히 넘어간다 */ }
+  }
+  function loadServerCache_() {
+    if (!isServer()) return false;
+    try {
+      var raw = localStorage.getItem(SRV_CACHE_KEY);
+      if (!raw) return false;
+      var j = JSON.parse(raw);
+      if (!j || j.url !== String(state.cfg.url || '') || !Array.isArray(j.tasks)) return false;
+      state.tasks = j.tasks.map(normalizeTask);
+      state.chat = (Array.isArray(j.chat) ? j.chat : []).map(normalizeChat);
+      state.checkins = (Array.isArray(j.checkins) ? j.checkins : []).map(normalizeCheckin);
+      state.excludedCounts = (j.excludedCounts && typeof j.excludedCounts === 'object') ? j.excludedCounts : {};
+      state.extraCats = (j.extraCats && typeof j.extraCats === 'object') ? j.extraCats : {};
+      state.fromCacheAt = Number(j.at) || 0;
+      return state.tasks.length > 0 || state.chat.length > 0 || state.checkins.length > 0;
+    } catch (e) { return false; }
+  }
+  /* v1.7: 목록 요청에는 늘 ‘네크로맨서’를 빼고 받는다 (응답 ~50% 작다) — 칩을 누를 때만 그 분류를 따로 받는다 */
+  function listPayload_() {
+    return { excludeCategory: EXCLUDED_IN_ALL };
+  }
+  function applyMainList_(r) {
+    var incoming = (Array.isArray(r.tasks) ? r.tasks : []).map(normalizeTask);
+    if (r.excludedCounts && typeof r.excludedCounts === 'object') state.excludedCounts = r.excludedCounts;
+    /* 따로 불러 둔 분류(네크로맨서) 작업은 서버 응답에 없어도 지우지 않고 유지한다 */
+    var have = {};
+    incoming.forEach(function (t) { have[t.id] = true; });
+    var exclNames = Object.keys(state.excludedCounts || {});
+    var keep = [];
+    if (exclNames.length) {
+      state.tasks.forEach(function (t) {
+        if (!have[t.id] && state.extraCats[t.category] && exclNames.indexOf(t.category) >= 0) keep.push(t);
+      });
+    }
+    state.tasks = incoming.concat(keep);
+    state.chat = (Array.isArray(r.chat) ? r.chat : []).map(normalizeChat);
+    state.checkins = (Array.isArray(r.checkins) ? r.checkins : []).map(normalizeCheckin);
+    state.serverMe = r.me || null;
+    state.lastSyncError = '';
+  }
+  /* v1.7: ‘네크로맨서’ 칩을 처음 눌렀을 때 그 분류만 따로 받아 합친다 */
+  function loadLazyCategory(cat) {
+    if (!isServer() || !cat) return;
+    if (state.extraCats[cat] || state.lazyLoadingCat === cat) return;
+    if (state.excludedCounts && typeof state.excludedCounts[cat] !== 'number') return;   /* 서버가 빠놓은 분류가 아니면 이미 다 있다 */
+    state.lazyLoadingCat = cat;
+    renderList();
+    api('list', { category: cat }).then(function (r) {
+      var incoming = (Array.isArray(r.tasks) ? r.tasks : []).map(normalizeTask);
+      state.tasks = state.tasks.filter(function (t) { return t.category !== cat; }).concat(incoming);
+      state.extraCats[cat] = true;
+      state.lazyLoadingCat = '';
+      if (Array.isArray(r.chat)) state.chat = r.chat.map(normalizeChat);
+      reapplyOptimistic_();
+      saveServerCache_();
+      renderAll();
+    }).catch(function (err) {
+      state.lazyLoadingCat = '';
+      renderAll();
+      showToast('‘' + cat + '’ 작업을 불러오지 못했어요: ' + netErrMsg(err), 3200);
+    });
+  }
   function loadData() {
     if (isServer()) {
-      return api('list', {}).then(function (r) {
-        state.tasks = (Array.isArray(r.tasks) ? r.tasks : []).map(normalizeTask);
-        state.chat = (Array.isArray(r.chat) ? r.chat : []).map(normalizeChat);
-        state.checkins = (Array.isArray(r.checkins) ? r.checkins : []).map(normalizeCheckin);
-        state.serverMe = r.me || null;
-        state.lastSyncAt = new Date(); state.lastSyncError = '';
+      state.syncing = true;
+      updateSyncInfoDirect();
+      return api('list', listPayload_()).then(function (r) {
+        applyMainList_(r);
+        state.syncing = false;
+        state.lastSyncAt = new Date();
         reapplyOptimistic_();
         state.refreshCount++;
+        saveServerCache_();
         applyDataAndRender();
         return true;
       }).catch(function (err) {
+        state.syncing = false;
         state.lastSyncError = netErrMsg(err);
         state.lastSyncAt = new Date();
         renderHeaderState();
@@ -2597,13 +2827,13 @@ select.input{
     state.refreshing = true;
     var p;
     if (isServer()) {
-      p = api('list', {}).then(function (r) {
-        state.tasks = (Array.isArray(r.tasks) ? r.tasks : []).map(normalizeTask);
-        state.chat = (Array.isArray(r.chat) ? r.chat : []).map(normalizeChat);
-        state.checkins = (Array.isArray(r.checkins) ? r.checkins : []).map(normalizeCheckin);
-        state.serverMe = r.me || null;
-        state.lastSyncError = '';
-      }).catch(function (err) { state.lastSyncError = netErrMsg(err); });
+      state.syncing = true;
+      updateSyncInfoDirect();
+      p = api('list', listPayload_()).then(function (r) {
+        applyMainList_(r);
+        state.syncing = false;
+        saveServerCache_();
+      }).catch(function (err) { state.syncing = false; state.lastSyncError = netErrMsg(err); });
     } else {
       try {
         var raw = localStorage.getItem(DEMO_KEY);
@@ -2632,9 +2862,11 @@ select.input{
      ========================================================= */
   function updateSyncInfoDirect() {
     var el = $('#syncInfo'); if (!el) return;
-    el.classList.toggle('err', !!state.lastSyncError);
+    el.classList.toggle('err', !!state.lastSyncError && !state.syncing);
+    el.classList.toggle('syncing', !!state.syncing);
     var t = state.lastSyncAt ? fmtClock(state.lastSyncAt) : '—';
-    if (isServer()) el.textContent = state.lastSyncError ? ('연결 오류 · ' + t) : ('서버 확인 ' + t);
+    if (state.syncing) el.textContent = '동기화 중…';
+    else if (isServer()) el.textContent = state.lastSyncError ? ('연결 오류 · ' + t) : ('서버 확인 ' + t);
     else el.textContent = '기기 저장 ' + t;
     el.title = state.lastSyncError || '마지막 확인 시각';
     document.body.setAttribute('data-refresh-count', String(state.refreshCount));
@@ -2764,8 +2996,12 @@ select.input{
              (isDoneTab() || state.filterStatus === '전체' || t.status === state.filterStatus);
     });
     var all = ['전체'].concat(CATEGORIES);
+    var exCounts = state.excludedCounts || {};
     $('#catChips').innerHTML = all.map(function (c) {
-      var n = c === '전체' ? base.filter(function (t) { return t.category !== EXCLUDED_IN_ALL; }).length : base.filter(function (t) { return t.category === c; }).length;
+      var n;
+      if (c === '전체') n = base.filter(function (t) { return t.category !== EXCLUDED_IN_ALL; }).length;
+      else if (typeof exCounts[c] === 'number' && !state.extraCats[c]) n = exCounts[c];   /* v1.7: 아직 안 불러온 분류 개수는 서버가 알려 준 값 */
+      else n = base.filter(function (t) { return t.category === c; }).length;
       var on = state.filterCategory === c;
       var isAll = c === '전체';
       return '<button type="button" class="chip' + (on ? ' active' : '') + '" data-cat="' + esc(c) + '" aria-pressed="' + on + '"' +
@@ -2774,6 +3010,13 @@ select.input{
     }).join('');
   }
   function renderList() {
+    if (state.lazyLoadingCat && state.filterCategory === state.lazyLoadingCat) {
+      /* v1.7: ‘네크로맨서’ 칩을 처음 눌러 따로 불러오는 동안 목록 안에 가벼운 안내 */
+      $('#list').innerHTML = '<p class="list-loading" id="listLoading">' + ic('refresh', 14) + '‘' + esc(state.lazyLoadingCat) + '’ 작업을 불러오는 중…</p>';
+      $('#list').hidden = false;
+      $('#empty').hidden = true;
+      return;
+    }
     var list = filteredTasks();
     $('#list').innerHTML = list.map(taskCard).join('');
     $('#list').hidden = list.length === 0;
@@ -3038,8 +3281,9 @@ select.input{
     var hiddenComments = comments.filter(function (c) { return !pendingHidden('comment', t.id, c.id); });
     var visibleVers = vers.filter(function (x) { return !pendingHidden('version', t.id, x.id); });
     var mainLinks = parseLinks(t.link);
+    var mainDirectBtn = directCopyBtnHtml(mainLinks, 'main', '', false);
     var href = mainLinks.length === 1 ? mainLinks[0] : '';
-    var mainGallery = mainLinks.length ? mediaBlockHtml(mainLinks, { title: t.title, category: t.category, gid: t.id + ':main', compact: false }) : '';
+    var mainGallery = mainLinks.length ? mediaBlockHtml(mainLinks, { title: t.title, category: t.category, gid: t.id + ':main', compact: false, directBtn: mainDirectBtn }) : '';
 
     var html = '';
     /* --- 머리 --- */
@@ -3095,7 +3339,8 @@ select.input{
       var vlinks = parseLinks(x.link);
       var vlink = vlinks.length === 1 ? vlinks[0] : '';
       var sameAsMain = vlinks.length > 0 && linksKey(vlinks) === linksKey(mainLinks);
-      var vprev = (vlinks.length && !sameAsMain) ? mediaBlockHtml(vlinks, { title: t.title + ' v' + x.no, category: t.category, gid: t.id + ':v:' + x.id, compact: true }) : '';
+      var vDirectBtn = directCopyBtnHtml(vlinks, 'ver', x.id, true);
+      var vprev = (vlinks.length && !sameAsMain) ? mediaBlockHtml(vlinks, { title: t.title + ' v' + x.no, category: t.category, gid: t.id + ':v:' + x.id, compact: true, directBtn: vDirectBtn }) : '';
       html += '<li class="ver-item' + (isLatest ? ' latest' : '') + '" data-vid="' + esc(x.id) + '">' +
         '<div class="ver-badge">v' + esc(String(x.no)) + '</div>' +
         '<div class="ver-main">' +
@@ -3121,7 +3366,7 @@ select.input{
         '<span class="muted">· 내 이름은 [설정]에서 바뀌어요</span></div>' +
       '<textarea id="commentText" rows="2" maxlength="2000" placeholder="검토 의견을 적어 주세요 (최신 버전 v' + esc(String(latestNo_)) + ' 기준)" aria-label="검토 의견 입력">' + esc(draft) + '</textarea>' +
       '<div class="composer-foot"><span class="hint">Ctrl+Enter로도 등록</span><span class="c-err" id="commentErr"></span><span class="grow"></span>' +
-        '<button type="button" class="btn primary sm" id="btnAddComment">' + ic('send', 14) + '의견 등록</button></div>' +
+        '<button type="button" class="btn primary sm' + (state.commentInFlight[t.id] ? ' is-busy' : '') + '" id="btnAddComment"' + (state.commentInFlight[t.id] ? ' disabled' : '') + '>' + ic('send', 14) + '의견 등록</button></div>' +
     '</div>';
 
     html += '<ul class="comment-list" id="dComments">';
@@ -3205,6 +3450,13 @@ select.input{
     img.hidden = false; img.src = it.src;
     if (it.href) { openA.setAttribute('href', it.href); openA.hidden = false; }
     else { openA.setAttribute('href', '#'); openA.hidden = true; }
+    /* v1.7: 드라이브 사진이면 ‘📥 직접 받기’ 링크(lh3 사진 바로열기 주소) */
+    var dirA = $('#lightboxDirect');
+    if (dirA) {
+      var did = driveFileId(it.href || '') || driveFileId(it.src || '');
+      if (did) { dirA.setAttribute('href', 'https://lh3.googleusercontent.com/d/' + did); dirA.hidden = false; }
+      else { dirA.setAttribute('href', '#'); dirA.hidden = true; }
+    }
     var nav = $('#lightboxNav'), pos = $('#lightboxPos');
     var multi = lbState.items.length > 1;
     if (nav) nav.hidden = !multi;
@@ -3266,6 +3518,9 @@ select.input{
   }
   $('#taskForm').addEventListener('submit', function (e) {
     e.preventDefault();
+    /* v1.7: 연타(더블탭·Enter 두 번) 방지 — 저장 중이면 두 번 보내지 않는다 */
+    var nowMs = Date.now();
+    if (state.createInFlight) return;
     var mode = state.formMode, id = state.formTaskId;
     var title = $('#fTitle').value.trim();
     var category = $('#fCategory').value;
@@ -3291,7 +3546,9 @@ select.input{
       return;
     }
     errEl.hidden = true;
-    var btn = $('#btnFormSave'); btn.disabled = true;
+    state.createInFlight = true;
+    state.createCooldownUntil = nowMs + SUBMIT_COOLDOWN_MS;
+    var btn = $('#btnFormSave'); btn.disabled = true; btn.classList.add('is-busy');
     var p;
     if (mode === 'create') {
       p = opCreateTask({ title: title, category: category, assignee: assignee, description: desc, link: link || '', versionNote: vnote });
@@ -3302,8 +3559,16 @@ select.input{
       replaceTask(t); renderAll(); closeOverlay('formOverlay');
       showToast(mode === 'create' ? '작업을 등록했어요 · 상태: 업로드' : '작업을 수정했어요', 2200);
     }).catch(function (err) {
+      state.createCooldownUntil = 0;
       fail(netErrMsg(err));
-    }).then(function () { btn.disabled = false; });
+    }).then(function () {
+      var finish = function () {
+        state.createInFlight = false;
+        btn.disabled = false; btn.classList.remove('is-busy');
+      };
+      var remain = (nowMs + SUBMIT_COOLDOWN_MS) - Date.now();
+      if (remain > 0) setTimeout(finish, remain); else finish();
+    });
   });
 
   /* =========================================================
@@ -3359,6 +3624,10 @@ select.input{
   function addCommentAction() {
     var t = findTask(state.detailId); if (!t) return;
     var ta = $('#commentText'); if (!ta) return;
+    var nowMs = Date.now();
+    var taskId = t.id;
+    /* v1.7: 연타(더블탭) 방지 — 저장 중이면 두 번 보내지 않는다 (버튼도 잠금) */
+    if (state.commentInFlight[taskId]) return;
     var text = ta.value.trim();
     var errEl = $('#commentErr');
     if (!text) { errEl.textContent = '의견을 한 줄 적어 주세요.'; ta.focus(); return; }
@@ -3366,9 +3635,18 @@ select.input{
       showDialog({ kind: 'alert', title: '올릴 수 없는 내용이에요', danger: true, icon: 'shield', message: NOTICE_TEXT + ' — 다른 내용으로 바꿔 주세요.', okText: '알았어요' });
       return;
     }
+    /* v1.7: 3초 안에 같은 사람이 같은 의견을 또 보내려 하면 무시 (서버에 두 번 올라가는 일 방지) */
+    var ckey = String(state.cfg.name || '') + '\u0001' + text;
+    if (state.lastCommentKey === ckey && (nowMs - state.lastCommentAt) < SAME_TEXT_GUARD_MS) {
+      ta.value = ''; state.drafts[taskId] = '';
+      showToast('방금 같은 의견을 남겼어요', 1600);
+      return;
+    }
     errEl.textContent = '';
-    var taskId = t.id;
-    var btn = $('#btnAddComment'); if (btn) btn.disabled = true;
+    state.commentInFlight[taskId] = true;
+    state.commentCooldownUntil[taskId] = nowMs + SUBMIT_COOLDOWN_MS;
+    state.lastCommentKey = ckey; state.lastCommentAt = nowMs; state.lastCommentTaskId = taskId;
+    var btn = $('#btnAddComment'); if (btn) { btn.disabled = true; btn.classList.add('is-busy'); }
     /* v1.6 낙관적 표시: 저장을 기다리지 않고 의견을 먼저 보여 주고 입력칸을 비운다
        (입력칸·포커스·커서를 지키려고 전체를 다시 그리지 않고 의견 목록 끝에만 끼워 넣는다) */
     var tempId = newOptId_('c');
@@ -3390,11 +3668,23 @@ select.input{
       dropOptimisticComment_(tempId);
       state.drafts[taskId] = text;
       state.pendingRender = false;
+      /* 실패하면 같은 글을 다시 칠 수 있게 잠금·가드를 풀어 준다 */
+      if (state.lastCommentKey === ckey) { state.lastCommentKey = ''; state.lastCommentAt = 0; }
+      state.commentCooldownUntil[taskId] = 0;
       renderAll();
       var ta2 = $('#commentText'); if (ta2 && state.detailId === taskId) ta2.value = text;
       var er2 = $('#commentErr'); if (er2) er2.textContent = netErrMsg(err);
       showToast('의견을 남기지 못했어요: ' + netErrMsg(err), 3200);
-    }).then(function () { if (btn) btn.disabled = false; });
+    }).then(function () {
+      /* 최소 500ms 는 버튼을 잠가 둔다 (연타 방지) — 끝나면 버튼을 다시 연다 */
+      var finish = function () {
+        delete state.commentInFlight[taskId];
+        var cur = $('#btnAddComment'); if (cur) { cur.disabled = false; cur.classList.remove('is-busy'); }
+        if (btn) { btn.disabled = false; btn.classList.remove('is-busy'); }
+      };
+      var remain = (nowMs + SUBMIT_COOLDOWN_MS) - Date.now();
+      if (remain > 0) setTimeout(finish, remain); else finish();
+    });
   }
   /* 저장 중인 의견을 상세 화면의 의견 목록 끝에 바로 끼워 넣는다 — textarea 를 다시 그리지 않아 글자·커서·포커스가 그대로다 */
   function appendPendingCommentDom_(t, c) {
@@ -3526,33 +3816,42 @@ select.input{
     if (!isServer()) return true;
     return !!(state.serverMe && state.serverMe.role === 'owner' && state.cfg.key);
   }
-  /* v1.6: 최종승인 — 확인을 누르면 서버 응답을 기다리지 않고 상태와 완료 탭으로 먼저 옮긴다. 실패하면 되돌린다 */
-  function doApproveOptimistic(t, key) {
-    var snap = beginOptimisticTask_(t.id, { status: '최종승인', prevStatus: t.status, approvedBy: '민기', approvedAt: nowIso(), updatedAt: nowIso() }, 'done', '전체');
+  /* v1.7: 최종승인 — 소유자(체험 모드 · 승인 키 저장)는 누르는 즉시 낙관적으로 최종승인한다.
+     · 확인창 없이 바로 · 지금 보고 있는 탭(진행중) 그대로 — 승인된 작업은 완료 탭으로 옮겨져 개수만 바뀜
+     · opts.closeDetail 이면 열려 있던 상세를 닫고 토스트. 실패하면 상태·탭을 되돌리고 오류 안내 */
+  function doApproveOptimistic(t, key, opts) {
+    opts = opts || {};
+    if (state.approveInFlight[t.id]) return Promise.resolve(null);
+    if (Date.now() < (state.approveCooldownUntil[t.id] || 0)) return Promise.resolve(null);
+    state.approveInFlight[t.id] = true;
+    var snap = beginOptimisticTask_(t.id, { status: '최종승인', prevStatus: t.status, approvedBy: '민기', approvedAt: nowIso(), updatedAt: nowIso() });
+    state.approveCooldownUntil[t.id] = Date.now() + SUBMIT_COOLDOWN_MS;
+    if (opts.closeDetail && state.detailId === t.id) closeOverlay('detailOverlay');
     return opApprove(t.id, key, snap ? snap.status : undefined).then(function (updated) {
+      delete state.approveInFlight[t.id];
       dropOptimisticTask_(t.id);
       replaceTask(updated); state.pendingRender = false;
-      state.boardTab = 'done'; state.filterStatus = '전체';
       if (!isServer()) saveDemoTasks();
       renderAll();
-      showToast('최종승인 완료 · 완료 탭으로 옮겼어요', 2600);
+      showToast('최종승인 완료 — 완료 탭으로 옮겼어요', 2600);
       return null;
     }).catch(function (err) {
+      delete state.approveInFlight[t.id];
+      state.approveCooldownUntil[t.id] = 0;
       rollbackOptimisticTask_(t.id, snap);
       showToast('최종승인하지 못했어요: ' + netErrMsg(err), 3200);
+      if (!opts.fromDialog) showDialog({ kind: 'alert', title: '최종승인하지 못했어요', message: netErrMsg(err), danger: true, icon: 'seal', okText: '알았어요' });
       return { error: netErrMsg(err) };
     });
   }
   function askApprove() {
     var t = findTask(state.detailId); if (!t) return;
     if (t.status === '최종승인') return;
+    if (state.approveInFlight[t.id]) return;
+    if (Date.now() < (state.approveCooldownUntil[t.id] || 0)) return;
     if (canOneTapApprove()) {
-      showDialog({
-        kind: 'confirm', title: '최종승인', icon: 'seal', gold: true,
-        message: '이 작업을 최종승인할까요?\n‘' + t.title + '’',
-        okText: '최종승인', cancelText: '취소',
-        onOk: function () { return doApproveOptimistic(t, isServer() ? state.cfg.key : DEMO_OWNER_KEY); }
-      });
+      /* v1.7: 소유자는 확인창 없이 누르는 즉시 최종승인 (진짜 1탭) */
+      doApproveOptimistic(t, isServer() ? state.cfg.key : DEMO_OWNER_KEY, { closeDetail: true });
       return;
     }
     var prefill = (state.cfg.name === '민기' && state.cfg.key) ? state.cfg.key : '';
@@ -3562,7 +3861,7 @@ select.input{
       placeholder: '승인 키 (민기 전용)', password: true, value: prefill,
       hint: '승인 키는 설정에 저장된 내 키(민기) 또는 따로 받은 승인 키예요.',
       okText: '최종승인', cancelText: '취소',
-      onOk: function (key) { return doApproveOptimistic(t, key); }
+      onOk: function (key) { return doApproveOptimistic(t, key, { fromDialog: true }); }
     });
   }
   /* v1.6: 승인 취소 — 진행중 탭으로 먼저 되돌리고, 실패하면 승인 상태로 되돌린다 */
@@ -3659,6 +3958,28 @@ select.input{
       }
     });
   }
+  /* v1.7: 사진 직접 이미지 주소 복사 — 1컷~N컷 순서 그대로, 드라이브가 아닌 링크는 그대로 둔다 */
+  function copyDirectAction(actEl) {
+    var t = findTask(state.detailId); if (!t) return;
+    var where = actEl.getAttribute('data-dwhere') || 'main';
+    var src = t;
+    if (where === 'ver') {
+      var vid = actEl.getAttribute('data-vid') || '';
+      src = null;
+      (t.versions || []).forEach(function (x) { if (x.id === vid) src = x; });
+      if (!src) return;
+    }
+    var links = directLinksFor_(src);
+    if (!links.length) { showToast('복사할 사진 주소가 없어요', 2000); return; }
+    var text = links.join('\n');
+    copyToClipboard(text).then(function (ok) {
+      if (ok) {
+        showToast('사진 바로열기 주소 ' + links.length + '개를 복사했어요 (미르에 바로 붙여넣기 가능)', 2800);
+      } else {
+        showDialog({ kind: 'alert', title: '복사하지 못했어요', message: '아래 내용을 길게 눌러 직접 복사해 주세요.\n\n' + text, okText: '알았어요' });
+      }
+    });
+  }
 
   /* =========================================================
      대화방 동작 (v1.3) — 보내기 · 답글 · 멘션 · 수정 · 삭제 · 작업으로 등록 · 복사
@@ -3701,6 +4022,9 @@ select.input{
   }
   function sendChatAction() {
     var ta = $('#chatText');
+    var nowMs = Date.now();
+    /* v1.7: 연타(더블탭) 방지 — 보내는 중이면 두 번 보내지 않는다 (버튼도 잠금) */
+    if (state.chatInFlight) return;
     var text = ta ? ta.value.trim() : '';
     var errEl = $('#chatErr');
     if (!text) { if (errEl) errEl.textContent = '대화 내용을 한 줄 적어 주세요.'; if (ta) ta.focus(); return; }
@@ -3716,8 +4040,18 @@ select.input{
     if (errEl) errEl.textContent = '';
     var kind = state.chatAgenda ? 'agenda' : 'msg';
     var replyTo = state.chatReplyTo || '';
-    var btn = $('#btnChatSend'); if (btn) btn.disabled = true;
-    var payload = { text: text, link: link, kind: kind, replyTo: replyTo };
+    /* v1.7: 3초 안에 같은 사람이 같은 대화를 또 보내려 하면 무시 (서버에 두 번 올라가는 일 방지) */
+    var ckey = String(state.cfg.name || '') + '\u0001' + text + '\u0001' + (link || '') + '\u0001' + kind + '\u0001' + replyTo;
+    if (state.lastChatKey === ckey && (nowMs - state.lastChatAt) < SAME_TEXT_GUARD_MS) {
+      if (ta) ta.value = ''; state.chatDraft = '';
+      showToast('방금 같은 대화를 보냈어요', 1600);
+      return;
+    }
+    state.chatInFlight = true;
+    state.chatCooldownUntil = nowMs + SUBMIT_COOLDOWN_MS;
+    state.lastChatKey = ckey; state.lastChatAt = nowMs;
+    var btn = $('#btnChatSend'); if (btn) { btn.disabled = true; btn.classList.add('is-busy'); }
+    var payload = { text: text, link: link, kind: kind, replyTo: replyTo};
     /* v1.6 낙관적 표시: 보내기를 누르면 서버 응답을 기다리지 않고 말풍선(저장 중…)을 먼저 보여 주고 입력칸을 비운다 */
     var snap = { text: ta ? ta.value : text, link: linkEl ? linkEl.value : '', replyTo: state.chatReplyTo, agenda: state.chatAgenda, linkOpen: state.chatLinkOpen, filter: state.chatFilter };
     var tempId = newOptId_('ch');
@@ -3745,6 +4079,9 @@ select.input{
       flashChatItem(item.id);
     }).catch(function (err) {
       dropOptimisticChat_(tempId);
+      /* 실패하면 같은 글을 다시 칠 수 있게 잠금·가드를 풀어 준다 */
+      if (state.lastChatKey === ckey) { state.lastChatKey = ''; state.lastChatAt = 0; }
+      state.chatCooldownUntil = 0;
       /* 입력칸·답글·안건·링크 상태를 보내기 전 그대로 되돌린다 */
       state.chatReplyTo = snap.replyTo; state.chatAgenda = snap.agenda; state.chatLinkOpen = snap.linkOpen; state.chatFilter = snap.filter;
       state.chatDraft = snap.text;
@@ -3754,7 +4091,15 @@ select.input{
       state.pendingRender = false;
       renderAll();
       showToast('대화를 보내지 못했어요: ' + netErrMsg(err), 3200);
-    }).then(function () { if (btn) btn.disabled = false; });
+    }).then(function () {
+      var finish = function () {
+        state.chatInFlight = false;
+        var cur = $('#btnChatSend'); if (cur) { cur.disabled = false; cur.classList.remove('is-busy'); }
+        if (btn) { btn.disabled = false; btn.classList.remove('is-busy'); }
+      };
+      var remain = (nowMs + SUBMIT_COOLDOWN_MS) - Date.now();
+      if (remain > 0) setTimeout(finish, remain); else finish();
+    });
   }
   function flashChatItem(id) {
     if (!id) return;
@@ -3923,6 +4268,7 @@ select.input{
     errEl.hidden = true;
     state.cfg = { mode: mode, url: url, name: MEMBERS.indexOf(name) >= 0 ? name : '민기', key: key };
     state.boardTab = 'ongoing'; state.filterStatus = '전체';
+    state.excludedCounts = {}; state.extraCats = {}; state.lazyLoadingCat = '';   /* v1.7: 새 연결에는 목록 캐시 필터를 초기화 */
     saveCfg();
     closeOverlay('setOverlay');
     var btn = $('#btnSaveSettings'); btn.disabled = true;
@@ -3973,6 +4319,7 @@ select.input{
     var t = findTask(state.detailId);
     if (act === 'close-detail') { closeOverlay('detailOverlay'); return; }
     if (act === 'open-lightbox') { openLightbox(actEl); return; }
+    if (act === 'copy-direct') { copyDirectAction(actEl); return; }
     if (!t) return;
     if (act === 'edit-task') { openTaskForm('edit', t); return; }
     if (act === 'del-task') { askDeleteTask(t.id); return; }
@@ -4002,6 +4349,26 @@ select.input{
     if (!btn) return;
     var box = btn.closest('.media-box') || btn;
     box.innerHTML = mediaFallbackHtml(btn.getAttribute('data-href') || '');
+  }, true);
+  /* v1.7: 안드로이드에서 키보드가 올라온 채 버튼을 눌러도 첫 탭이 씹히지 않게
+     — 터치(pointerdown)에서 바로 처리하고, 뒤따라오는 click 한 번은 건너뛴다 (연타 잠금과 함께 동작) */
+  var _tapPtr = { id: '', at: 0 };
+  function _consumeTapPtr_(id) {
+    if (_tapPtr.id === id && (Date.now() - _tapPtr.at) < 800) { _tapPtr.id = ''; return true; }
+    return false;
+  }
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse') return;
+    if (typeof e.button === 'number' && e.button !== 0) return;
+    var el = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!el || !el.id) return;
+    var id = el.id;
+    if (id !== 'btnAddComment' && id !== 'btnChatSend' && id !== 'btnApprove') return;
+    _tapPtr = { id: id, at: Date.now() };
+    try { e.preventDefault(); } catch (err) {}
+    if (id === 'btnAddComment') addCommentAction();
+    else if (id === 'btnChatSend') sendChatAction();
+    else if (id === 'btnApprove') askApprove();
   }, true);
   document.addEventListener('click', function (e) {
     var closeEl = e.target.closest ? e.target.closest('[data-close]') : null;
@@ -4039,12 +4406,15 @@ select.input{
     if (catEl) {
       state.filterCategory = catEl.getAttribute('data-cat');
       renderBoardTabs(); renderTabs(); renderStatusChips(); renderCatChips(); renderList();
+      if (isServer() && state.filterCategory !== '전체' && typeof (state.excludedCounts || {})[state.filterCategory] === 'number' && !state.extraCats[state.filterCategory]) {
+        loadLazyCategory(state.filterCategory);   /* v1.7: ‘네크로맨서’ 칩 첫 탭 → 그 분류만 따로 받아 옴 */
+      }
       return;
     }
     var id = e.target && e.target.id;
-    if (id === 'btnAddComment') { addCommentAction(); return; }
+    if (id === 'btnAddComment') { if (_consumeTapPtr_(id)) return; addCommentAction(); return; }
     if (id === 'btnCopyComments') { copyCommentsAction(); return; }
-    if (id === 'btnApprove') { askApprove(); return; }
+    if (id === 'btnApprove') { if (_consumeTapPtr_(id)) return; askApprove(); return; }
     if (id === 'btnUnapprove') { askUnapprove(); return; }
   });
   document.addEventListener('input', function (e) {
@@ -4098,7 +4468,7 @@ select.input{
     renderBoardTabs(); renderTabs(); renderStatusChips(); renderCatChips(); renderList();
   });
   $('#btnEmptyNew').addEventListener('click', function () { openTaskForm('create', null); });
-  $('#btnChatSend').addEventListener('click', sendChatAction);
+  $('#btnChatSend').addEventListener('click', function () { if (_consumeTapPtr_('btnChatSend')) return; sendChatAction(); });
   $('#btnChatCopy').addEventListener('click', copyChatAction);
   $('#chatAgenda').addEventListener('click', toggleChatAgenda);
   $('#chatLinkToggle').addEventListener('click', toggleChatLink);
@@ -4149,7 +4519,15 @@ select.input{
     var cta = $('#chatText'); if (cta && state.chatDraft) cta.value = state.chatDraft;
     paintStaticIcons();
     initSelects();
-    if (isServer()) { loadData(); }
+    if (isServer()) {
+      /* v1.7: 지난번에 받아 둔 목록이 있으면 먼저 바로 그린다(빈 화면 없이) → 뒤에서 조용히 새로 받는다 */
+      if (loadServerCache_()) {
+        state.syncing = true;
+        state.lastSyncAt = new Date();
+        renderAll();
+      }
+      loadData();
+    }
     else { loadDemoTasks(); state.lastSyncAt = new Date(); state.refreshCount++; renderAll(); }
     startPolling();
   }
@@ -4157,11 +4535,14 @@ select.input{
   /* 자가 점검용 (QA 스크립트에서만 사용 · 화면에는 아무 영향 없음) */
   window.__atb = {
     refresh: function () { return refresh(true); },
-    state: function () { return { cfg: Object.assign({}, state.cfg), tasks: state.tasks.length, detailId: state.detailId, refreshCount: state.refreshCount, lastSyncError: state.lastSyncError, pendingDelete: state.pendingDelete ? state.pendingDelete.hiddenKey : null, boardTab: state.boardTab, filterMember: state.filterMember, filterStatus: state.filterStatus, filterCategory: state.filterCategory, serverMe: state.serverMe }; },
+    state: function () { return { cfg: Object.assign({}, state.cfg), tasks: state.tasks.length, detailId: state.detailId, refreshCount: state.refreshCount, lastSyncError: state.lastSyncError, syncing: !!state.syncing, excludedCounts: Object.assign({}, state.excludedCounts || {}), extraCats: Object.assign({}, state.extraCats || {}), lazyLoadingCat: state.lazyLoadingCat, pendingDelete: state.pendingDelete ? state.pendingDelete.hiddenKey : null, boardTab: state.boardTab, filterMember: state.filterMember, filterStatus: state.filterStatus, filterCategory: state.filterCategory, serverMe: state.serverMe }; },
     isEditingNow: isEditingNow,
     parseMedia: parseMedia,
     parseLinks: parseLinks,
     normalizeLinkList: normalizeLinkList,
+    driveFileId: driveFileId,
+    toDirectDriveUrl: toDirectDriveUrl,
+    directLinksOf: directLinksOf,
     buildCopyText: function () { var t = findTask(state.detailId); return t ? buildCopyText(t) : ''; },
     chat: function () { return { count: state.chat.length, view: state.view, filter: state.chatFilter, replyTo: state.chatReplyTo, agenda: state.chatAgenda, editing: state.editingChatId, linkOpen: state.chatLinkOpen }; },
     photo: function () { return { busy: !!state.photoBusy }; },
