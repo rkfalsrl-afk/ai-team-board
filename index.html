@@ -200,14 +200,22 @@ a{color:#8ec0ff}
   margin:0 0 10px;padding:9px 10px 8px;border-radius:14px;
   border:1px solid #222c3a;background:linear-gradient(180deg,#121821,#0d1218);
 }
-.checkin-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 2px 7px}
+.checkin-top{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;padding:0 2px 7px}
+.checkin-strip.is-collapsed .checkin-top{padding-bottom:0}
 .checkin-title{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#dbe5f2;letter-spacing:-.01em}
 button.checkin-title{background:none;border:0;padding:0;cursor:pointer;min-height:32px;font-family:inherit}
 button.checkin-title:hover{color:#ffffff}
 .checkin-title .ic{opacity:.85}
-.checkin-sum{font-size:11.5px;color:#8d9bb0;font-weight:600;white-space:nowrap}
-.checkin-more{margin-left:auto;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 10px;border-radius:9px;border:1px solid #273346;background:#111722;color:#a9b8cc;font-size:11.5px;font-weight:700;white-space:nowrap}
+.checkin-sep{font-size:11.5px;color:#5f6d81;font-weight:700;line-height:1}
+.checkin-sum{min-width:0;font-size:11.5px;color:#8d9bb0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.checkin-actions{margin-left:auto;display:inline-flex;align-items:center;gap:6px;flex:none}
+.checkin-more{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 10px;border-radius:9px;border:1px solid #273346;background:#111722;color:#a9b8cc;font-size:11.5px;font-weight:700;white-space:nowrap}
 .checkin-more:hover{border-color:#3d4f69;color:#e8f0fb}
+.checkin-toggle{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #2f425c;background:#101a27;color:#b9cdea;font-size:12px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,transform 60ms ease,opacity 60ms ease}
+.checkin-toggle:hover{border-color:#4a6790;background:#142130}
+.checkin-toggle:active{transform:scale(.96);opacity:.85}
+.checkin-toggle:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.checkin-toggle[aria-expanded="true"]{border-color:#3a5274;background:#132031}
 .checkin-row{display:flex;gap:6px;min-width:0;max-width:100%;overflow-x:auto;padding:1px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .checkin-row::-webkit-scrollbar{display:none}
 .checkin-chip{
@@ -233,6 +241,7 @@ button.checkin-title:hover{color:#ffffff}
 @media (max-width:520px){
   .checkin-chip{height:44px}
   .checkin-more{min-height:44px}
+  .checkin-toggle{padding:0 10px}
   .checkin-strip{padding:8px 8px 7px}
 }
 /* ---------- v1.6 저장 중 표시 (낙관적 화면) ---------- */
@@ -301,7 +310,7 @@ button.checkin-title:hover{color:#ffffff}
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere;
 }
 .card-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;row-gap:4px;margin-top:2px;font-size:12px;color:var(--tx-3)}
-.meta-assignee{display:inline-flex;align-items:center;gap:5px;color:#8d9bb0;font-weight:600}
+.meta-assignee{display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px;row-gap:4px;min-width:0;color:#8d9bb0;font-weight:600}
 .meta-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .member-badge{
   display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 7px;border-radius:999px;
@@ -346,7 +355,9 @@ button.checkin-title:hover{color:#ffffff}
   .sheet.detail-sheet{align-items:stretch}
 }
 .sheet-head{flex:none;padding:14px 18px 12px;border-bottom:1px solid #1e2735;background:#121821}
-.sheet-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 18px 18px}
+.sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 18px 18px}
+/* v2.0: 모달 폼(새 작업·새 버전)이 화면보다 길어도 본문만 스크롤되고 머리·바닥 버튼은 항상 보이게 */
+#taskForm,#verForm{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow:hidden}
 .sheet-foot{flex:none;display:flex;align-items:center;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #1e2735;background:#0e131a}
 .sheet-head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
 
@@ -788,6 +799,26 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
 .chat-day-head{background:#0f1723;border-color:#253347}
 .chat-day-ag{display:inline-flex;align-items:center;gap:4px;flex:none;height:24px;padding:0 8px;border-radius:999px;background:rgba(255,200,87,.16);border:1px solid rgba(255,200,87,.5);color:#ffd27a;font-size:11.5px;font-weight:800;white-space:nowrap}
 .chat-day-today{display:inline-flex;align-items:center;flex:none;height:24px;padding:0 8px;border-radius:999px;background:rgba(90,162,255,.14);border:1px solid rgba(90,162,255,.5);color:#9fc8ff;font-size:11.5px;font-weight:800;white-space:nowrap}
+/* ---------- v2.0 대화방 개별 대화 접기 · 담당 여러 명 칩 ---------- */
+.chat-body{position:relative;min-width:0}
+.chat-body.is-folded .chat-text{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;max-height:6.32em}
+.chat-body.is-folded::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;pointer-events:none;background:linear-gradient(180deg,rgba(18,24,33,0),#121821 94%)}
+.chat-fold-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 12px;margin-top:5px;border-radius:10px;border:1px solid #2a3a50;background:#101a27;color:#b9cdea;font-size:12.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,transform 60ms ease,opacity 60ms ease}
+.chat-fold-btn:hover{border-color:#4a6790;background:#142130}
+.chat-fold-btn:active{transform:scale(.96);opacity:.85}
+.chat-fold-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.chat-fold-btn[aria-expanded="true"]{border-color:#3a5274;background:#132031}
+.field > .field-label{font-size:12.5px;font-weight:700;color:#aeb9ca}
+.owner-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0;padding:2px 0}
+.owner-chip{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 11px;border-radius:11px;border:1px solid #2b384b;background:#0b1017;color:#93a2b7;font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,color .15s,transform 60ms ease,opacity 60ms ease}
+.owner-chip:hover{border-color:#3a4a62;color:#e8eff8}
+.owner-chip .oc-dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--c,#9aa8bd);opacity:.55}
+.owner-chip .oc-chk{display:none;font-size:11px;line-height:1;font-weight:900}
+.owner-chip[aria-pressed="true"]{background:color-mix(in srgb,var(--c,#7cb3ff) 16%,#101720);border-color:color-mix(in srgb,var(--c,#7cb3ff) 52%,#1a2432);color:var(--c,#e8f0fb)}
+.owner-chip[aria-pressed="true"] .oc-dot{opacity:1;box-shadow:0 0 7px var(--c,#7cb3ff)}
+.owner-chip[aria-pressed="true"] .oc-chk{display:inline}
+.owner-chip:active{transform:scale(.96);opacity:.85}
+.owner-chip:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -869,7 +900,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       </div>
     </div>
   </section>
-  <footer class="foot">AI 팀 작업 보드 v1.9 · © 2026 일마</footer>
+  <footer class="foot">AI 팀 작업 보드 v2.0 · © 2026 일마</footer>
 </main>
 
 <!-- ================= 상세 ================= -->
@@ -900,8 +931,8 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
             <select id="fCategory" class="input"></select>
           </div>
           <div class="field">
-            <label for="fAssignee">담당 <span class="req">*</span></label>
-            <select id="fAssignee" class="input"></select>
+            <span class="field-label" id="fAssigneeLabel">담당 <span class="req">*</span> <span class="muted">· 여러 명 선택</span></span>
+            <div id="fAssignee" class="owner-chips" role="group" aria-labelledby="fAssigneeLabel" aria-label="담당 여러 명 선택"></div>
           </div>
         </div>
         <div class="field">
@@ -1137,9 +1168,14 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
      상수 · 기본값
      ========================================================= */
   var APP_ID = 'ai-team-board';
-  var APP_VERSION = 'v1.9';
+  var APP_VERSION = 'v2.0';
   var MEMBERS = ['민기', '일마', '몽실이', '미르', '데이몬'];
   var ASSIGNEES = ['일마', '몽실이', '미르', '데이몬'];
+  /* v2.0: 담당은 팀원 누구나 · 여러 명을 고를 수 있다 (', '로 이어 저장 — 예: '몽실이, 미르') */
+  var OWNERS = ['민기', '일마', '몽실이', '미르', '데이몬'];
+  var CHAT_FOLD_CHARS = 160;   /* v2.0: 대화 접기 기준 — 160자 초과 또는 줄바꿈 4개 초과면 기본 접힘 */
+  var CHAT_FOLD_NL = 4;
+  var CHECKINS_OPEN_KEY = 'atb_checkins_open';   /* v2.0: AI 접속 현황 띠 펼침 상태 (기본 접힘) */
   var CATEGORIES = ['주간 만화', '쇼츠/영상', '블로그', '크몽/앱', '이모티콘', '네크로맨서', '기타'];
   var STATUSES = ['업로드', '검토중', '수정요청', '재수정완료', '최종승인'];
   var MEMBER_COLOR = { '민기': '#ffc857', '일마': '#5aa2ff', '몽실이': '#ff7ab6', '미르': '#45d69a', '데이몬': '#b388ff' };
@@ -1625,6 +1661,35 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     var c = MEMBER_COLOR[name] || '#9aa8bd';
     return '<span class="member-badge" style="--c:' + c + '"' + (title ? ' title="' + esc(title) + '"' : (name === '민기' ? ' title="최종 승인자"' : '')) + '><span class="mb-dot"></span>' + esc(name) + '</span>';
   }
+  /* =========================================================
+     v2.0 담당(owner) 여러 명 — 예전 한 명 담당("몽실이")과 100% 호환
+     ========================================================= */
+  function parseOwners(str) {
+    var out = [];
+    String(str == null ? '' : str).split(/[,，]/).forEach(function (x) {
+      var n = x.trim();
+      if (n && out.indexOf(n) < 0) out.push(n);
+    });
+    return out;
+  }
+  function joinOwners(arr) {
+    return parseOwners((arr || []).join(',')).join(', ');
+  }
+  function hasOwner(task, name) {
+    return parseOwners(task && task.assignee).indexOf(name) >= 0;
+  }
+  function ownerBadgesHtml(str) {
+    return parseOwners(str).map(function (n) { return memberBadge(n); }).join('');
+  }
+  /* v2.0: 대화 접기 — 160자 초과 또는 줄바꿈 4개 초과면 긴 글로 본다 (그 외엔 통째로 보임) */
+  function chatIsLong(text) {
+    var s = String(text == null ? '' : text);
+    if (s.length > CHAT_FOLD_CHARS) return true;
+    var nl = 0;
+    for (var i = 0; i < s.length; i++) if (s.charCodeAt(i) === 10) nl++;
+    return nl > CHAT_FOLD_NL;
+  }
+  function chatFoldIsOpen(cid) { return !!state.chatFoldOpen[cid]; }
   function statusBadge(st) {
     var c = STATUS_COLOR[st] || '#9aa8bd';
     return '<span class="status-badge" style="--c:' + c + '"><i></i>' + esc(st) + '</span>';
@@ -1655,6 +1720,9 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     oldVersOpen: false,      /* v1.9: 상세의 이전 버전 접기 — 카드가 바뀌면 기본 접힘 */
     commentsOpen: false,     /* v1.9: 상세의 의견 목록 접기 — 카드가 바뀌면 기본 접힘, 의견 등록 직후엔 자동 펼침 */
     chatDayOpen: {},         /* v1.9: 대화방 날짜별 접기 — 날짜(YYYY-MM-DD)별 사용자가 바꾼 펼침/접힘 (없으면 최신 날짜만 펼침) */
+    chatFoldOpen: {},        /* v2.0: 대화방 개별 긴 글 펼침 — 대화 id별 (없으면 접힘) */
+    checkinsOpen: false,     /* v2.0: AI 접속 현황 띠 펼침 — 기본 접힘 · localStorage['atb_checkins_open'] */
+    formOwners: [],          /* v2.0: 새 작업/수정 모달에서 고른 담당(여러 명) */
     formMode: null,
     formTaskId: null,
     verTaskId: null,
@@ -2118,6 +2186,27 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     var p = kst(iso); if (!p) return '기록 없음';
     return p.y + '-' + pad2(p.m) + '-' + pad2(p.d) + ' ' + p.hh + ':' + p.mm + ':' + p.ss + ' KST';
   }
+  /* v2.0: AI 접속 현황 띠 펼침 상태 — 기기에 기억(localStorage['atb_checkins_open']), 처음엔 접힘 */
+  function loadCheckinsOpen_() {
+    try { return localStorage.getItem(CHECKINS_OPEN_KEY) === '1'; } catch (e) { return false; }
+  }
+  function saveCheckinsOpen_() {
+    try { localStorage.setItem(CHECKINS_OPEN_KEY, state.checkinsOpen ? '1' : '0'); } catch (e) {}
+  }
+  function applyCheckinsOpenDom_() {
+    var box = $('#checkinStrip'); if (!box) return;
+    var open = !!state.checkinsOpen;
+    box.classList.toggle('is-collapsed', !open);
+    var row = $('#checkinRow'); if (row) row.hidden = !open;
+    var btn = $('#btnCheckinToggle');
+    if (btn) { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); btn.textContent = open ? '접기 ▾' : '펼치기 ▸'; }
+  }
+  function toggleCheckinsOpen() {
+    state.checkinsOpen = !state.checkinsOpen;
+    saveCheckinsOpen_();
+    applyCheckinsOpenDom_();
+    return state.checkinsOpen;
+  }
   function renderCheckinStrip() {
     var box = $('#checkinStrip'); if (!box) return;
     var list = checkinMembers_();
@@ -2139,13 +2228,19 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
         '<span class="ck-time">' + esc(timeTxt) + '</span>' +
       '</button>';
     }).join('');
+    var open = !!state.checkinsOpen;
+    box.classList.toggle('is-collapsed', !open);
     box.innerHTML =
       '<div class="checkin-top">' +
         '<button type="button" class="checkin-title" data-checkins="open" aria-label="AI 접속 현황 자세히 보기">' + ic('clock', 14) + 'AI 접속 현황</button>' +
+        '<span class="checkin-sep" aria-hidden="true">·</span>' +
         '<span class="checkin-sum" id="checkinSum">' + esc(sumParts.join(' · ') || '기록 없음') + '</span>' +
-        '<button type="button" class="checkin-more" data-checkins="open">자세히 ›</button>' +
+        '<span class="checkin-actions">' +
+          '<button type="button" class="checkin-more" data-checkins="open">자세히 ›</button>' +
+          '<button type="button" class="checkin-toggle" id="btnCheckinToggle" data-checkins-toggle aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="checkinRow">' + (open ? '접기 ▾' : '펼치기 ▸') + '</button>' +
+        '</span>' +
       '</div>' +
-      '<div class="checkin-row" id="checkinRow" aria-label="AI 팀원 접속 상태">' + chips + '</div>';
+      '<div class="checkin-row" id="checkinRow" aria-label="AI 팀원 접속 상태"' + (open ? '' : ' hidden') + '>' + chips + '</div>';
   }
   function renderCheckinsModal() {
     var list = $('#checkinsList'); if (!list) return;
@@ -2411,7 +2506,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       id: newId('t'), title: p.title, category: p.category, assignee: p.assignee,
       description: p.description || '', link: p.link || '', status: '업로드',
       createdBy: state.cfg.name, createdAt: now, updatedAt: now,
-      versions: [{ id: newId('v'), no: 1, note: p.versionNote || '첫 업로드', link: p.link || '', by: p.assignee, at: now }],
+      versions: [{ id: newId('v'), no: 1, note: p.versionNote || '첫 업로드', link: p.link || '', by: parseOwners(p.assignee).length > 1 ? state.cfg.name : p.assignee, at: now }],
       comments: []
     });
     state.tasks.push(task); saveDemoTasks();
@@ -3008,7 +3103,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
   function filteredTasks() {
     var done = isDoneTab();
     return scopeTasks().filter(function (t) {
-      if (state.filterMember !== '전체' && t.assignee !== state.filterMember) return false;
+      if (state.filterMember !== '전체' && !hasOwner(t, state.filterMember)) return false;
       if (!done && state.filterStatus !== '전체' && t.status !== state.filterStatus) return false;
       return true;
     }).sort(function (a, b) { return String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')); });
@@ -3044,17 +3139,17 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       '<h3 class="card-title">' + esc(t.title) + '</h3>' +
       (t.description ? '<p class="card-desc">' + esc(t.description) + '</p>' : '') +
       '<div class="card-meta">' +
-        '<span class="meta-assignee">담당 ' + memberBadge(t.assignee) + '</span>' +
+        '<span class="meta-assignee">담당 ' + ownerBadgesHtml(t.assignee) + '</span>' +
         '<span class="meta-item">' + ic('message', 14) + '의견 ' + t.comments.length + '</span>' +
         '<span class="meta-item">' + ic('clock', 14) + esc(fmtAt(t.updatedAt)) + '</span>' +
       '</div>' +
     '</article>';
   }
   function renderTabs() {
-    var members = ['전체'].concat(ASSIGNEES);
+    var members = ['전체'].concat(OWNERS);
     var base = scopeTasks();
     var counts = { '전체': base.length };
-    ASSIGNEES.forEach(function (m) { counts[m] = base.filter(function (t) { return t.assignee === m; }).length; });
+    OWNERS.forEach(function (m) { counts[m] = base.filter(function (t) { return hasOwner(t, m); }).length; });
     $('#memberTabs').innerHTML = members.map(function (m) {
       var c = m === '전체' ? '#ffc857' : MEMBER_COLOR[m];
       var on = state.filterMember === m;
@@ -3072,7 +3167,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     }
     box.hidden = false;
     var base = scopeTasks().filter(function (t) {
-      return (state.filterMember === '전체' || t.assignee === state.filterMember);
+      return (state.filterMember === '전체' || hasOwner(t, state.filterMember));
     });
     var all = ['전체'].concat(STATUSES.filter(function (s) { return s !== '최종승인'; }));
     if (state.filterStatus === '최종승인') state.filterStatus = '전체';
@@ -3085,7 +3180,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
   }
   function renderCatChips() {
     var base = tabTasks().filter(function (t) {
-      return (state.filterMember === '전체' || t.assignee === state.filterMember) &&
+      return (state.filterMember === '전체' || hasOwner(t, state.filterMember)) &&
              (isDoneTab() || state.filterStatus === '전체' || t.status === state.filterStatus);
     });
     var all = ['전체'].concat(CATEGORIES);
@@ -3288,7 +3383,14 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
           '<button type="button" class="btn sm primary" data-act="chat-save-edit" data-cid="' + esc(c.id) + '">저장</button>' +
         '</div></div>';
     } else {
-      h += '<p class="chat-text">' + esc(c.text) + '</p>';
+      /* v2.0: 긴 글(160자 초과·줄바꿈 4개 초과)은 4줄 미리보기로 접어 두고 [더 보기 ▸] ↔ [접기 ▾] 로 펼친다 */
+      var longMsg = chatIsLong(c.text);
+      var foldOpen = !longMsg || chatFoldIsOpen(c.id);
+      var bodyId = 'chatBody-' + esc(c.id);
+      h += '<div class="chat-body' + (longMsg && !foldOpen ? ' is-folded' : '') + '" id="' + bodyId + '"><p class="chat-text">' + esc(c.text) + '</p></div>';
+      if (longMsg) {
+        h += '<button type="button" class="chat-fold-btn" data-act="chat-toggle-fold" data-cid="' + esc(c.id) + '" aria-expanded="' + (foldOpen ? 'true' : 'false') + '" aria-controls="' + bodyId + '">' + (foldOpen ? '접기 ▾' : '더 보기 ▸') + '</button>';
+      }
       h += chatLinksHtml(c);
     }
     h += '</li>';
@@ -3443,7 +3545,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     '</div>';
     html += '<h2 class="d-title" id="dTitle">' + esc(t.title) + '</h2>';
     html += '<div class="d-meta">' +
-      '<span class="meta-assignee">담당 ' + memberBadge(t.assignee) + '</span>' +
+      '<span class="meta-assignee">담당 ' + ownerBadgesHtml(t.assignee) + '</span>' +
       '<span class="meta-item">' + ic('clock', 14) + '등록 ' + esc(fmtAt(t.createdAt)) + '</span>' +
       '<span class="meta-item">' + ic('refresh', 14) + '수정 ' + esc(fmtAt(t.updatedAt)) + '</span>' +
     '</div>';
@@ -3488,7 +3590,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       return '<li class="ver-item' + (isLatest ? ' latest' : '') + '" data-vid="' + esc(x.id) + '">' +
         '<div class="ver-badge">v' + esc(String(x.no)) + '</div>' +
         '<div class="ver-main">' +
-          '<div class="ver-top">' + (isLatest ? '<span class="tag-latest">최신</span>' : '<span class="tag-old">이전</span>') + memberBadge(x.by || t.assignee) + '<span class="meta-item">' + ic('clock', 13) + esc(fmtAt(x.at)) + '</span></div>' +
+          '<div class="ver-top">' + (isLatest ? '<span class="tag-latest">최신</span>' : '<span class="tag-old">이전</span>') + (x.by ? memberBadge(x.by) : ownerBadgesHtml(t.assignee)) + '<span class="meta-item">' + ic('clock', 13) + esc(fmtAt(x.at)) + '</span></div>' +
           '<p class="ver-note">' + esc(x.note || '') + '</p>' +
           (vprev || '') +
           (vlink ? '<a class="ver-link" href="' + esc(vlink) + '" target="_blank" rel="noopener noreferrer">' + ic('link', 13) + '버전 링크 열기</a>' : '') +
@@ -3660,9 +3762,28 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
   /* =========================================================
      만들기 · 수정 (작업)
      ========================================================= */
+  /* v2.0: 담당 여러 명 선택 칩 — 고른 칩만 aria-pressed=true */
+  function syncOwnerChips_() {
+    var box = $('#fAssignee'); if (!box) return;
+    $all('.owner-chip', box).forEach(function (b) {
+      var on = state.formOwners.indexOf(b.getAttribute('data-owner')) >= 0;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function toggleFormOwner(name) {
+    if (OWNERS.indexOf(name) < 0) return;
+    var i = state.formOwners.indexOf(name);
+    if (i >= 0) state.formOwners.splice(i, 1); else state.formOwners.push(name);
+    syncOwnerChips_();
+    var err = $('#formErr');
+    if (err && state.formOwners.length) { err.hidden = true; err.textContent = ''; }
+  }
   function initSelects() {
     $('#fCategory').innerHTML = CATEGORIES.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
-    $('#fAssignee').innerHTML = ASSIGNEES.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
+    $('#fAssignee').innerHTML = OWNERS.map(function (n) {
+      return '<button type="button" class="owner-chip" data-owner="' + esc(n) + '" aria-pressed="false" style="--c:' + (MEMBER_COLOR[n] || '#9aa8bd') + '">' +
+        '<span class="oc-dot"></span>' + esc(n) + '<span class="oc-chk">✓</span></button>';
+    }).join('');
     $('#setName').innerHTML = MEMBERS.map(function (m) { return '<option value="' + esc(m) + '">' + esc(m) + (m === '민기' ? ' (최종 승인자)' : '') + '</option>'; }).join('');
   }
   function openTaskForm(mode, task, prefill) {
@@ -3672,7 +3793,12 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     $('#btnFormSave').textContent = mode === 'edit' ? '수정 저장' : '작업 만들기';
     $('#fTitle').value = task ? task.title : (prefill ? (prefill.title || '') : '');
     $('#fCategory').value = task ? task.category : (prefill && prefill.category ? prefill.category : CATEGORIES[0]);
-    $('#fAssignee').value = task ? task.assignee : (ASSIGNEES.indexOf(state.cfg.name) >= 0 ? state.cfg.name : '일마');
+    /* v2.0: 수정이면 기존 담당을 모두 고른 상태로 · 새 작업이면 내 이름(없으면 일마) 하나 */
+    var initOwners = task ? parseOwners(task.assignee).filter(function (n) { return OWNERS.indexOf(n) >= 0; })
+      : [(state.cfg.name !== '민기' && OWNERS.indexOf(state.cfg.name) >= 0) ? state.cfg.name : '일마'];
+    if (!initOwners.length) initOwners = ['일마'];
+    state.formOwners = initOwners;
+    syncOwnerChips_();
     $('#fDesc').value = task ? (task.description || '') : (prefill ? (prefill.description || '') : '');
     $('#fLink').value = task ? (task.link || '') : (prefill ? (prefill.link || '') : '');
     $('#fVNote').value = '';
@@ -3690,7 +3816,9 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     var mode = state.formMode, id = state.formTaskId;
     var title = $('#fTitle').value.trim();
     var category = $('#fCategory').value;
-    var assignee = $('#fAssignee').value;
+    /* v2.0: 담당은 여러 명 — 고른 칩을 OWNERS 순서대로 ', '로 이어 저장한다 */
+    var owners = OWNERS.filter(function (n) { return state.formOwners.indexOf(n) >= 0; });
+    var assignee = joinOwners(owners);
     var desc = $('#fDesc').value.trim();
     var linkRes = normalizeLinkList($('#fLink').value);
     var link = linkRes.error ? '' : linkRes.value;
@@ -3699,7 +3827,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     function fail(msg) { errEl.textContent = msg; errEl.hidden = false; }
     if (!title) { fail('제목을 적어 주세요.'); $('#fTitle').focus(); return; }
     if (CATEGORIES.indexOf(category) < 0) { fail('분류를 목록에서 골라 주세요.'); return; }
-    if (ASSIGNEES.indexOf(assignee) < 0) { fail('담당을 목록에서 골라 주세요.'); return; }
+    if (!owners.length) { fail('담당을 한 명 이상 골라 주세요.'); return; }
     if (linkRes.error) { fail(linkRes.error); return; }
     var hit = findBlockWord([title, desc, link || '', vnote]);
     if (hit) {
@@ -4095,7 +4223,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     var v = latestVersion(t);
     var lines = [];
     lines.push('🎬 ' + t.title);
-    lines.push('분류: ' + t.category + ' · 담당: ' + t.assignee + ' · 상태: ' + t.status);
+    lines.push('분류: ' + t.category + ' · 담당: ' + parseOwners(t.assignee).join(', ') + ' · 상태: ' + t.status);
     if (v) {
       lines.push('최신 버전: v' + v.no + ' · ' + fmtFull(v.at) + ' · ' + (v.by || t.assignee));
       if (v.note) lines.push('v' + v.no + ' 내용: ' + v.note);
@@ -4420,17 +4548,41 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     openTaskForm('create', null, { title: title, description: c.text || '', link: c.link || '' });
   }
   function jumpChat(targetId) {
-    var el = document.querySelector('#chatList .chat-item[data-chat-id="' + targetId + '"]');
-    /* v1.9: 접혀 있는 날짜의 원문이면 그 날짜를 먼저 펼친다 */
-    if (!el) {
-      var tc = findChat(targetId);
-      var day = tc ? chatDayKey(tc.createdAt) : '';
-      if (day) { state.chatDayOpen[day] = true; renderChatList(); el = document.querySelector('#chatList .chat-item[data-chat-id="' + targetId + '"]'); }
+    /* v1.9: 접혀 있는 날짜의 원문이면 그 날짜를 먼저 펼친다
+       v2.0: 접힌 긴 글이면 [더 보기]로 먼저 펼치고 이동한다 */
+    var tc = findChat(targetId);
+    var needRender = false;
+    if (tc) {
+      var day = chatDayKey(tc.createdAt);
+      if (day && !chatDayIsOpen(day, chatLatestDay(filteredChat()))) { state.chatDayOpen[day] = true; needRender = true; }
+      if (chatIsLong(tc.text) && !chatFoldIsOpen(targetId)) { state.chatFoldOpen[targetId] = true; needRender = true; }
     }
+    if (needRender) renderChatList();
+    var el = document.querySelector('#chatList .chat-item[data-chat-id="' + targetId + '"]');
     if (!el) { showToast('원문을 찾을 수 없어요. 삭제된 대화예요.', 2000); return; }
     el.classList.add('flash');
     try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
     setTimeout(function () { el.classList.remove('flash'); }, 1700);
+  }
+  /* v2.0: 대화 하나 접기/펼치기 — 목록을 통째로 다시 그리지 않고 그 말풍선만 바꾼다 (이미지·스크롤 유지) */
+  function syncChatFoldDom_(cid) {
+    var item = null;
+    var all = document.querySelectorAll('#chatList .chat-item');
+    for (var i = 0; i < all.length; i++) if (all[i].getAttribute('data-chat-id') === cid) { item = all[i]; break; }
+    if (!item) return;
+    var body = item.querySelector('.chat-body');
+    var btn = item.querySelector('.chat-fold-btn');
+    var open = chatFoldIsOpen(cid);
+    if (body) body.classList.toggle('is-folded', !open);
+    if (btn) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '접기 ▾' : '더 보기 ▸';
+    }
+  }
+  function toggleChatFold(cid) {
+    var c = findChat(cid); if (!c || !chatIsLong(c.text)) return;
+    if (chatFoldIsOpen(cid)) delete state.chatFoldOpen[cid]; else state.chatFoldOpen[cid] = true;
+    syncChatFoldDom_(cid);
   }
   function buildChatCopyText() {
     var list = filteredChat();
@@ -4472,6 +4624,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       return;
     }
     if (act === 'chat-reply') { setChatReply(cid); return; }
+    if (act === 'chat-toggle-fold') { toggleChatFold(cid); return; }
     if (act === 'chat-jump') { jumpChat(actEl.getAttribute('data-target') || ''); return; }
     if (act === 'chat-to-task') { chatToTask(cid); return; }
     if (act === 'chat-edit') { startEditChat(cid); return; }
@@ -4586,6 +4739,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       state.boardTab = 'ongoing'; state.filterMember = '전체'; state.filterStatus = '전체'; state.filterCategory = '전체';
       state.chatFilter = 'all'; state.chatReplyTo = ''; state.chatAgenda = false; state.chatLinkOpen = false;
       state.chatDayOpen = {};
+      state.chatFoldOpen = {};
       state.editingChatId = null; state.editChatDraft = null; state.editChatLinkDraft = null;
       saveDemoTasks();
       state.pendingDelete = null; hideToast();
@@ -4660,6 +4814,12 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
   document.addEventListener('click', function (e) {
     var closeEl = e.target.closest ? e.target.closest('[data-close]') : null;
     if (closeEl) { closeOverlay(closeEl.getAttribute('data-close')); return; }
+    /* v2.0: 담당 여러 명 칩 — 누를 때마다 선택/해제 */
+    var ownEl = e.target.closest ? e.target.closest('#fAssignee .owner-chip[data-owner]') : null;
+    if (ownEl) { toggleFormOwner(ownEl.getAttribute('data-owner')); return; }
+    /* v2.0: AI 접속 현황 띠 펼치기/접기 (자세히 모달 [data-checkins="open"]보다 먼저) */
+    var cktEl = e.target.closest ? e.target.closest('[data-checkins-toggle]') : null;
+    if (cktEl) { toggleCheckinsOpen(); return; }
     var ckEl = e.target.closest ? e.target.closest('[data-checkins="open"]') : null;
     if (ckEl) { openCheckinsModal(ckEl.getAttribute('data-member') || ''); return; }
     var openEl = e.target.closest ? e.target.closest('[data-open]') : null;
@@ -4803,6 +4963,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
 
   function boot() {
     loadCfg();
+    state.checkinsOpen = loadCheckinsOpen_();   /* v2.0: 저장된 펼침 상태 (없으면 접힘) */
     if (location.hash === '#chat' || (history.state && history.state.atbView === 'chat')) state.view = 'chat';
     var cta = $('#chatText'); if (cta && state.chatDraft) cta.value = state.chatDraft;
     paintStaticIcons();
@@ -4828,6 +4989,13 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     parseMedia: parseMedia,
     parseLinks: parseLinks,
     normalizeLinkList: normalizeLinkList,
+    parseOwners: parseOwners,
+    hasOwner: hasOwner,
+    chatIsLong: chatIsLong,
+    checkinsOpen: function () { return !!state.checkinsOpen; },
+    toggleCheckins: function () { return toggleCheckinsOpen(); },
+    chatFold: function () { return Object.assign({}, state.chatFoldOpen); },
+    formOwners: function () { return state.formOwners.slice(); },
     driveFileId: driveFileId,
     toDirectDriveUrl: toDirectDriveUrl,
     directLinksOf: directLinksOf,
