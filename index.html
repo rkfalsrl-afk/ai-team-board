@@ -827,6 +827,78 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
 .owner-chip[aria-pressed="true"] .oc-chk{display:inline}
 .owner-chip:active{transform:scale(.96);opacity:.85}
 .owner-chip:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* ---------- v2.1 기억·규칙 탭 · 대화 검색/주제/확인 도장 ---------- */
+.view-tabs{display:flex;gap:6px}
+.view-tabs .vtab{flex:1 1 auto;min-width:0;padding:0 8px;overflow:hidden}
+.vtab .pend{flex:none;min-width:18px;height:18px;padding:0 5px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#1a1300;font-size:11px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+@media (max-width:420px){
+  .view-tabs{gap:4px}
+  .view-tabs .vtab{font-size:12.5px;gap:4px;padding:0 5px}
+  .vtab .n,.vtab .ag{padding:1px 4px;font-size:10px}
+  .vtab .ic{width:13px;height:13px}
+}
+.mem-view{display:flex;flex-direction:column;gap:8px;padding:2px 0 26px;min-width:0}
+.mem-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.mem-stats{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;flex:1 1 auto}
+.mem-stat{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 9px;border-radius:999px;border:1px solid #2b3749;background:#11161e;color:#a9b6c9;font-size:11.5px;font-weight:800;white-space:nowrap}
+.mem-stat b{font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums}
+.mem-stat.pending{color:#ffd27a;border-color:rgba(255,200,87,.45);background:rgba(255,200,87,.08)}
+.mem-stat.active{color:#9ff0ba;border-color:rgba(74,222,128,.42);background:rgba(74,222,128,.08)}
+.mem-stat.archived{color:#a9b6c9}
+.mem-actions{display:flex;align-items:center;gap:6px;flex:none}
+.mem-actions .btn{min-height:40px}
+.mem-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.mem-card{min-width:0;padding:11px 12px 12px;border-radius:14px;border:1px solid #222c3a;border-left:3px solid var(--c,#9aa8bd);background:#121821}
+.mem-card.pending{border-color:rgba(255,200,87,.42);border-left-color:#ffc857;background:linear-gradient(180deg,rgba(255,200,87,.07),#121821 70%)}
+.mem-card.active{border-left-color:#4ade80}
+.mem-card.archived{opacity:.92;background:#0f141c}
+.mem-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;row-gap:3px;min-width:0;font-size:12px;color:var(--tx-3)}
+.mem-cat{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c,#9aa8bd) 55%,#1a2432);background:color-mix(in srgb,var(--c,#9aa8bd) 16%,#101720);color:var(--c,#e8f0fb);font-size:11.5px;font-weight:800;white-space:nowrap}
+.mem-date{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;color:#7f8ea4;white-space:nowrap}
+.mem-status{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;border:1px solid #2b3749;color:#a9b6c9;background:#11161e}
+.mem-status.pending{color:#ffd27a;border-color:rgba(255,200,87,.45);background:rgba(255,200,87,.1)}
+.mem-status.active{color:#9ff0ba;border-color:rgba(74,222,128,.42);background:rgba(74,222,128,.1)}
+.mem-text{margin:7px 0 0;font-size:14.5px;line-height:1.55;color:#e8eef7;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.mem-basis{margin-top:6px;font-size:12px;font-weight:600;color:#8d9db4;line-height:1.45;overflow-wrap:anywhere;word-break:keep-all}
+.mem-btns{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;min-width:0}
+.mem-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 13px;border-radius:11px;border:1px solid #2b384b;background:#141a24;color:#b9c8db;font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,color .15s,transform 60ms ease,opacity 60ms ease}
+.mem-btn:hover{border-color:#42536c;color:#eef2f8}
+.mem-btn:active{transform:scale(.96);opacity:.85}
+.mem-btn.ok{border-color:rgba(74,222,128,.5);background:rgba(74,222,128,.13);color:#9ff0ba}
+.mem-btn.dgr{color:#c9a2a2}
+.mem-btn.dgr:hover{color:#ffb3b3;border-color:#6a3a44;background:#23161a}
+.mem-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mem-arch{margin-top:2px;min-width:0}
+.mem-arch-toggle{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #243040;background:#0f1520;color:#a9b6c9;font-size:12.5px;font-weight:800;cursor:pointer;touch-action:manipulation}
+.mem-arch-toggle:hover{border-color:#3a4a62;color:#e8eff8}
+.mem-arch-toggle:active{transform:scale(.98)}
+.mem-list.arch-list{margin-top:8px}
+.mem-cat-chip,.mem-status-chip{min-height:40px}
+.chat-search-row{display:flex;align-items:center;gap:6px;padding:0 8px 0 10px;min-height:42px;border-radius:12px;border:1px solid #2b384b;background:#0a0f16;min-width:0}
+.chat-search-row:focus-within{border-color:var(--focus);box-shadow:0 0 0 3px rgba(124,179,255,.17)}
+.chat-search-row .cs-ic{flex:none;display:grid;place-items:center;color:#7f8ea4}
+.chat-search{flex:1 1 auto;min-width:0;height:40px;border:0;background:transparent;color:var(--tx);font-size:13.5px;outline:none}
+.chat-search::placeholder{color:#68758a}
+.chat-search::-webkit-search-cancel-button{display:none}
+.chat-search-clear{flex:none;width:34px;height:34px;min-width:34px;min-height:34px;border-radius:9px;border:1px solid #2b384b;background:#141a24;color:#a9b6c9;font-size:12px;font-weight:800;cursor:pointer}
+.chat-toolbar{flex-wrap:wrap}
+.chat-toolbar #chatChips{flex:1 1 100%;padding-bottom:0}
+.chat-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.chat-tools .copy-btn{flex:none}
+.chat-topic{width:100%;height:38px;border-radius:10px;border:1px solid #2b384b;background:#0a0f16;color:var(--tx);padding:0 11px;font-size:13px;outline:none}
+.chat-topic::placeholder{color:#68758a}
+.chat-topic:focus{border-color:var(--focus);box-shadow:0 0 0 3px rgba(124,179,255,.17)}
+.recips-label{flex:none;align-self:center;font-size:11.5px;font-weight:800;color:#8492a7;padding:0 2px 0 0;white-space:nowrap}
+.mention-btn{min-height:34px}
+.mention-btn.on{background:rgba(90,162,255,.18);border-color:rgba(90,162,255,.6);color:#cfe2ff}
+.chat-agenda-hint{margin:0;font-size:11.5px;font-weight:600;color:#b9a678;line-height:1.45}
+.chat-topic-divider{list-style:none;display:flex;align-items:center;gap:8px;margin:2px 0 -2px;min-width:0;color:#8fa3bd;font-size:11.5px;font-weight:800;letter-spacing:.01em}
+.chat-topic-divider::before,.chat-topic-divider::after{content:"";flex:1 1 auto;height:1px;background:#26344a}
+.chat-topic-divider span{flex:none;max-width:78%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ack-count{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:999px;border:1px solid rgba(74,222,128,.4);background:rgba(74,222,128,.12);color:#9ff0ba;font-size:11px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chat-head .ack-btn{min-height:30px}
+.ack-btn.on{background:rgba(74,222,128,.16);border-color:rgba(74,222,128,.55);color:#9ff0ba}
 </style>
 </head>
 <body>
@@ -873,9 +945,17 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     </div>
   </div>
   <section id="chatView" class="chat-view" hidden aria-label="대화방">
+    <div class="chat-search-row">
+      <span class="cs-ic" id="icChatSearch" aria-hidden="true"></span>
+      <input id="chatSearch" class="chat-search" type="search" maxlength="60" placeholder="대화 검색..." autocomplete="off" aria-label="대화 검색">
+      <button type="button" class="chat-search-clear" id="chatSearchClear" hidden aria-label="검색 지우기" title="검색 지우기">✕</button>
+    </div>
     <div class="chat-toolbar">
       <div class="chips-row" id="chatChips" aria-label="대화 필터"></div>
-      <button type="button" class="btn sm copy-btn" id="btnChatCopy"><span id="icChatCopy" aria-hidden="true"></span><span>대화 내용 복사</span></button>
+      <div class="chat-tools">
+        <button type="button" class="btn sm copy-btn" id="btnChatSummary"><span id="icChatSummary" aria-hidden="true"></span><span>요약 복사</span></button>
+        <button type="button" class="btn sm copy-btn" id="btnChatCopy"><span id="icChatCopy" aria-hidden="true"></span><span>대화 내용 복사</span></button>
+      </div>
     </div>
     <ul id="chatList" class="chat-list" aria-live="polite"></ul>
     <div id="chatEmpty" class="empty" hidden>
@@ -889,8 +969,9 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
         <span class="crb-text" id="chatReplyText"></span>
         <button type="button" class="mini-ic" id="chatReplyCancel" aria-label="답글 취소" title="답글 취소"><span id="icChatReplyX" aria-hidden="true"></span></button>
       </div>
-      <div class="chips-row chat-mentions" id="chatMentions" aria-label="멘션 빠른 버튼"></div>
-      <textarea id="chatText" rows="2" maxlength="2000" placeholder="대화 내용을 적어 주세요 · @로 팀원 멘션 · [안건]을 켜면 의견을 요청하는 글이 돼요" aria-label="대화 입력"></textarea>
+      <input id="chatTopic" class="chat-topic" type="text" maxlength="60" placeholder="주제(선택) — 같은 주제끼리 구분선으로 묶여요" autocomplete="off" aria-label="대화 주제 (선택)">
+      <div class="chips-row chat-mentions" id="chatMentions" aria-label="받는이 빠른 버튼"></div>
+      <textarea id="chatText" rows="2" maxlength="2000" placeholder="대화 내용을 적어 주세요 · 받는이를 눌러 멘션 · [안건]을 켜면 의견을 요청하는 글이 돼요" aria-label="대화 입력"></textarea>
       <div id="chatLinkWrap" class="chat-link-wrap" hidden>
         <textarea id="chatLink" rows="2" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://… (선택 · 한 줄에 주소 하나씩, 최대 20개 · 이미지 주소는 썸네일로 보여요)" aria-label="링크 첨부"></textarea>
         <div class="photo-row">
@@ -906,9 +987,29 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
         <span class="grow"></span>
         <button type="button" class="btn primary sm" id="btnChatSend"><span id="icSend" aria-hidden="true"></span>보내기</button>
       </div>
+      <p class="chat-agenda-hint" id="chatAgendaHint" hidden>의논은 한 주제에 각자 3번까지만 주고받고, 결론을 1번만 남겨 주세요.</p>
     </div>
   </section>
-  <footer class="foot">AI 팀 작업 보드 v2.0.1 · © 2026 일마</footer>
+  <section id="memView" class="mem-view" hidden aria-label="기억·규칙">
+    <div class="mem-top">
+      <div class="mem-stats" id="memStats" aria-live="polite"></div>
+      <div class="mem-actions">
+        <button type="button" class="btn sm primary" id="btnMemAdd">+ 규칙 추가</button>
+        <button type="button" class="btn sm copy-btn" id="btnMemSummary"><span id="icMemSummary" aria-hidden="true"></span><span>요약 복사</span></button>
+      </div>
+    </div>
+    <div class="chips-row" id="memCatChips" aria-label="기억 분류 필터"></div>
+    <ul id="memList" class="mem-list" aria-live="polite"></ul>
+    <div id="memEmpty" class="empty" hidden>
+      <div class="empty-ic" id="memEmptyIcon" aria-hidden="true"></div>
+      <p id="memEmptyText">아직 기억·규칙이 없어요. [+ 규칙 추가]로 첫 규칙을 남겨 보세요.</p>
+    </div>
+    <div class="mem-arch" id="memArchWrap">
+      <button type="button" class="mem-arch-toggle" id="memArchToggle" aria-expanded="false" aria-controls="memArchList" hidden>보관된 기억 0건 ▾</button>
+      <ul id="memArchList" class="mem-list arch-list" hidden></ul>
+    </div>
+  </section>
+  <footer class="foot">AI 팀 작업 보드 v2.1 · © 2026 일마</footer>
 </main>
 
 <!-- ================= 상세 ================= -->
@@ -1101,6 +1202,45 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
   </div>
 </div>
 
+<!-- ================= v2.1 기억·규칙 추가 / 수정 ================= -->
+<div class="overlay" id="memOverlay" role="dialog" aria-modal="true" aria-labelledby="memFormTitle">
+  <div class="sheet modal-sheet">
+    <header class="sheet-head">
+      <div class="d-top">
+        <h2 id="memFormTitle">기억·규칙 추가</h2>
+        <span class="grow"></span>
+        <button type="button" class="icon-btn" data-close="memOverlay" aria-label="닫기" title="닫기" id="icMemClose"></button>
+      </div>
+    </header>
+    <form id="memForm" novalidate>
+      <div class="sheet-body form-body">
+        <div class="field">
+          <span class="field-label" id="memCatLabel">분류</span>
+          <div class="owner-chips" id="memModalCats" role="group" aria-labelledby="memCatLabel" aria-label="기억 분류"></div>
+        </div>
+        <div class="field">
+          <label for="memText">내용 <span class="req">*</span></label>
+          <textarea id="memText" class="input" rows="3" maxlength="500" placeholder="예: 답은 결론부터, 숫자와 비교로 보여 준다"></textarea>
+        </div>
+        <div class="field">
+          <label for="memBasis">근거 <span class="muted">(선택)</span></label>
+          <input id="memBasis" class="input" maxlength="300" placeholder="예: 12/29 대화방에서 정함" autocomplete="off">
+        </div>
+        <div class="field" id="memStatusField">
+          <span class="field-label">올리는 방식</span>
+          <div class="owner-chips" id="memModalStatus" role="group" aria-label="올리는 방식"></div>
+        </div>
+        <div class="f-err" id="memErr" hidden></div>
+      </div>
+      <footer class="sheet-foot">
+        <button type="button" class="btn" data-close="memOverlay">취소</button>
+        <span class="grow"></span>
+        <button type="submit" class="btn primary" id="btnMemSave">추가</button>
+      </footer>
+    </form>
+  </div>
+</div>
+
 <!-- ================= 자체 다이얼로그 (alert / confirm / prompt) ================= -->
 <div class="overlay" id="dialogOverlay" role="alertdialog" aria-modal="true" aria-labelledby="dlgTitle">
   <div class="sheet dialog-sheet" id="dialogSheet">
@@ -1176,13 +1316,20 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
      상수 · 기본값
      ========================================================= */
   var APP_ID = 'ai-team-board';
-  var APP_VERSION = 'v2.0.1';
+  var APP_VERSION = 'v2.1';
   var MEMBERS = ['민기', '일마', '몽실이', '미르', '데이몬'];
   var ASSIGNEES = ['일마', '몽실이', '미르', '데이몬'];
   /* v2.0: 담당은 팀원 누구나 · 여러 명을 고를 수 있다 (', '로 이어 저장 — 예: '몽실이, 미르') */
   var OWNERS = ['민기', '일마', '몽실이', '미르', '데이몬'];
   var CHAT_FOLDED_KEY = 'atb_chat_folded';   /* v2.0.1: 접어 둔 대화 id 목록 (기기에 기억 · JSON 배열) */
   var CHECKINS_OPEN_KEY = 'atb_checkins_open';   /* v2.0: AI 접속 현황 띠 펼침 상태 (기본 접힘) */
+  /* v2.1: 기억·규칙 탭 · 받는이 칩 · 요약 복사 */
+  var MEM_CATS = ['규칙', '스타일', '일정', '메모'];
+  var MEM_STATUS_LABEL = { pending: '확인 대기', active: '확정', archived: '보관' };
+  var MEM_CAT_COLOR = { '규칙': '#ffc857', '스타일': '#b388ff', '일정': '#5aa2ff', '메모': '#45d69a' };
+  var RECIPIENTS = [{ n: '전체', label: '모두' }, { n: '일마', label: '일마' }, { n: '몽실이', label: '몽실이' }, { n: '미르', label: '미르' }, { n: '데이몬', label: '데이몬' }];
+  var BOARD_URL = 'https://rkfalsrl-afk.github.io/ai-team-board/';
+  var AGENDA_HINT = '의논은 한 주제에 각자 3번까지만 주고받고, 결론을 1번만 남겨 주세요.';
   var CATEGORIES = ['주간 만화', '쇼츠/영상', '블로그', '크몽/앱', '이모티콘', '네크로맨서', '기타'];
   var STATUSES = ['업로드', '검토중', '수정요청', '재수정완료', '최종승인'];
   var MEMBER_COLOR = { '민기': '#ffc857', '일마': '#5aa2ff', '몽실이': '#ff7ab6', '미르': '#45d69a', '데이몬': '#b388ff' };
@@ -1236,6 +1383,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     send: '<path d="M21 3 10 14"/><path d="M21 3l-6.5 18-4-7.5L3 9.5 21 3Z"/>',
     inbox: '<path d="M3 13 5.5 5h13L21 13v6H3v-6Z"/><path d="M3 13h5l1.5 3h5L16 13h5"/>',
     flag: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>',
     expand: '<path d="M8 3H3v5"/><path d="M16 3h5v5"/><path d="M8 21H3v-5"/><path d="M16 21h5v-5"/>'
   };
   function ic(name, size, cls) {
@@ -1730,6 +1878,14 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     cfg: { mode: 'demo', url: '', name: '민기', key: '', mailTo: DEFAULT_MAIL_TO },
     tasks: [],
     chat: [],
+    memories: [],            /* v2.1: 기억·규칙 (기억규칙 시트 · 체험 모드는 atb_demo.memories) */
+    memFilter: '전체',        /* v2.1: 기억 분류 필터 칩 */
+    memArchOpen: false,      /* v2.1: 보관된 기억 접힘/펼침 (기본 접힘) */
+    memModal: null,          /* v2.1: 기억 추가/수정 모달 { mode, id, category, status } */
+    memInFlight: false,
+    chatSearch: '',          /* v2.1: 대화 검색어 */
+    chatTopicDraft: '',      /* v2.1: 대화 주제 입력칸 값 */
+    ackInFlight: {},         /* v2.1: 확인 도장 요청 중인 대화 id */
     view: 'board',
     chatFilter: 'all',
     chatReplyTo: '',
@@ -1972,9 +2128,34 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     ];
   }
   function normalizeChat(c) {
-    var o = Object.assign({ id: '', author: '', text: '', link: '', kind: 'msg', replyTo: '', createdAt: '', updatedAt: '', deleted: '' }, c || {});
+    var o = Object.assign({ id: '', author: '', text: '', link: '', kind: 'msg', replyTo: '', createdAt: '', updatedAt: '', deleted: '', topic: '', acks: [] }, c || {});
     if (o.kind !== 'agenda') o.kind = 'msg';
+    o.topic = String(o.topic == null ? '' : o.topic);
+    if (!Array.isArray(o.acks)) {
+      var raw = o.acks == null ? '' : String(o.acks).replace(/^\[|\]$/g, '');
+      o.acks = raw ? raw.split(/[,，]/).map(function (s) { return String(s).replace(/["']/g, '').trim(); }).filter(Boolean) : [];
+    } else {
+      o.acks = o.acks.map(function (s) { return String(s == null ? '' : s).trim(); }).filter(Boolean);
+    }
     return o;
+  }
+  /* v2.1: 기억·규칙 한 건 모양 */
+  function normalizeMemory(m) {
+    var o = Object.assign({ id: '', category: '메모', text: '', basis: '', status: 'pending', author: '', createdAt: '', updatedAt: '', deleted: '' }, m || {});
+    if (MEM_CATS.indexOf(o.category) < 0) o.category = '메모';
+    if (!MEM_STATUS_LABEL[o.status]) o.status = 'pending';
+    o.text = String(o.text == null ? '' : o.text);
+    o.basis = String(o.basis == null ? '' : o.basis);
+    return o;
+  }
+  /* v2.1: 체험 모드 기억·규칙 예시 — 확인 대기 1 · 확정 2 · 보관 1 */
+  function buildDemoMemories() {
+    return [
+      { id: 'demo-mem1', category: '규칙', text: '작업 결과물 피드백은 대화방 말고 그 작업 카드 댓글에 남긴다.', basis: '12/28 대화방에서 정함', status: 'active', author: '일마', createdAt: '2026-12-28T19:05:00+09:00', updatedAt: '2026-12-28T19:05:00+09:00', deleted: '' },
+      { id: 'demo-mem2', category: '스타일', text: '답은 결론부터, 숫자와 비교로 짧게 보여 준다.', basis: '평소 대화 기준', status: 'active', author: '민기', createdAt: '2026-12-27T10:30:00+09:00', updatedAt: '2026-12-27T10:30:00+09:00', deleted: '' },
+      { id: 'demo-mem3', category: '일정', text: '주간 만화 새 화는 매주 월요일 오전에 올린다.', basis: '몽실이 제안 · 확인 중', status: 'pending', author: '몽실이', createdAt: '2026-12-29T09:10:00+09:00', updatedAt: '2026-12-29T09:10:00+09:00', deleted: '' },
+      { id: 'demo-mem4', category: '메모', text: '보드 사진은 장당 4MB·긴 변 1600px 로 줄여서 올린다.', basis: 'v1.4 사진 기능 정리', status: 'archived', author: '일마', createdAt: '2026-12-26T14:00:00+09:00', updatedAt: '2026-12-28T08:00:00+09:00', deleted: '' }
+    ];
   }
   function findChat(id) {
     for (var i = 0; i < state.chat.length; i++) if (state.chat[i].id === id) return state.chat[i];
@@ -1995,24 +2176,26 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     return o;
   }
   function loadDemoTasks() {
-    var tasks = null, chat = null;
+    var tasks = null, chat = null, memories = null;
     try {
       var raw = localStorage.getItem(DEMO_KEY);
       if (raw) {
         var j = JSON.parse(raw);
         if (j && Array.isArray(j.tasks)) tasks = j.tasks.map(normalizeTask);
         if (j && Array.isArray(j.chat)) chat = j.chat.map(normalizeChat);
+        if (j && Array.isArray(j.memories)) memories = j.memories.map(normalizeMemory);
       }
     } catch (e) {}
     var changed = false;
     if (!tasks) { tasks = buildDemoTasks(); changed = true; }
     if (!chat) { chat = buildDemoChat(); changed = true; }
-    state.tasks = tasks; state.chat = chat;
+    if (!memories) { memories = buildDemoMemories(); changed = true; }
+    state.tasks = tasks; state.chat = chat; state.memories = memories;
     state.checkins = buildDemoCheckins();
     if (changed) saveDemoTasks();
   }
   function saveDemoTasks(tasks) {
-    try { localStorage.setItem(DEMO_KEY, JSON.stringify({ app: APP_ID, v: 1, tasks: tasks || state.tasks, chat: state.chat || [] })); } catch (e) {}
+    try { localStorage.setItem(DEMO_KEY, JSON.stringify({ app: APP_ID, v: 1, tasks: tasks || state.tasks, chat: state.chat || [], memories: state.memories || [] })); } catch (e) {}
   }
 
   /* =========================================================
@@ -2656,7 +2839,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     var now = nowIso();
     var it = normalizeChat({
       id: newId('ch'), author: state.cfg.name, text: p.text, link: p.link || '',
-      kind: p.kind === 'agenda' ? 'agenda' : 'msg', replyTo: p.replyTo || '',
+      kind: p.kind === 'agenda' ? 'agenda' : 'msg', replyTo: p.replyTo || '', topic: p.topic || '', acks: [],
       createdAt: now, updatedAt: now, deleted: ''
     });
     return Promise.resolve(it);
@@ -2671,10 +2854,60 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     if (patch.text !== undefined) c.text = patch.text;
     if (patch.link !== undefined) c.link = patch.link;
     if (patch.kind !== undefined) c.kind = patch.kind === 'agenda' ? 'agenda' : 'msg';
+    if (patch.topic !== undefined) c.topic = String(patch.topic || '');
     var now = nowIso();
     if (c.createdAt && now <= c.createdAt) now = bumpIso(c.createdAt);
     c.updatedAt = now; saveDemoTasks();
     return Promise.resolve(c);
+  }
+  /* v2.1: 확인 도장 — 내 이름만 켜고 끔다 (서버는 on=true/false 를 주면 그 상태로 맞춤) */
+  function opAckChat(id, on) {
+    if (isServer()) return api('ackChat', { id: id, on: on }).then(function (r) {
+      if (r && r.item) { return replaceChat_(normalizeChat(r.item)); }
+      return findChat(id);
+    });
+    var c = findChat(id); if (!c) return Promise.reject(new Error('대화를 찾을 수 없어요. 이미 삭제됐을 수 있어요.'));
+    var me = state.cfg.name || '';
+    c.acks = (c.acks || []).filter(function (n) { return n !== me; });
+    if (on) c.acks.push(me);
+    saveDemoTasks();
+    return Promise.resolve(c);
+  }
+  /* v2.1: 기억·규칙 추가·수정·지우기 — 서버 응답의 전체 memories 로 맞춘다 */
+  function opAddMemory(p) {
+    if (isServer()) return api('addMemory', p).then(function (r) {
+      if (Array.isArray(r.memories)) state.memories = r.memories.map(normalizeMemory);
+      return normalizeMemory(r.memory);
+    });
+    var now = nowIso();
+    var m = normalizeMemory({ id: newId('mem'), category: p.category || '규칙', text: p.text, basis: p.basis || '', status: p.status || 'pending', author: state.cfg.name, createdAt: now, updatedAt: now, deleted: '' });
+    state.memories.unshift(m);
+    saveDemoTasks();
+    return Promise.resolve(m);
+  }
+  function opUpdateMemory(id, patch) {
+    if (isServer()) return api('updateMemory', Object.assign({ id: id }, patch)).then(function (r) {
+      if (Array.isArray(r.memories)) state.memories = r.memories.map(normalizeMemory);
+      return normalizeMemory(r.memory);
+    });
+    var m = findMemory(id); if (!m) return Promise.reject(new Error('기억을 찾을 수 없어요. 이미 지워졌을 수 있어요.'));
+    if (patch.text !== undefined) m.text = patch.text;
+    if (patch.category !== undefined) m.category = patch.category;
+    if (patch.basis !== undefined) m.basis = patch.basis;
+    if (patch.status !== undefined) m.status = patch.status;
+    m.updatedAt = nowIso();
+    saveDemoTasks();
+    return Promise.resolve(m);
+  }
+  function opDeleteMemory(id) {
+    if (isServer()) return api('deleteMemory', { id: id }).then(function (r) {
+      if (Array.isArray(r.memories)) state.memories = r.memories.map(normalizeMemory);
+      else state.memories = state.memories.filter(function (m) { return m.id !== id; });
+      return true;
+    });
+    state.memories = state.memories.filter(function (m) { return m.id !== id; });
+    saveDemoTasks();
+    return Promise.resolve(true);
   }
   function commitDeleteChat(id) {
     if (isServer()) return api('deleteChat', { id: id }).then(function () {
@@ -2938,6 +3171,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
         tasks: state.tasks.filter(function (t) { return !t._pending; }),
         chat: state.chat.filter(function (c) { return !c._pending; }),
         checkins: state.checkins || [],
+        memories: state.memories || [],
         excludedCounts: state.excludedCounts || {},
         extraCats: state.extraCats || {},
         at: Date.now()
@@ -2955,6 +3189,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       state.tasks = j.tasks.map(normalizeTask);
       state.chat = (Array.isArray(j.chat) ? j.chat : []).map(normalizeChat);
       state.checkins = (Array.isArray(j.checkins) ? j.checkins : []).map(normalizeCheckin);
+      state.memories = (Array.isArray(j.memories) ? j.memories : []).map(normalizeMemory);
       state.excludedCounts = (j.excludedCounts && typeof j.excludedCounts === 'object') ? j.excludedCounts : {};
       state.extraCats = (j.extraCats && typeof j.extraCats === 'object') ? j.extraCats : {};
       state.fromCacheAt = Number(j.at) || 0;
@@ -2980,6 +3215,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     }
     state.tasks = incoming.concat(keep);
     state.chat = (Array.isArray(r.chat) ? r.chat : []).map(normalizeChat);
+    if (Array.isArray(r.memories)) state.memories = r.memories.map(normalizeMemory);
     state.checkins = (Array.isArray(r.checkins) ? r.checkins : []).map(normalizeCheckin);
     state.serverMe = r.me || null;
     state.lastSyncError = '';
@@ -2997,6 +3233,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       state.extraCats[cat] = true;
       state.lazyLoadingCat = '';
       if (Array.isArray(r.chat)) state.chat = r.chat.map(normalizeChat);
+      if (Array.isArray(r.memories)) state.memories = r.memories.map(normalizeMemory);
       reapplyOptimistic_();
       saveServerCache_();
       renderAll();
@@ -3059,6 +3296,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
           var j = JSON.parse(raw);
           if (j && Array.isArray(j.tasks)) state.tasks = j.tasks.map(normalizeTask);
           if (j && Array.isArray(j.chat)) state.chat = j.chat.map(normalizeChat);
+          if (j && Array.isArray(j.memories)) state.memories = j.memories.map(normalizeMemory);
         }
       } catch (e) {}
       state.checkins = buildDemoCheckins();
@@ -3250,36 +3488,43 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
      화면 전환 (작업 보드 | 💬 대화방) — v1.3 · URL 해시(#chat) · 뒤로가기 연동
      ========================================================= */
   function applyViewVisibility() {
-    var b = $('#boardView'), c = $('#chatView');
+    var b = $('#boardView'), c = $('#chatView'), m = $('#memView');
     if (b) b.hidden = state.view !== 'board';
     if (c) c.hidden = state.view !== 'chat';
+    if (m) m.hidden = state.view !== 'mem';
   }
   function switchView(v, fromPop) {
-    v = v === 'chat' ? 'chat' : 'board';
+    v = v === 'chat' ? 'chat' : (v === 'mem' ? 'mem' : 'board');
     if (state.view === v) return;
     state.view = v;
     if (!fromPop) {
       try {
-        var url = v === 'chat' ? '#chat' : (location.pathname + location.search);
+        var url = v === 'chat' ? '#chat' : (v === 'mem' ? '#mem' : (location.pathname + location.search));
         history.pushState({ atbView: v }, '', url);
       } catch (e) {}
     }
     renderAll();
   }
+  function viewFromHash_(hs) {
+    var raw = (hs && hs.atbView) ? String(hs.atbView) : (location.hash === '#chat' ? 'chat' : (location.hash === '#mem' ? 'mem' : 'board'));
+    return raw === 'chat' ? 'chat' : (raw === 'mem' ? 'mem' : 'board');
+  }
   function syncViewFromHistory_() {
     var hs = history.state || null;
     if (hs && hs.atbLayer) return;   /* 오버레이가 열린 항목은 화면 전환과 무관 */
-    var nv = hs && hs.atbView ? (hs.atbView === 'chat' ? 'chat' : 'board') : (location.hash === '#chat' ? 'chat' : 'board');
+    var nv = viewFromHash_(hs);
     if (nv !== state.view) { state.view = nv; renderAll(); }
   }
   function renderViewTabs() {
     var box = $('#viewTabs'); if (!box) return;
     var live = state.chat.filter(function (c) { return !pendingHidden('chat', c.id); });
     var ag = live.filter(function (c) { return c.kind === 'agenda'; }).length;
-    var boardOn = state.view === 'board', chatOn = state.view === 'chat';
+    var memC = memCounts_();
+    var boardOn = state.view === 'board', chatOn = state.view === 'chat', memOn = state.view === 'mem';
     box.innerHTML =
       '<button type="button" class="vtab' + (boardOn ? ' active' : '') + '" data-view="board" role="tab" aria-selected="' + boardOn + '">' + ic('clapper', 15) + '작업 보드<span class="n">' + state.tasks.length + '</span></button>' +
-      '<button type="button" class="vtab' + (chatOn ? ' active' : '') + '" data-view="chat" role="tab" aria-selected="' + chatOn + '">💬 대화방<span class="n">' + live.length + '</span>' + (ag ? '<span class="ag">안건 ' + ag + '</span>' : '') + '</button>';
+      '<button type="button" class="vtab' + (chatOn ? ' active' : '') + '" data-view="chat" role="tab" aria-selected="' + chatOn + '">💬 대화방<span class="n">' + live.length + '</span>' + (ag ? '<span class="ag">안건 ' + ag + '</span>' : '') + '</button>' +
+      '<button type="button" class="vtab' + (memOn ? ' active' : '') + '" data-view="mem" role="tab" aria-selected="' + memOn + '">🧠 기억' + (memC.pending ? '<span class="pend" title="확인 대기 ' + memC.pending + '건" aria-label="확인 대기 ' + memC.pending + '건">' + memC.pending + '</span>' : '') + '</button>';
   }
 
   /* =========================================================
@@ -3288,10 +3533,32 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
   function filteredChat() {
     var arr = state.chat.filter(function (c) { return !pendingHidden('chat', c.id); });
     if (state.chatFilter === 'agenda') arr = arr.filter(function (c) { return c.kind === 'agenda'; });
+    else if (state.chatFilter === 'mine') arr = arr.filter(chatMentionsMe_);   /* v2.1: 나에게 온 대화 */
+    var q = String(state.chatSearch || '').trim().toLowerCase();
+    if (q) {
+      /* v2.1: 대화 검색 — 내용 · 작성자 · 주제 */
+      arr = arr.filter(function (c) {
+        return String(c.text || '').toLowerCase().indexOf(q) >= 0
+          || String(c.author || '').toLowerCase().indexOf(q) >= 0
+          || String(c.topic || '').toLowerCase().indexOf(q) >= 0;
+      });
+    }
     return arr.slice().sort(function (a, b) {
       /* 같은 시각이면 들어온 순서 그대로 (안정 정렬) */
       return String(a.createdAt || '').localeCompare(String(b.createdAt || ''));
     });
+  }
+  /* v2.1: 나에게 온 대화 — 내 이름이나 @전체 가 들어 있거나, 내가 쓴 글에 답글이 달린 글 */
+  function chatMentionsMe_(c) {
+    var me = state.cfg.name || '';
+    var t = String(c.text || '');
+    if (me && t.indexOf('@' + me) >= 0) return true;
+    if (t.indexOf('@전체') >= 0) return true;
+    if (c.replyTo) {
+      var o = findChat(c.replyTo);
+      if (o && me && o.author === me) return true;
+    }
+    return false;
   }
   /* v1.9: 대화방 날짜별 접기 — KST 날짜(YYYY-MM-DD)로 묶고 최신 날짜 1개만 기본 펼침 */
   var CHAT_DOW = ['일', '월', '화', '수', '목', '금', '토'];
@@ -3327,9 +3594,11 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     var box = $('#chatChips'); if (!box) return;
     var live = state.chat.filter(function (c) { return !pendingHidden('chat', c.id); });
     var ag = live.filter(function (c) { return c.kind === 'agenda'; }).length;
+    var mine = live.filter(chatMentionsMe_).length;
     var items = [
       { k: 'all', label: '전체', n: live.length, c: '' },
-      { k: 'agenda', label: '안건만', n: ag, c: ' style="--c:#ffc857"' }
+      { k: 'agenda', label: '안건만', n: ag, c: ' style="--c:#ffc857"' },
+      { k: 'mine', label: '나에게', n: mine, c: ' style="--c:#5aa2ff"' }
     ];
     box.innerHTML = items.map(function (it) {
       var on = state.chatFilter === it.k;
@@ -3383,6 +3652,11 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     var col = chatColor(c.author);
     var pending = !!c._pending;
     var bodyId = 'chatBody-' + esc(c.id);
+    /* v2.1: 확인 도장 — 내가 찍었는지 · 몇 명이 확인했는지 */
+    var acks = Array.isArray(c.acks) ? c.acks : [];
+    var myName = state.cfg.name || '';
+    var ackedMe = !!myName && acks.indexOf(myName) >= 0;
+    var ackWho = acks.join(', ');
     /* v2.0.1: [접기 ▾] 해 둔(읽은) 대화는 머리·본문·이미지·버튼 대신 한 줄 미리보기 행 하나만 그린다 */
     if (!editing && chatFoldIsFolded(c.id)) {
       return '<li class="chat-item is-folded' + (isAg ? ' agenda' : '') + (pending ? ' is-pending' : '') + '" data-chat-id="' + esc(c.id) + '" data-chat-day="' + esc(chatDayKey(c.createdAt)) + '" style="--c:' + col + '"' + (collapsed ? ' hidden' : '') + '>' +
@@ -3402,8 +3676,10 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       '<span class="meta-item">' + ic('clock', 13) + esc(fmtAt(c.createdAt)) + '</span>' +
       (pending ? '<span class="pending-mark">저장 중…</span>' : '') +
       (c.updatedAt && c.createdAt && c.updatedAt !== c.createdAt && !pending ? '<span class="edited">(수정됨)</span>' : '') +
+      (acks.length ? '<span class="ack-count" title="' + esc(ackWho) + ' 님이 확인" aria-label="확인한 사람: ' + esc(ackWho) + '">✓ ' + acks.length + '</span>' : '') +
       '<span class="grow"></span>' +
       (!editing && !pending ? '<button type="button" class="chat-fold-btn" data-act="chat-toggle-fold" data-cid="' + esc(c.id) + '" aria-expanded="true" aria-controls="' + bodyId + '" title="이 대화를 한 줄로 접어요">접기 ▾</button>' +
+        '<button type="button" class="mini-btn ack-btn' + (ackedMe ? ' on' : '') + '" data-act="chat-ack" data-cid="' + esc(c.id) + '" aria-pressed="' + ackedMe + '" title="확인 도장 찍기">✓ 확인</button>' +
         '<button type="button" class="mini-btn" data-act="chat-reply" data-cid="' + esc(c.id) + '">↩ 답글</button>' +
         '<button type="button" class="mini-btn" data-act="chat-to-task" data-cid="' + esc(c.id) + '">작업으로 등록</button>' +
         '<button type="button" class="mini-btn" data-act="chat-edit" data-cid="' + esc(c.id) + '">수정</button>' +
@@ -3447,6 +3723,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     groups.forEach(function (g) {
       var open = chatDayIsOpen(g.day, latestDay);
       var ag = g.items.filter(function (c) { return c.kind === 'agenda'; }).length;
+      var lastTopic = '';
       var label = chatDayLabel(g.day) + ' · 대화 ' + g.items.length + '건 ' + (open ? '▾' : '▸');
       out += '<li class="chat-day-row" data-day="' + esc(g.day) + '">' +
         '<button type="button" class="fold-btn chat-day-head" data-act="chat-toggle-day" data-day="' + esc(g.day) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
@@ -3455,24 +3732,34 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
           (ag ? '<span class="chat-day-ag">' + ic('flag', 12) + '안건 ' + ag + '</span>' : '') +
           (g.day === todayKey ? '<span class="chat-day-today">오늘</span>' : '') +
         '</button></li>';
-      g.items.forEach(function (c) { out += chatItemHtml(c, hiddenIds, !open); });
+      g.items.forEach(function (c) {
+        /* v2.1: 같은 날 안에서 주제(topic)가 바뀌는 자리에 — 주제명 — 구분선 */
+        var tp = String(c.topic || '').trim();
+        if (tp && tp !== lastTopic) {
+          out += '<li class="chat-topic-divider" role="separator" data-topic="' + esc(tp) + '" aria-label="주제 ' + esc(tp) + '"' + (open ? '' : ' hidden') + '><span>— ' + esc(tp) + ' —</span></li>';
+        }
+        if (tp) lastTopic = tp;
+        out += chatItemHtml(c, hiddenIds, !open);
+      });
     });
     box.innerHTML = out;
     box.hidden = list.length === 0;
     var emp = $('#chatEmpty'); if (emp) emp.hidden = list.length !== 0;
     if (!list.length) {
       var t = $('#chatEmptyText');
-      if (t) t.textContent = state.chatFilter === 'agenda' ? '아직 안건이 없어요. [안건(의견 요청)]을 켜고 첫 안건을 올려 보세요.' : '아직 대화가 없어요. 첫 의견을 남겨 보세요.';
+      if (t) t.textContent = String(state.chatSearch || '').trim() ? '검색어에 맞는 대화가 없어요. 다른 말로 찾아보거나 [✕]로 지워 보세요.' : (state.chatFilter === 'agenda' ? '아직 안건이 없어요. [안건(의견 요청)]을 켜고 첫 안건을 올려 보세요.' : (state.chatFilter === 'mine' ? '나에게 온 대화가 없어요. 받는이 칩을 눌러 @멘션으로 불러 보세요.' : '아직 대화가 없어요. 첫 의견을 남겨 보세요.'));
     }
   }
   function updateChatComposerUI() {
     var who = $('#chatWho');
     if (who) who.innerHTML = memberBadge(state.cfg.name || '') + '<span class="muted">· 내 이름은 [설정]에서 바뀌어요 · Ctrl+Enter로도 보내요</span>';
+    /* v2.1: 받는이 1탭 칩 — 모두(@전체) · 일마 · 몽실이 · 미르 · 데이몬 (누르면 @멘션 넣고 빼기) */
     var ment = $('#chatMentions');
     if (ment) {
-      var names = ['전체'].concat(MEMBERS);
-      ment.innerHTML = names.map(function (n) {
-        return '<button type="button" class="mention-btn" data-mention="' + esc(n) + '" aria-label="' + esc('@' + n) + ' 멘션 넣기">@' + esc(n) + '</button>';
+      var draft = $('#chatText') ? String($('#chatText').value || '') : String(state.chatDraft || '');
+      ment.innerHTML = '<span class="recips-label">받는이</span>' + RECIPIENTS.map(function (it) {
+        var on = draft.indexOf('@' + it.n) >= 0;
+        return '<button type="button" class="mention-btn recip-chip' + (on ? ' on' : '') + '" data-mention="' + esc(it.n) + '" aria-pressed="' + on + '" aria-label="' + esc('받는이 ' + it.label + ' (@' + it.n + ') 멘션 넣고 빼기') + '">' + esc(it.label) + '</button>';
       }).join('');
     }
     var rb = $('#chatReplyBar'), rt = $('#chatReplyText');
@@ -3485,6 +3772,11 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       ag.classList.toggle('on', !!state.chatAgenda);
       ag.setAttribute('aria-pressed', String(!!state.chatAgenda));
     }
+    var hint = $('#chatAgendaHint');
+    if (hint) {
+      hint.hidden = !state.chatAgenda;
+      hint.textContent = AGENDA_HINT;
+    }
     var lt = $('#chatLinkToggle'), lw = $('#chatLinkWrap');
     if (lt) {
       lt.classList.toggle('on', !!state.chatLinkOpen);
@@ -3492,6 +3784,20 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       lt.setAttribute('aria-pressed', String(!!state.chatLinkOpen));
     }
     if (lw) lw.hidden = !state.chatLinkOpen;
+    var sc = $('#chatSearchClear');
+    if (sc) sc.hidden = !String(state.chatSearch || '').trim();
+  }
+  /* v2.1: 받는이 칩의 눌림 모양을 입력칸 글자에 맞춰 바로 바꿔 준다 (칸을 다시 그리지 않아 포커스 유지) */
+  function updateRecipientButtons_() {
+    var ment = $('#chatMentions'); if (!ment) return;
+    var ta = $('#chatText');
+    var draft = ta ? String(ta.value || '') : '';
+    $all('.mention-btn[data-mention]', ment).forEach(function (b) {
+      var n = b.getAttribute('data-mention') || '';
+      var on = !!n && draft.indexOf('@' + n) >= 0;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
   }
   function renderChat() {
     if (state.view !== 'chat') {
@@ -3508,7 +3814,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     renderViewTabs();
     renderCheckinStrip();
     renderBoardTabs();
-    renderTabs(); renderStatusChips(); renderCatChips(); renderList(); renderChat(); renderHeaderState();
+    renderTabs(); renderStatusChips(); renderCatChips(); renderList(); renderChat(); renderMemories(); renderHeaderState();
     if ($('#checkinsOverlay') && $('#checkinsOverlay').classList.contains('open')) renderCheckinsModal();
     if (state.detailId && $('#detailOverlay').classList.contains('open') && !state.editingCommentId) renderDetail();
   }
@@ -4422,6 +4728,27 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     try { ta.setSelectionRange(pos, pos); } catch (e) {}
     var err = $('#chatErr'); if (err) err.textContent = '';
   }
+  /* v2.1: 받는이 칩 — 누를 때마다 @멘션을 넣고, 이미 있으면 뺀다 */
+  function toggleRecipientMention(name) {
+    var ta = $('#chatText'); if (!ta) return;
+    var s = ta.value || '';
+    var token = '@' + name;
+    var idx = s.indexOf(token);
+    if (idx >= 0) {
+      var rawLeft = s.slice(0, idx), rawRight = s.slice(idx + token.length);
+      var hadSpace = /\s$/.test(rawLeft) || /^\s/.test(rawRight);
+      var left = rawLeft.replace(/\s$/, '');
+      var right = rawRight.replace(/^\s/, '');
+      ta.value = (left && right && hadSpace) ? (left + ' ' + right) : (left + right);
+      ta.focus();
+      try { ta.setSelectionRange(left.length, left.length); } catch (e) {}
+      state.chatDraft = ta.value;
+      var err = $('#chatErr'); if (err) err.textContent = '';
+    } else {
+      insertMention(name);
+    }
+    updateRecipientButtons_();
+  }
   function setChatReply(cid) {
     var c = findChat(cid); if (!c) return;
     state.chatReplyTo = cid;
@@ -4455,7 +4782,10 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     var linkRes = normalizeLinkList(linkEl ? linkEl.value : '');
     if (linkRes.error) { if (errEl) errEl.textContent = linkRes.error; return; }
     var link = linkRes.value;
-    var hit = findBlockWord([text, link]);
+    var topicEl = $('#chatTopic');
+    var topic = topicEl ? String(topicEl.value || '').trim() : '';
+    if (topic.length > 60) { if (errEl) errEl.textContent = '주제는 60자까지 쓸 수 있어요.'; return; }
+    var hit = findBlockWord([text, link, topic]);
     if (hit) {
       showDialog({ kind: 'alert', title: '올릴 수 없는 내용이에요', danger: true, icon: 'shield', message: '‘' + hit + '’이(가) 들어 있어요.\n' + NOTICE_TEXT + ' — 다른 내용으로 바꿔 주세요.', okText: '알았어요' });
       return;
@@ -4464,7 +4794,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     var kind = state.chatAgenda ? 'agenda' : 'msg';
     var replyTo = state.chatReplyTo || '';
     /* v1.7: 3초 안에 같은 사람이 같은 대화를 또 보내려 하면 무시 (서버에 두 번 올라가는 일 방지) */
-    var ckey = String(state.cfg.name || '') + '\u0001' + text + '\u0001' + (link || '') + '\u0001' + kind + '\u0001' + replyTo;
+    var ckey = String(state.cfg.name || '') + '\u0001' + text + '\u0001' + (link || '') + '\u0001' + kind + '\u0001' + replyTo + '\u0001' + topic;
     if (state.lastChatKey === ckey && (nowMs - state.lastChatAt) < SAME_TEXT_GUARD_MS) {
       if (ta) ta.value = ''; state.chatDraft = '';
       showToast('방금 같은 대화를 보냈어요', 1600);
@@ -4474,12 +4804,12 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     state.chatCooldownUntil = nowMs + SUBMIT_COOLDOWN_MS;
     state.lastChatKey = ckey; state.lastChatAt = nowMs;
     var btn = $('#btnChatSend'); if (btn) { btn.disabled = true; btn.classList.add('is-busy'); }
-    var payload = { text: text, link: link, kind: kind, replyTo: replyTo};
+    var payload = { text: text, link: link, kind: kind, replyTo: replyTo, topic: topic };
     /* v1.6 낙관적 표시: 보내기를 누르면 서버 응답을 기다리지 않고 말풍선(저장 중…)을 먼저 보여 주고 입력칸을 비운다 */
-    var snap = { text: ta ? ta.value : text, link: linkEl ? linkEl.value : '', replyTo: state.chatReplyTo, agenda: state.chatAgenda, linkOpen: state.chatLinkOpen, filter: state.chatFilter };
+    var snap = { text: ta ? ta.value : text, link: linkEl ? linkEl.value : '', replyTo: state.chatReplyTo, agenda: state.chatAgenda, linkOpen: state.chatLinkOpen, filter: state.chatFilter, topic: topic };
     var tempId = newOptId_('ch');
     var opt = normalizeChat({
-      id: tempId, author: state.cfg.name, text: text, link: link, kind: kind, replyTo: replyTo,
+      id: tempId, author: state.cfg.name, text: text, link: link, kind: kind, replyTo: replyTo, topic: topic, acks: [],
       createdAt: nowIso(), updatedAt: nowIso(), deleted: ''
     });
     opt._pending = true;
@@ -4487,9 +4817,10 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     state.chat.push(opt);
     /* v1.9: 새 글을 남기면 그 날(오늘)이 펼쳐져 바로 보이게 */
     state.chatDayOpen[chatDayKey(opt.createdAt)] = true;
-    state.chatDraft = ''; state.chatReplyTo = ''; state.chatAgenda = false; state.chatLinkOpen = false;
+    state.chatDraft = ''; state.chatReplyTo = ''; state.chatAgenda = false; state.chatLinkOpen = false; state.chatTopicDraft = '';
     if (ta) ta.value = '';
     if (linkEl) linkEl.value = '';
+    if (topicEl) topicEl.value = '';
     setPhotoStatus($('#photoStatusChat'), '', '');
     if (state.chatFilter === 'agenda' && kind !== 'agenda') state.chatFilter = 'all';
     state.pendingRender = false;
@@ -4511,9 +4842,10 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       state.chatCooldownUntil = 0;
       /* 입력칸·답글·안건·링크 상태를 보내기 전 그대로 되돌린다 */
       state.chatReplyTo = snap.replyTo; state.chatAgenda = snap.agenda; state.chatLinkOpen = snap.linkOpen; state.chatFilter = snap.filter;
-      state.chatDraft = snap.text;
+      state.chatDraft = snap.text; state.chatTopicDraft = snap.topic;
       if (ta) ta.value = snap.text;
       if (linkEl) linkEl.value = snap.link;
+      if (topicEl) topicEl.value = snap.topic;
       if (errEl) errEl.textContent = netErrMsg(err);
       state.pendingRender = false;
       renderAll();
@@ -4658,6 +4990,284 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       }
     });
   }
+  /* v2.1: 확인 도장 — 낙관적으로 먼저 바뀌고, 서버에 on=true/false 로 내 상태만 보낸다(연타 잠금) */
+  function ackChatAction(cid) {
+    var c = findChat(cid); if (!c || c._pending) return;
+    if (state.ackInFlight[cid]) return;
+    var me = state.cfg.name || '';
+    if (!me) return;
+    var prev = Array.isArray(c.acks) ? c.acks.slice() : [];
+    var want = prev.indexOf(me) < 0;
+    var next = prev.filter(function (n) { return n !== me; });
+    if (want) next.push(me);
+    c.acks = next;
+    state.ackInFlight[cid] = true;
+    renderChatList();
+    opAckChat(cid, want).then(function (item) {
+      delete state.ackInFlight[cid];
+      renderChatList();
+    }).catch(function (err) {
+      delete state.ackInFlight[cid];
+      var cur = findChat(cid);
+      if (cur) cur.acks = prev;
+      renderChatList();
+      showToast('확인 도장을 남기지 못했어요: ' + netErrMsg(err), 2600);
+    });
+  }
+
+  /* =========================================================
+     v2.1 기억·규칙 탭 — 목록 · 필터 · 모달 · 맞아요/보관/복원/지우기
+     ========================================================= */
+  function findMemory(id) {
+    for (var i = 0; i < state.memories.length; i++) if (state.memories[i].id === id) return state.memories[i];
+    return null;
+  }
+  function memCounts_() {
+    var c = { pending: 0, active: 0, archived: 0 };
+    (state.memories || []).forEach(function (m) {
+      if (m.deleted === 'Y') return;
+      if (c[m.status] != null) c[m.status]++;
+    });
+    return c;
+  }
+  function filteredMemories_() {
+    return (state.memories || []).filter(function (m) {
+      if (m.deleted === 'Y') return false;
+      return state.memFilter === '전체' || m.category === state.memFilter;
+    });
+  }
+  function memDateLabel_(iso) {
+    var p = kst(iso); if (!p) return '';
+    return p.y + '-' + pad2(p.m) + '-' + pad2(p.d);
+  }
+  function memCardHtml(m) {
+    var catCol = MEM_CAT_COLOR[m.category] || '#9aa8bd';
+    var h = '<li class="mem-card ' + esc(m.status) + '" data-mem-id="' + esc(m.id) + '" data-mem-status="' + esc(m.status) + '" style="--c:' + catCol + '">';
+    h += '<div class="mem-head">' +
+      '<span class="mem-cat">' + esc(m.category) + '</span>' +
+      '<span class="mem-date">' + ic('clock', 12) + esc(memDateLabel_(m.createdAt)) + '</span>' +
+      '<span class="grow"></span>' +
+      '<span class="mem-status ' + esc(m.status) + '">' + esc(MEM_STATUS_LABEL[m.status] || m.status) + '</span>' +
+      '</div>';
+    h += '<p class="mem-text">' + esc(m.text) + '</p>';
+    h += '<div class="mem-basis">' + (m.basis ? '근거 · ' + esc(m.basis) + ' · ' : '') + '제안자 ' + esc(m.author || '') + '</div>';
+    h += '<div class="mem-btns">';
+    if (m.status === 'pending') {
+      h += '<button type="button" class="mem-btn ok" data-act="mem-accept" data-mid="' + esc(m.id) + '">맞아요</button>';
+      h += '<button type="button" class="mem-btn" data-act="mem-edit" data-mid="' + esc(m.id) + '">수정</button>';
+      h += '<button type="button" class="mem-btn dgr" data-act="mem-delete" data-mid="' + esc(m.id) + '">지우기</button>';
+    } else if (m.status === 'archived') {
+      h += '<button type="button" class="mem-btn ok" data-act="mem-restore" data-mid="' + esc(m.id) + '">복원</button>';
+      h += '<button type="button" class="mem-btn dgr" data-act="mem-delete" data-mid="' + esc(m.id) + '">지우기</button>';
+    } else {
+      h += '<button type="button" class="mem-btn" data-act="mem-edit" data-mid="' + esc(m.id) + '">수정</button>';
+      h += '<button type="button" class="mem-btn" data-act="mem-archive" data-mid="' + esc(m.id) + '">보관</button>';
+      h += '<button type="button" class="mem-btn dgr" data-act="mem-delete" data-mid="' + esc(m.id) + '">지우기</button>';
+    }
+    h += '</div></li>';
+    return h;
+  }
+  function renderMemories() {
+    if (state.view !== 'mem') return;
+    var box = $('#memList'); if (!box) return;
+    var counts = memCounts_();
+    var st = $('#memStats');
+    if (st) st.innerHTML =
+      '<span class="mem-stat pending">확인 대기 <b>' + counts.pending + '</b></span>' +
+      '<span class="mem-stat active">확정 <b>' + counts.active + '</b></span>' +
+      '<span class="mem-stat archived">보관 <b>' + counts.archived + '</b></span>';
+    var cc = $('#memCatChips');
+    if (cc) {
+      var chips = ['전체'].concat(MEM_CATS);
+      var allLive = (state.memories || []).filter(function (m) { return m.deleted !== 'Y'; });
+      cc.innerHTML = chips.map(function (c) {
+        var on = state.memFilter === c;
+        var n = c === '전체' ? allLive.length : allLive.filter(function (m) { return m.category === c; }).length;
+        return '<button type="button" class="chip' + (on ? ' active' : '') + '" data-memfilter="' + esc(c) + '" aria-pressed="' + on + '"' +
+          (c === '전체' ? '' : ' style="--c:' + (MEM_CAT_COLOR[c] || '#9aa8bd') + '"') + '>' + esc(c === '전체' ? '전체' : c) + '<span class="cn">' + n + '</span></button>';
+      }).join('');
+    }
+    var list = filteredMemories_();
+    var order = { pending: 0, active: 1, archived: 2 };
+    var main = list.filter(function (m) { return m.status !== 'archived'; });
+    main.sort(function (a, b) {
+      var d = (order[a.status] || 0) - (order[b.status] || 0);
+      if (d) return d;
+      return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+    });
+    var arch = list.filter(function (m) { return m.status === 'archived'; }).sort(function (a, b) {
+      return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+    });
+    box.innerHTML = main.map(memCardHtml).join('');
+    box.hidden = main.length === 0;
+    var emptyEl = $('#memEmpty');
+    if (emptyEl) emptyEl.hidden = list.length !== 0;
+    var toggle = $('#memArchToggle'), al = $('#memArchList');
+    if (toggle && al) {
+      toggle.hidden = arch.length === 0;
+      toggle.textContent = '보관된 기억 ' + arch.length + '건 ' + (state.memArchOpen ? '▴' : '▾');
+      toggle.setAttribute('aria-expanded', String(!!state.memArchOpen));
+      al.innerHTML = arch.map(memCardHtml).join('');
+      al.hidden = !state.memArchOpen || arch.length === 0;
+    }
+  }
+  function setMemStatus(id, status, okMsg) {
+    var m = findMemory(id); if (!m) return;
+    var prev = m.status;
+    m.status = status;
+    renderAll();
+    opUpdateMemory(id, { status: status }).then(function () {
+      renderAll();
+      showToast(okMsg, 1900);
+    }).catch(function (err) {
+      var cur = findMemory(id);
+      if (cur) cur.status = prev;
+      renderAll();
+      showToast('바꾸지 못했어요: ' + netErrMsg(err), 2600);
+    });
+  }
+  function askDeleteMemory(id) {
+    var m = findMemory(id); if (!m) return;
+    showDialog({
+      kind: 'confirm', title: '이 기억을 지울까요?',
+      message: '「' + chatSummary(m.text, 90) + '」\n지운 기억은 목록에서 사라져요.',
+      okText: '지우기', cancelText: '취소', danger: true, icon: 'trash'
+    }).then(function (yes) {
+      if (!yes) return;
+      var prev = state.memories.slice();
+      state.memories = state.memories.filter(function (x) { return x.id !== id; });
+      renderAll();
+      opDeleteMemory(id).then(function () {
+        renderAll();
+        showToast('기억을 지웠어요', 1900);
+      }).catch(function (err) {
+        state.memories = prev;
+        renderAll();
+        showToast('지우지 못했어요: ' + netErrMsg(err), 2600);
+      });
+    });
+  }
+  function renderMemModalChips() {
+    var mm = state.memModal; if (!mm) return;
+    var catBox = $('#memModalCats');
+    if (catBox) catBox.innerHTML = MEM_CATS.map(function (c) {
+      var on = mm.category === c;
+      return '<button type="button" class="owner-chip mem-cat-chip" data-memcat="' + esc(c) + '" aria-pressed="' + on + '" style="--c:' + (MEM_CAT_COLOR[c] || '#9aa8bd') + '"><span class="oc-dot"></span>' + esc(c) + '<span class="oc-chk">✓</span></button>';
+    }).join('');
+    var stBox = $('#memModalStatus');
+    if (stBox) stBox.innerHTML = [['active', '바로 확정'], ['pending', '확인 대기로 올리기']].map(function (p) {
+      var on = mm.status === p[0];
+      return '<button type="button" class="owner-chip mem-status-chip" data-memstatus="' + p[0] + '" aria-pressed="' + on + '" style="--c:' + (p[0] === 'active' ? '#4ade80' : '#ffc857') + '"><span class="oc-dot"></span>' + p[1] + '<span class="oc-chk">✓</span></button>';
+    }).join('');
+  }
+  function openMemModal(mode, m) {
+    state.memModal = { mode: mode === 'edit' ? 'edit' : 'add', id: m ? m.id : null, category: (m && m.category) || '규칙', status: 'active' };
+    var title = $('#memFormTitle');
+    if (title) title.textContent = mode === 'edit' ? '기억·규칙 수정' : '기억·규칙 추가';
+    $('#memText').value = m ? m.text : '';
+    $('#memBasis').value = m ? (m.basis || '') : '';
+    var errEl = $('#memErr'); if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
+    var saveBtn = $('#btnMemSave'); if (saveBtn) { saveBtn.textContent = mode === 'edit' ? '저장' : '추가'; saveBtn.disabled = false; }
+    var sf = $('#memStatusField'); if (sf) sf.hidden = mode === 'edit';
+    renderMemModalChips();
+    openOverlay('memOverlay');
+    setTimeout(function () { try { $('#memText').focus(); } catch (e) {} }, 40);
+  }
+  function saveMemModal() {
+    var mm = state.memModal; if (!mm || state.memInFlight) return;
+    var text = String($('#memText').value || '').trim();
+    var basis = String($('#memBasis').value || '').trim();
+    var errEl = $('#memErr');
+    function showErr(msg) { if (errEl) { errEl.textContent = msg; errEl.hidden = false; } }
+    if (!text) { showErr('기억 내용을 한 줄 적어 주세요.'); try { $('#memText').focus(); } catch (e) {} return; }
+    var hit = findBlockWord([text, basis]);
+    if (hit) { showErr('‘' + hit + '’이(가) 들어 있어요. — ' + NOTICE_TEXT + ' — 다른 내용으로 바꿔 주세요.'); return; }
+    if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
+    if (mm.mode === 'edit') {
+      var cur = findMemory(mm.id);
+      if (!cur) { showErr('기억을 찾을 수 없어요. 이미 지워졌을 수 있어요.'); return; }
+    }
+    /* 같은 내용(공백 정리 뒤) 검사 — 서버도 하지만 체험 모드에서도 바로 알려 준다 */
+    var nrm = function (s) { return String(s || '').replace(/\s+/g, ' ').trim().toLowerCase(); };
+    var nText = nrm(text);
+    var dupHit = (state.memories || []).filter(function (m) {
+      return m.deleted !== 'Y' && m.id !== mm.id && nrm(m.text) === nText;
+    });
+    if (dupHit.length) { showErr('이미 같은 기억이 있어요 — 같은 내용은 한 번만 저장해요.'); return; }
+    state.memInFlight = true;
+    var btn = $('#btnMemSave'); if (btn) btn.disabled = true;
+    var p;
+    if (mm.mode === 'edit') p = opUpdateMemory(mm.id, { text: text, basis: basis, category: mm.category });
+    else p = opAddMemory({ text: text, basis: basis, category: mm.category, status: mm.status });
+    p.then(function () {
+      state.memInFlight = false;
+      if (btn) btn.disabled = false;
+      var wasMode = mm.mode, wasStatus = mm.status;
+      state.memModal = null;
+      closeOverlay('memOverlay');
+      renderAll();
+      showToast(wasMode === 'edit' ? '기억을 고쳤어요' : (wasStatus === 'active' ? '기억·규칙을 추가했어요' : '기억을 확인 대기로 올렸어요'), 1900);
+    }).catch(function (err) {
+      state.memInFlight = false;
+      if (btn) btn.disabled = false;
+      showErr(netErrMsg(err));
+    });
+  }
+  function handleMemAct(actEl, e) {
+    var act = actEl.getAttribute('data-act');
+    var mid = actEl.getAttribute('data-mid') || '';
+    if (act === 'mem-accept') { setMemStatus(mid, 'active', '기억으로 확정했어요'); return; }
+    if (act === 'mem-archive') { setMemStatus(mid, 'archived', '보관으로 옮겼어요'); return; }
+    if (act === 'mem-restore') { setMemStatus(mid, 'active', '기억으로 복원했어요'); return; }
+    if (act === 'mem-edit') { var m = findMemory(mid); if (m) openMemModal('edit', m); return; }
+    if (act === 'mem-delete') { askDeleteMemory(mid); return; }
+  }
+
+  /* =========================================================
+     v2.1 오늘 핵심 요약 복사 — 새벽 공유용 3~8줄 복붙
+     ========================================================= */
+  function buildSummaryText() {
+    var now = kst(nowIso());
+    var dow = CHAT_DOW[new Date(Date.UTC(now.y, now.m - 1, now.d)).getUTCDay()];
+    var dateStr = now.y + '-' + pad2(now.m) + '-' + pad2(now.d) + ' (' + dow + ')';
+    var tasks = state.tasks || [];
+    var doneN = tasks.filter(function (t) { return t.status === '최종승인'; }).length;
+    var ingN = tasks.length - doneN;
+    var review = tasks.filter(function (t) { return t.status === '검토중' || t.status === '재수정완료'; });
+    var mc = memCounts_();
+    var lines = [];
+    lines.push('📋 오늘 핵심 요약 · ' + dateStr);
+    var taskLine = '· 작업: 진행중 ' + ingN + ' · 완료 ' + doneN;
+    if (review.length) {
+      taskLine += ' · 검토·결정 필요 ' + review.length + ' — ' + review.slice(0, 3).map(function (t) {
+        return '「' + chatSummary(t.title, 24) + '」(' + t.status + ')';
+      }).join(', ');
+    } else {
+      taskLine += ' · 검토·결정 필요 없음';
+    }
+    lines.push(taskLine);
+    var memLine = '· 기억: 확인 대기 ' + mc.pending + ' · 확정 ' + mc.active + ' · 보관 ' + mc.archived;
+    var pend = (state.memories || []).filter(function (m) { return m.status === 'pending' && m.deleted !== 'Y'; })[0];
+    if (pend) memLine += ' — 대기: 「' + chatSummary(pend.text, 34) + '」';
+    lines.push(memLine);
+    var act = (state.memories || []).filter(function (m) { return m.status === 'active' && m.deleted !== 'Y'; }).slice(0, 5);
+    if (act.length) {
+      lines.push('· 확정 규칙: ' + act.map(function (m) { return '[' + m.category + '] ' + chatSummary(m.text, 40); }).join(' / '));
+    } else {
+      lines.push('· 확정 규칙: 없음');
+    }
+    lines.push('· 보드: ' + BOARD_URL);
+    return lines.join('\n');
+  }
+  function copySummaryAction() {
+    var text = buildSummaryText();
+    copyToClipboard(text).then(function (ok) {
+      if (ok) { showToast('요약 복사됐어요! 다른 AI에 붙여 넣으세요', 2400); }
+      else {
+        showDialog({ kind: 'alert', title: '복사하지 못했어요', message: '아래 내용을 길게 눌러 직접 복사해 주세요.\n\n' + text, okText: '알았어요' });
+      }
+    });
+  }
   function handleChatAct(actEl, e) {
     var act = actEl.getAttribute('data-act');
     var cid = actEl.getAttribute('data-cid') || '';
@@ -4671,6 +5281,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     }
     if (act === 'chat-reply') { setChatReply(cid); return; }
     if (act === 'chat-toggle-fold') { toggleChatFold(cid); return; }
+    if (act === 'chat-ack') { ackChatAction(cid); return; }
     if (act === 'chat-jump') { jumpChat(actEl.getAttribute('data-target') || ''); return; }
     if (act === 'chat-to-task') { chatToTask(cid); return; }
     if (act === 'chat-edit') { startEditChat(cid); return; }
@@ -4781,9 +5392,13 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
   $('#btnResetDemo').addEventListener('click', function () {
     showDialog({ kind: 'confirm', title: '예시 데이터로 되돌릴까요?', message: '체험 모드에서 바꾼 내용이 모두 사라지고 처음 예시 6개로 돌아가요.', okText: '되돌리기', danger: true, icon: 'refresh' }).then(function (yes) {
       if (!yes) return;
-      state.tasks = buildDemoTasks(); state.chat = buildDemoChat(); state.checkins = buildDemoCheckins();
+      state.tasks = buildDemoTasks(); state.chat = buildDemoChat(); state.checkins = buildDemoCheckins(); state.memories = buildDemoMemories();
       state.boardTab = 'ongoing'; state.filterMember = '전체'; state.filterStatus = '전체'; state.filterCategory = '전체';
       state.chatFilter = 'all'; state.chatReplyTo = ''; state.chatAgenda = false; state.chatLinkOpen = false;
+      state.memFilter = '전체'; state.memArchOpen = false; state.memModal = null;
+      state.chatSearch = ''; state.chatTopicDraft = '';
+      var csi0 = $('#chatSearch'); if (csi0) csi0.value = '';
+      var cti0 = $('#chatTopic'); if (cti0) cti0.value = '';
       state.chatDayOpen = {};
       state.chatFolded = {};
       saveChatFolded_();
@@ -4873,15 +5488,27 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     if (openEl) { openDetail(openEl.getAttribute('data-open')); return; }
     var actEl = e.target.closest ? e.target.closest('[data-act]') : null;
     if (actEl) {
-      if (String(actEl.getAttribute('data-act') || '').indexOf('chat-') === 0) { handleChatAct(actEl, e); return; }
+      var actStr = String(actEl.getAttribute('data-act') || '');
+      if (actStr.indexOf('chat-') === 0) { handleChatAct(actEl, e); return; }
+      if (actStr.indexOf('mem-') === 0) { handleMemAct(actEl, e); return; }
       handleAct(actEl, e); return;
     }
     var vtabEl = e.target.closest ? e.target.closest('.vtab[data-view]') : null;
     if (vtabEl) { switchView(vtabEl.getAttribute('data-view')); return; }
     var menEl = e.target.closest ? e.target.closest('[data-mention]') : null;
-    if (menEl) { insertMention(menEl.getAttribute('data-mention')); return; }
+    if (menEl) { toggleRecipientMention(menEl.getAttribute('data-mention')); return; }
+    var mfEl = e.target.closest ? e.target.closest('.chip[data-memfilter]') : null;
+    if (mfEl) { state.memFilter = mfEl.getAttribute('data-memfilter') || '전체'; renderMemories(); return; }
+    var mcEl = e.target.closest ? e.target.closest('#memModalCats [data-memcat]') : null;
+    if (mcEl) { if (state.memModal) { state.memModal.category = mcEl.getAttribute('data-memcat') || '규칙'; renderMemModalChips(); } return; }
+    var msEl = e.target.closest ? e.target.closest('#memModalStatus [data-memstatus]') : null;
+    if (msEl) { if (state.memModal) { state.memModal.status = msEl.getAttribute('data-memstatus') === 'pending' ? 'pending' : 'active'; renderMemModalChips(); } return; }
     var cfEl = e.target.closest ? e.target.closest('.chip[data-chatfilter]') : null;
-    if (cfEl) { state.chatFilter = cfEl.getAttribute('data-chatfilter') === 'agenda' ? 'agenda' : 'all'; renderChat(); return; }
+    if (cfEl) {
+      var cfv = cfEl.getAttribute('data-chatfilter');
+      state.chatFilter = cfv === 'agenda' ? 'agenda' : (cfv === 'mine' ? 'mine' : 'all');
+      renderChat(); return;
+    }
     var btabEl = e.target.closest ? e.target.closest('.btab[data-boardtab]') : null;
     if (btabEl) { switchBoardTab(btabEl.getAttribute('data-boardtab')); return; }
     var tabEl = e.target.closest ? e.target.closest('.tab[data-member]') : null;
@@ -4910,15 +5537,28 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     if (id === 'btnCopyComments') { copyCommentsAction(); return; }
     if (id === 'btnApprove') { if (_consumeTapPtr_(id)) return; askApprove(); return; }
     if (id === 'btnUnapprove') { askUnapprove(); return; }
+    if (id === 'memArchToggle') { state.memArchOpen = !state.memArchOpen; renderMemories(); return; }
+    if (id === 'chatSearchClear') {
+      state.chatSearch = '';
+      var csi = $('#chatSearch'); if (csi) { csi.value = ''; try { csi.focus(); } catch (e2) {} }
+      updateChatComposerUI(); renderChatList();
+      return;
+    }
   });
   document.addEventListener('input', function (e) {
     var el = e.target;
     if (!el || !el.id) return;
     if (el.id === 'commentText' && state.detailId) state.drafts[state.detailId] = el.value;
     if (el.id === 'editCommentText') state.editDraft = el.value;
-    if (el.id === 'chatText') state.chatDraft = el.value;
+    if (el.id === 'chatText') { state.chatDraft = el.value; updateRecipientButtons_(); }
     if (el.id === 'chatEditText') state.editChatDraft = el.value;
     if (el.id === 'chatEditLink') state.editChatLinkDraft = el.value;
+    if (el.id === 'chatSearch') {
+      state.chatSearch = el.value;
+      var scb = $('#chatSearchClear'); if (scb) scb.hidden = !String(el.value || '').trim();
+      renderChatList();
+    }
+    if (el.id === 'chatTopic') state.chatTopicDraft = el.value;
   });
   document.addEventListener('keydown', function (e) {
     var lb = $('#lightboxOverlay');
@@ -4964,6 +5604,10 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
   $('#btnEmptyNew').addEventListener('click', function () { openTaskForm('create', null); });
   $('#btnChatSend').addEventListener('click', function () { if (_consumeTapPtr_('btnChatSend')) return; sendChatAction(); });
   $('#btnChatCopy').addEventListener('click', copyChatAction);
+  $('#btnChatSummary').addEventListener('click', copySummaryAction);
+  $('#btnMemSummary').addEventListener('click', copySummaryAction);
+  $('#btnMemAdd').addEventListener('click', function () { openMemModal('add', null); });
+  $('#memForm').addEventListener('submit', function (e) { e.preventDefault(); saveMemModal(); });
   $('#chatAgenda').addEventListener('click', toggleChatAgenda);
   $('#chatLinkToggle').addEventListener('click', toggleChatLink);
   $('#chatReplyCancel').addEventListener('click', clearChatReply);
@@ -4992,6 +5636,11 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     $('#lightboxOpen').innerHTML = ic('link', 18);
     $('#lightboxClose').innerHTML = ic('x', 18);
     $('#icChatCopy').innerHTML = ic('copy', 15);
+    $('#icChatSummary').innerHTML = ic('copy', 15);
+    $('#icMemSummary').innerHTML = ic('copy', 15);
+    $('#icChatSearch').innerHTML = ic('search', 15);
+    $('#icMemClose').innerHTML = ic('x', 18);
+    $('#memEmptyIcon').innerHTML = ic('book', 24);
     $('#icChatReplyX').innerHTML = ic('x', 15);
     $('#icAgenda').innerHTML = ic('flag', 14);
     $('#icLink').innerHTML = ic('link', 14);
@@ -5012,7 +5661,8 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     loadCfg();
     state.checkinsOpen = loadCheckinsOpen_();   /* v2.0: 저장된 펼침 상태 (없으면 접힘) */
     state.chatFolded = loadChatFolded_();       /* v2.0.1: 접어 둔 대화 id — 다시 열어도 접힘 유지 */
-    if (location.hash === '#chat' || (history.state && history.state.atbView === 'chat')) state.view = 'chat';
+    var hv = viewFromHash_(history.state);
+    if (hv !== 'board') state.view = hv;
     var cta = $('#chatText'); if (cta && state.chatDraft) cta.value = state.chatDraft;
     paintStaticIcons();
     initSelects();
@@ -5048,7 +5698,15 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     toDirectDriveUrl: toDirectDriveUrl,
     directLinksOf: directLinksOf,
     buildCopyText: function () { var t = findTask(state.detailId); return t ? buildCopyText(t) : ''; },
-    chat: function () { return { count: state.chat.length, view: state.view, filter: state.chatFilter, replyTo: state.chatReplyTo, agenda: state.chatAgenda, editing: state.editingChatId, linkOpen: state.chatLinkOpen }; },
+    chat: function () { return { count: state.chat.length, view: state.view, filter: state.chatFilter, replyTo: state.chatReplyTo, agenda: state.chatAgenda, editing: state.editingChatId, linkOpen: state.chatLinkOpen, search: state.chatSearch, topic: state.chatTopicDraft }; },
+    memories: function () { return (state.memories || []).map(function (m) { return Object.assign({}, m); }); },
+    memCounts: function () { return memCounts_(); },
+    memFilter: function () { return state.memFilter; },
+    memArchOpen: function () { return !!state.memArchOpen; },
+    memModal: function () { return state.memModal ? Object.assign({}, state.memModal) : null; },
+    buildSummaryText: buildSummaryText,
+    ackChat: function (cid) { return ackChatAction(cid); },
+    toggleRecipient: function (name) { return toggleRecipientMention(name); },
     photo: function () { return { busy: !!state.photoBusy }; },
     mail: function () { return { inFlight: !!state.mailInFlight, to: String(state.cfg.mailTo || ''), last: state.mailLast ? Object.assign({}, state.mailLast) : null }; },
     mailAttachIds: function (id) { var t = findTask(id || state.detailId); return t ? mailAttachIds(t) : []; },
