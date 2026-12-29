@@ -899,6 +899,72 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
 .ack-count{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:999px;border:1px solid rgba(74,222,128,.4);background:rgba(74,222,128,.12);color:#9ff0ba;font-size:11px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
 .chat-head .ack-btn{min-height:30px}
 .ack-btn.on{background:rgba(74,222,128,.16);border-color:rgba(74,222,128,.55);color:#9ff0ba}
+
+/* ---------- v2.2 🎬 기획 마법사 (새 작업 모달 2탭: 직접 쓰기 | 기획 마법사) ---------- */
+.wz-tabs{margin-top:9px}
+.wz-tabs button{min-height:42px;font-size:13px;white-space:nowrap}
+.wz-panel{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow:hidden}
+.wz-body{gap:12px}
+.wz-prog{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:nowrap;min-width:0;padding:0 0 2px}
+.wz-pill{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 9px;border-radius:999px;border:1px solid #2b384b;background:#0b1017;color:#93a2b7;font-size:12px;font-weight:800;line-height:1;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,color .15s,transform 60ms ease}
+.wz-pill:hover{border-color:#3a4a62;color:#e8eff8}
+.wz-pill:active{transform:scale(.95)}
+.wz-pill:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wz-pill.done{border-color:rgba(90,162,255,.45);background:rgba(90,162,255,.1);color:#9fc8ff}
+.wz-pill.on{background:linear-gradient(180deg,#f7f9fc,#dde5ef);border-color:#fff;color:#0b0d11}
+.wz-pill:disabled{opacity:.42;cursor:not-allowed}
+.wz-arrow{flex:none;font-size:11px;font-weight:800;color:#556276;line-height:1}
+.wz-step{display:flex;flex-direction:column;gap:11px;min-width:0}
+.wz-stephead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;row-gap:4px;min-width:0}
+.wz-stepno{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;background:rgba(90,162,255,.14);border:1px solid rgba(90,162,255,.45);color:#9fc8ff;font-size:11px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.wz-h{margin:0;font-size:16px;font-weight:800;letter-spacing:-.02em;color:#eef2f8;line-height:1.3}
+.wz-sub{margin:0;font-size:12px;line-height:1.5;color:#8a98ad;word-break:keep-all}
+.wz-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.wz-label{display:flex;align-items:center;gap:6px;flex-wrap:wrap;row-gap:2px;font-size:12.5px;font-weight:800;color:#aeb9ca}
+.wz-label-hint{font-size:11px;font-weight:600;color:#7d8ba0}
+.wz-label .req{color:var(--orange)}
+.wz-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.wz-chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 12px;border-radius:11px;border:1px solid #2b384b;background:#0b1017;color:#a7b5c9;font-size:13px;font-weight:700;line-height:1.25;text-align:center;white-space:normal;word-break:keep-all;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,color .15s,transform 60ms ease,opacity 60ms ease}
+.wz-chip:hover{border-color:#3a4a62;color:#e8eff8}
+.wz-chip:active{transform:scale(.96);opacity:.9}
+.wz-chip:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wz-chip[aria-pressed="true"]{background:rgba(90,162,255,.17);border-color:rgba(90,162,255,.62);color:#eaf3ff;box-shadow:inset 0 0 0 1px rgba(90,162,255,.2)}
+.wz-chip[aria-pressed="true"]::before{content:"✓";font-size:11px;font-weight:900;line-height:1;color:#9fc8ff}
+.wz-chip.wz-owner[aria-pressed="true"]{background:color-mix(in srgb,var(--c,#7cb3ff) 16%,#101720);border-color:color-mix(in srgb,var(--c,#7cb3ff) 58%,#1a2432);color:var(--c,#e8f0fb)}
+.wz-chip.wz-owner[aria-pressed="true"]::before{color:var(--c,#9fc8ff)}
+.wz-rec{display:inline-flex;align-items:center;height:18px;padding:0 5px;border-radius:999px;background:rgba(255,200,87,.16);border:1px solid rgba(255,200,87,.5);color:#ffd27a;font-size:10px;font-weight:800;line-height:1;white-space:nowrap}
+.wz-hint-amber{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,200,87,.42);background:rgba(255,200,87,.09);color:#ffd48a;font-size:12px;font-weight:700;line-height:1.45;word-break:keep-all}
+.wz-cardchip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid #2b384b;background:#0b1017;color:#c7d3e3;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,transform 60ms ease}
+.wz-cardchip:hover{border-color:#3a4a62}
+.wz-cardchip:active{transform:scale(.985)}
+.wz-cardchip:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wz-cardchip[aria-pressed="true"]{background:rgba(90,162,255,.15);border-color:rgba(90,162,255,.62);box-shadow:inset 0 0 0 1px rgba(90,162,255,.2)}
+.wz-cc-title{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:13.5px;font-weight:800;color:#e8eff8;line-height:1.3}
+.wz-cardchip[aria-pressed="true"] .wz-cc-title{color:#fff}
+.wz-cardchip[aria-pressed="true"] .wz-cc-title::before{content:"✓";font-size:11px;font-weight:900;line-height:1;color:#9fc8ff}
+.wz-cc-sub{font-size:11.5px;font-weight:600;color:#8a98ad;line-height:1.4;word-break:keep-all}
+.wz-sum{width:100%;table-layout:fixed;border-collapse:collapse;border:1px solid #243040;border-radius:12px;overflow:hidden;background:#0d1219;font-size:12.5px}
+.wz-sum th{width:76px;padding:6px 4px 6px 9px;text-align:left;vertical-align:top;font-size:11.5px;font-weight:700;color:#8492a7;white-space:nowrap;border-bottom:1px solid #1a2331}
+.wz-sum td{padding:6px 4px 6px 6px;vertical-align:top;color:#dbe5f2;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;border-bottom:1px solid #1a2331}
+.wz-sum tr:last-child th,.wz-sum tr:last-child td{border-bottom:none}
+.wz-sum .wz-edit-cell{width:50px;padding:4px 6px 4px 0;text-align:right;white-space:nowrap}
+.wz-edit{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:0 7px;border-radius:8px;border:1px solid #2d4059;background:#121c29;color:#9fc8ff;font-size:11.5px;font-weight:800;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wz-edit:hover{border-color:#4a6da2;color:#cfe2ff}
+.wz-edit:active{transform:scale(.96)}
+.wz-edit:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wz-core{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:13px;border:1px solid rgba(90,162,255,.4);background:linear-gradient(180deg,rgba(90,162,255,.14),rgba(16,26,44,.72))}
+.wz-core-h{font-size:12.5px;font-weight:900;color:#cfe2ff;letter-spacing:-.01em}
+.wz-core-list{margin:0;padding-left:17px;display:flex;flex-direction:column;gap:4px}
+.wz-core-list li{font-size:12px;line-height:1.5;color:#c9d9ee;word-break:keep-all;overflow-wrap:anywhere}
+.wz-core-list b{color:#eef5ff;font-weight:800}
+/* 5단계 요약은 390×844 한 화면 안에 표·핵심 체크 3줄·✨ 버튼이 다 들어오게 촘촘히 */
+.wz-step[data-step="5"]{gap:8px}
+.wz-step[data-step="5"] .wz-sum th,.wz-step[data-step="5"] .wz-sum td{padding-top:4px;padding-bottom:4px;font-size:12px;line-height:1.4}
+.wz-step[data-step="5"] .wz-sum .wz-edit-cell{padding-top:2px;padding-bottom:2px}
+.wz-step[data-step="5"] .wz-edit{min-height:26px}
+.wz-step[data-step="5"] .wz-core{padding:8px 10px;gap:4px}
+.wz-step[data-step="5"] .wz-core-list{gap:3px}
+.wz-step[data-step="5"] .wz-core-list li{font-size:11.5px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -1009,7 +1075,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       <ul id="memArchList" class="mem-list arch-list" hidden></ul>
     </div>
   </section>
-  <footer class="foot">AI 팀 작업 보드 v2.1 · © 2026 일마</footer>
+  <footer class="foot">AI 팀 작업 보드 v2.2 · © 2026 일마</footer>
 </main>
 
 <!-- ================= 상세 ================= -->
@@ -1025,6 +1091,11 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
         <h2 id="formTitle">새 작업</h2>
         <span class="grow"></span>
         <button type="button" class="icon-btn" data-close="formOverlay" aria-label="닫기" title="닫기" id="icFormClose"></button>
+      </div>
+      <!-- v2.2: 새 작업 모달 2탭 — 직접 쓰기(기존 폼 그대로) | 🎬 기획 마법사 · 수정 모드에서는 숨김 -->
+      <div class="seg wz-tabs" id="formModeTabs" role="tablist" aria-label="새 작업 작성 방식" hidden>
+        <button type="button" id="formTabDirect" role="tab" aria-selected="true" aria-controls="taskForm" class="on">✏️ 직접 쓰기</button>
+        <button type="button" id="formTabWizard" role="tab" aria-selected="false" aria-controls="wizardPanel">🎬 기획 마법사</button>
       </div>
     </header>
     <form id="taskForm" novalidate>
@@ -1069,6 +1140,19 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
         <button type="submit" class="btn primary" id="btnFormSave">작업 만들기</button>
       </footer>
     </form>
+    <!-- v2.2: 🎬 기획 마법사 — 새 작업 모달 안 두 번째 탭 (5단계 → 요약 → ✨ 작업 내용에 채우기) -->
+    <div id="wizardPanel" class="wz-panel" role="tabpanel" aria-labelledby="formTabWizard" hidden>
+      <div class="sheet-body form-body wz-body">
+        <div class="wz-prog" id="wzProg" role="group" aria-label="기획 마법사 단계"></div>
+        <div id="wzStep"></div>
+        <div class="f-err" id="wzErr" role="alert" hidden></div>
+      </div>
+      <footer class="sheet-foot wz-foot">
+        <button type="button" class="btn" id="btnWzPrev">← 이전</button>
+        <span class="grow"></span>
+        <button type="button" class="btn primary" id="btnWzNext">다음 →</button>
+      </footer>
+    </div>
   </div>
 </div>
 
@@ -1316,7 +1400,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
      상수 · 기본값
      ========================================================= */
   var APP_ID = 'ai-team-board';
-  var APP_VERSION = 'v2.1';
+  var APP_VERSION = 'v2.2';
   var MEMBERS = ['민기', '일마', '몽실이', '미르', '데이몬'];
   var ASSIGNEES = ['일마', '몽실이', '미르', '데이몬'];
   /* v2.0: 담당은 팀원 누구나 · 여러 명을 고를 수 있다 (', '로 이어 저장 — 예: '몽실이, 미르') */
@@ -3057,6 +3141,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       state.mailTaskId = null;
       var me = $('#mailErr'); if (me) { me.hidden = true; me.textContent = ''; }
     }
+    if (id === 'formOverlay') state.wizard = null;   /* v2.2: 기획 마법사 상태 초기화 */
     if (!document.querySelector('.overlay.open')) document.body.classList.remove('has-modal');
     setTimeout(flushPendingRender, 30);
   }
@@ -4149,9 +4234,498 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     $('#fVNote').value = '';
     $('#fVNoteField').hidden = mode === 'edit';
     $('#formErr').hidden = true; $('#formErr').textContent = '';
+    /* v2.2: 새 작업이면 2탭(직접 쓰기 | 기획 마법사) 보이고 기본은 직접 쓰기 · 수정이면 탭 숨기고 직접 쓰기만 */
+    state.wizard = mode === 'create' ? wizNewState_() : null;
+    var wTabs = $('#formModeTabs'); if (wTabs) wTabs.hidden = mode !== 'create';
+    wizApplyTab_();
     setPhotoStatus($('#photoStatusTask'), '', '');
     openOverlay('formOverlay');
     setTimeout(function () { $('#fTitle').focus(); }, 40);
+  }
+
+  /* =========================================================
+     v2.2 🎬 기획 마법사 — 새 작업 모달 안 2탭 (직접 쓰기 | 기획 마법사)
+     1 올릴 곳 → 2 유형·세부·길이 → 3 전개·말투·소리 → 4 주제·CTA·담당 → 5 요약 → ✨ 작업 내용에 채우기
+     ========================================================= */
+  var WZ_PLATFORMS = [
+    { id: 'yt-shorts', label: '유튜브 쇼츠 (9:16)', kind: 'short' },
+    { id: 'ig-reels', label: '인스타 릴스 (9:16)', kind: 'short' },
+    { id: 'naver-clip', label: '네이버 클립 (9:16)', kind: 'short' },
+    { id: 'yt-long', label: '유튜브 롱폼 (16:9)', kind: 'long' },
+    { id: 'blog-10', label: '블로그 10컷 만화', kind: 'blog' },
+    { id: 'tiktok-x', label: '틱톡 / X', kind: 'short' }
+  ];
+  var WZ_LENS = {
+    short: { opts: ['15초', '30초', '45초', '60초', '3분'], rec: ['30초', '45초', '60초'], def: '30초' },
+    long: { opts: ['3분', '5분', '10분', '15분', '20분'], rec: ['5분', '10분', '15분'], def: '5분' },
+    blog: { opts: ['10컷 고정'], rec: [], def: '10컷 고정' }
+  };
+  var WZ_TYPES = [
+    { name: '스토리', subs: ['직장인 던전툰', 'AI 애니메이션', '실화·썰', '개그·콩트', '네크로맨서 외전'] },
+    { name: '쇼핑', subs: ['제품 리뷰', '제품 홍보'] },
+    { name: '지식·정보', subs: ['실무·숫자 팁', 'AI 도구'] },
+    { name: '먹방·일상', subs: ['먹방·푸드', '브이로그'] },
+    { name: '게임', subs: ['게임 하이라이트'] },
+    { name: '만화', subs: ['블로그 10컷 만화'] }
+  ];
+  var WZ_STRUCTS = [
+    { name: '5단계 서사', rec: true, sub: '질문→오해 뒤집기→핵심→사례→결론' },
+    { name: '기승전결 반전', rec: false, sub: '상황→위기→반전→한 줄' },
+    { name: '카톡·댓글 빌드업', rec: false, sub: '대사처럼 읽혀 몰입' },
+    { name: '문제→숫자→해결', rec: false, sub: '실무·크몽·쿠팡에 딱!' }
+  ];
+  var WZ_TONES = [
+    { name: '커뮤니티 구어체', rec: true }, { name: '1인칭 회상체', rec: false },
+    { name: '사이다 직설체', rec: false }, { name: '밝은 설명체', rec: false }
+  ];
+  var WZ_VOICES = ['나레이션', '대사형', '혼합', '없음'];
+  var WZ_SPEEDS = [{ name: '1.0x', rec: false }, { name: '1.15x', rec: true }, { name: '1.25x', rec: false }];
+  var WZ_CAPTIONS = [{ name: '켜기', label: '켜기 (기본)' }, { name: '끄기', label: '끄기' }];
+  var WZ_BGMS = ['자동 추천', '잔잔한', '경쾌한', '긴장감'];
+  var WZ_CTAS = ['구독·좋아요', '댓글로 선택지 묻기', '고정댓글·링크 확인', '블로그 글 이어 보기', '없음'];
+  var WZ_CHECKS = [
+    { id: 'snack', label: '과자 칸 수·홈·한 입 단면 유지' },
+    { id: 'char', label: '캐릭터 머리 길이·옷색 통일' },
+    { id: 'hook', label: '첫 1초 훅·핵심 숫자 강조' },
+    { id: 'sub', label: '자막 2줄 이내·얼굴 가림 금지' }
+  ];
+  var WZ_OWNER_POOL = ['일마', '몽실이', '미르', '데이몬'];
+  var WZ_STEP_LABELS = ['1', '2', '3', '4', '완료'];
+  var WZ_LEN_WARN = '짧은 주제는 30~45초가 이탈이 훨씬 적어요!';
+
+  function wizNewState_() {
+    var w = {
+      tab: 'direct', step: 1, maxStep: 1,
+      platforms: ['yt-shorts'],
+      type: '스토리', sub: '직장인 던전툰', length: '30초',
+      struct: '5단계 서사', tone: '커뮤니티 구어체',
+      voice: '나레이션', speed: '1.15x', captions: '켜기', bgm: '자동 추천',
+      topic: '', cta: '', ctaCustom: '',
+      checks: null, ownerManual: false, owners: [],
+      err: ''
+    };
+    w.checks = wizAutoChecks_(w.type, w.sub);
+    return w;
+  }
+  function wizAutoChecks_(type, sub) {
+    return {
+      snack: sub === '먹방·푸드' || sub === '제품 리뷰',
+      char: type === '스토리' || sub === '블로그 10컷 만화',
+      hook: true,
+      sub: true
+    };
+  }
+  function wizPlatforms_(w) {
+    return WZ_PLATFORMS.filter(function (p) { return w.platforms.indexOf(p.id) >= 0; });
+  }
+  function wizPlatformKinds_(w) {
+    var kinds = {};
+    wizPlatforms_(w).forEach(function (p) { kinds[p.kind] = true; });
+    return kinds;
+  }
+  function wizLengthOpts_(w) {
+    var kinds = wizPlatformKinds_(w);
+    var opts = [], rec = [];
+    ['short', 'long', 'blog'].forEach(function (k) {
+      if (!kinds[k]) return;
+      WZ_LENS[k].opts.forEach(function (o) { if (opts.indexOf(o) < 0) opts.push(o); });
+      WZ_LENS[k].rec.forEach(function (o) { if (rec.indexOf(o) < 0) rec.push(o); });
+    });
+    return { opts: opts, rec: rec };
+  }
+  function wizDefaultLen_(w) {
+    var lo = wizLengthOpts_(w);
+    return lo.rec.length ? lo.rec[0] : (lo.opts[0] || '30초');
+  }
+  function wizEnsureLen_(w) {
+    var lo = wizLengthOpts_(w);
+    if (lo.opts.indexOf(w.length) < 0) w.length = wizDefaultLen_(w);
+  }
+  function wizLenWarn_(w) {
+    if (w.length !== '3분') return false;
+    if (!wizPlatformKinds_(w).short) return false;
+    return w.type === '쇼핑' || w.type === '먹방·일상' || w.sub === '먹방·푸드' || w.sub === '제품 리뷰' || w.sub === '제품 홍보';
+  }
+  function wizRecommend_(w) {
+    var topic = String(w.topic || '');
+    var low = topic.toLowerCase();
+    var owners;
+    if (w.sub === '블로그 10컷 만화' || w.type === '만화' || w.platforms.indexOf('blog-10') >= 0) owners = ['몽실이', '미르'];
+    else if (w.sub === '게임 하이라이트' || w.type === '게임' || /3d|모나카|게임/.test(low)) owners = ['데이몬'];
+    else owners = ['몽실이'];
+    var cat = '쇼츠/영상';
+    if (w.sub === '네크로맨서 외전' || topic.indexOf('네크로맨서') >= 0) cat = '네크로맨서';
+    else if (w.platforms.indexOf('blog-10') >= 0 || w.sub === '블로그 10컷 만화' || w.type === '만화') cat = '블로그';
+    else if ((w.type === '쇼핑' && w.sub === '제품 홍보') || topic.indexOf('크몽') >= 0 || /앱|계산기/.test(topic)) cat = '크몽/앱';
+    return { owners: owners, category: cat };
+  }
+  function wizEffectiveOwners_(w) {
+    var list = [];
+    if (w.ownerManual) list = WZ_OWNER_POOL.filter(function (n) { return w.owners.indexOf(n) >= 0; });
+    else list = wizRecommend_(w).owners.slice();
+    return list.length ? list : wizRecommend_(w).owners.slice();
+  }
+  function wizEffCta_(w) {
+    var c = String(w.ctaCustom || '').trim();
+    if (c) return c;
+    return w.cta || '없음';
+  }
+  function wizCoreParts_(w) {
+    var cta = wizEffCta_(w);
+    var on = WZ_CHECKS.filter(function (c) { return w.checks && w.checks[c.id]; }).map(function (c) { return c.label; });
+    var p1 = { label: '첫 1초 훅', text: '첫 1초 안에 질문·핵심 숫자로 시선을 잡아요. (' + w.length + ' 기준)' };
+    var p2 = { label: '자막·연속성', text: (on.length ? on.join(' · ') : '기본 규칙 유지') + (w.captions === '끄기' ? ' · 자막 끄기' : '') };
+    var p3 = { label: '마지막 댓글/CTA', text: cta === '없음' ? 'CTA 없이 깔끔하게 끝내요.' : '마지막에 "' + cta + '" 한 줄을 꼭 넣어요.' };
+    return [p1, p2, p3];
+  }
+  function wizProgHtml_(w) {
+    var h = '';
+    for (var i = 1; i <= 5; i++) {
+      var on = i === w.step;
+      var cls = 'wz-pill' + (on ? ' on' : (i < w.step ? ' done' : ''));
+      var dis = i > w.maxStep ? ' disabled' : '';
+      h += '<button type="button" class="' + cls + '" data-wzstep="' + i + '"' + dis +
+        (on ? ' aria-current="step"' : '') + ' aria-label="' + (i === 5 ? '완료 — 요약' : ('STEP ' + i)) + '">' + WZ_STEP_LABELS[i - 1] + '</button>';
+      if (i < 5) h += '<span class="wz-arrow" aria-hidden="true">→</span>';
+    }
+    return h;
+  }
+  function wizChip_(attr, val, label, on) {
+    return '<button type="button" class="wz-chip" data-' + attr + '="' + esc(val) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(label) + '</button>';
+  }
+  function wizStep1Html_(w) {
+    var chips = WZ_PLATFORMS.map(function (p) {
+      return wizChip_('wzplat', p.id, p.label, w.platforms.indexOf(p.id) >= 0);
+    }).join('');
+    return '<div class="wz-step" data-step="1">' +
+      '<div class="wz-stephead"><span class="wz-stepno">STEP 1</span><h3 class="wz-h">어디에 올릴까요?</h3></div>' +
+      '<p class="wz-sub">여러 곳에 올리면 모두 고르세요. (기본: 유튜브 쇼츠)</p>' +
+      '<div class="wz-chips" id="wzPlatforms" role="group" aria-label="올릴 곳">' + chips + '</div>' +
+      '</div>';
+  }
+  function wizStep2Html_(w) {
+    var types = WZ_TYPES.map(function (t) { return wizChip_('wztype', t.name, t.name, w.type === t.name); }).join('');
+    var typeObj = WZ_TYPES.filter(function (t) { return t.name === w.type; })[0] || WZ_TYPES[0];
+    var subs = typeObj.subs.map(function (s) { return wizChip_('wzsub', s, s, w.sub === s); }).join('');
+    var lo = wizLengthOpts_(w);
+    var lens = lo.opts.map(function (o) {
+      return '<button type="button" class="wz-chip" data-wzlen="' + esc(o) + '" aria-pressed="' + (w.length === o ? 'true' : 'false') + '">' + esc(o) +
+        (lo.rec.indexOf(o) >= 0 ? ' <span class="wz-rec">추천</span>' : '') + '</button>';
+    }).join('');
+    var plats = wizPlatforms_(w).map(function (p) { return p.label; }).join(' · ');
+    var warn = wizLenWarn_(w);
+    return '<div class="wz-step" data-step="2">' +
+      '<div class="wz-stephead"><span class="wz-stepno">STEP 2</span><h3 class="wz-h">유형 · 세부 · 길이</h3></div>' +
+      '<div class="wz-field"><div class="wz-label">유형</div><div class="wz-chips" id="wzTypes" role="group" aria-label="유형">' + types + '</div></div>' +
+      '<div class="wz-field"><div class="wz-label">세부 장르</div><div class="wz-chips" id="wzSubs" role="group" aria-label="세부 장르">' + subs + '</div></div>' +
+      '<div class="wz-field"><div class="wz-label">길이 <span class="wz-label-hint" id="wzLenPlat">' + esc(plats) + ' 기준</span></div>' +
+      '<div class="wz-chips" id="wzLens" role="group" aria-label="길이">' + lens + '</div>' +
+      '<div class="wz-hint-amber" id="wzLenHint"' + (warn ? '' : ' hidden') + '>' + esc(WZ_LEN_WARN) + '</div></div>' +
+      '</div>';
+  }
+  function wizStep3Html_(w) {
+    var structs = WZ_STRUCTS.map(function (s) {
+      return '<button type="button" class="wz-cardchip" data-wzstruct="' + esc(s.name) + '" aria-pressed="' + (w.struct === s.name ? 'true' : 'false') + '">' +
+        '<span class="wz-cc-title">' + esc(s.name) + (s.rec ? ' <span class="wz-rec">추천</span>' : '') + '</span>' +
+        '<span class="wz-cc-sub">' + esc(s.sub) + '</span></button>';
+    }).join('');
+    var tones = WZ_TONES.map(function (t) {
+      return '<button type="button" class="wz-chip" data-wztone="' + esc(t.name) + '" aria-pressed="' + (w.tone === t.name ? 'true' : 'false') + '">' + esc(t.name) +
+        (t.rec ? ' <span class="wz-rec">추천</span>' : '') + '</button>';
+    }).join('');
+    var voices = WZ_VOICES.map(function (v) { return wizChip_('wzvoice', v, v, w.voice === v); }).join('');
+    var speeds = WZ_SPEEDS.map(function (s) {
+      return '<button type="button" class="wz-chip" data-wzspeed="' + esc(s.name) + '" aria-pressed="' + (w.speed === s.name ? 'true' : 'false') + '">' + esc(s.name) +
+        (s.rec ? ' <span class="wz-rec">추천</span>' : '') + '</button>';
+    }).join('');
+    var caps = WZ_CAPTIONS.map(function (c) { return wizChip_('wzcap', c.name, c.label, w.captions === c.name); }).join('');
+    var bgms = WZ_BGMS.map(function (b) { return wizChip_('wzbgm', b, b, w.bgm === b); }).join('');
+    return '<div class="wz-step" data-step="3">' +
+      '<div class="wz-stephead"><span class="wz-stepno">STEP 3</span><h3 class="wz-h">전개 · 말투 · 소리</h3></div>' +
+      '<div class="wz-field"><div class="wz-label">전개 방식</div><div class="wz-chips" id="wzStructs" role="group" aria-label="전개 방식">' + structs + '</div></div>' +
+      '<div class="wz-field"><div class="wz-label">말투</div><div class="wz-chips" id="wzTones" role="group" aria-label="말투">' + tones + '</div></div>' +
+      '<div class="wz-field"><div class="wz-label">음성</div><div class="wz-chips" id="wzVoices" role="group" aria-label="음성">' + voices + '</div></div>' +
+      '<div class="wz-field"><div class="wz-label">배속</div><div class="wz-chips" id="wzSpeeds" role="group" aria-label="배속">' + speeds + '</div></div>' +
+      '<div class="wz-field"><div class="wz-label">자막</div><div class="wz-chips" id="wzCaps" role="group" aria-label="자막">' + caps + '</div></div>' +
+      '<div class="wz-field"><div class="wz-label">BGM</div><div class="wz-chips" id="wzBgms" role="group" aria-label="BGM">' + bgms + '</div></div>' +
+      '</div>';
+  }
+  function wizStep4Html_(w) {
+    var custom = String(w.ctaCustom || '').trim();
+    var ctas = WZ_CTAS.map(function (c) {
+      return '<button type="button" class="wz-chip" data-wzcta="' + esc(c) + '" aria-pressed="' + ((w.cta === c && !custom) ? 'true' : 'false') + '">' + esc(c) + '</button>';
+    }).join('');
+    var checks = WZ_CHECKS.map(function (c) {
+      return '<button type="button" class="wz-chip" data-wzcheck="' + esc(c.id) + '" aria-pressed="' + (w.checks && w.checks[c.id] ? 'true' : 'false') + '">' + esc(c.label) + '</button>';
+    }).join('');
+    var rec = wizRecommend_(w);
+    var owners = wizEffectiveOwners_(w);
+    var ownerChips = WZ_OWNER_POOL.map(function (n) {
+      var on = owners.indexOf(n) >= 0;
+      return '<button type="button" class="wz-chip wz-owner" data-wzowner="' + esc(n) + '" aria-pressed="' + (on ? 'true' : 'false') + '" style="--c:' + (MEMBER_COLOR[n] || '#7cb3ff') + '">' + esc(n) + '</button>';
+    }).join('');
+    return '<div class="wz-step" data-step="4">' +
+      '<div class="wz-stephead"><span class="wz-stepno">STEP 4</span><h3 class="wz-h">주제 · CTA · 담당 추천</h3></div>' +
+      '<div class="wz-field"><label class="wz-label" for="wzTopic">주제 (1줄) <span class="req">*</span></label>' +
+      '<input id="wzTopic" class="input" type="text" maxlength="80" autocomplete="off" placeholder="예: 월요일 출근 던전 3화" value="' + esc(w.topic) + '"></div>' +
+      '<div class="wz-field"><div class="wz-label">CTA <span class="wz-label-hint">한 번 눌러 고르거나 직접 입력</span></div>' +
+      '<div class="wz-chips" id="wzCtas" role="group" aria-label="CTA">' + ctas + '</div>' +
+      '<input id="wzCtaCustom" class="input" type="text" maxlength="40" autocomplete="off" placeholder="직접 입력 (선택)" aria-label="CTA 직접 입력" value="' + esc(w.ctaCustom) + '"></div>' +
+      '<div class="wz-field"><div class="wz-label">연속성 · 실수 방지 체크 <span class="wz-label-hint">장르에 맞게 자동 체크 · 눌러서 바꾸기</span></div>' +
+      '<div class="wz-chips" id="wzChecks" role="group" aria-label="연속성 체크">' + checks + '</div></div>' +
+      '<div class="wz-field"><div class="wz-label">담당 추천 <span class="wz-label-hint" id="wzCatHint">분류: ' + esc(rec.category) + '</span></div>' +
+      '<div class="wz-chips" id="wzOwners" role="group" aria-label="담당 선택">' + ownerChips + '</div></div>' +
+      '</div>';
+  }
+  function wizStep5Html_(w) {
+    var pLabels = wizPlatforms_(w).map(function (p) { return p.label; });
+    var rec = wizRecommend_(w);
+    var owners = wizEffectiveOwners_(w);
+    var cta = wizEffCta_(w);
+    var onChecks = WZ_CHECKS.filter(function (c) { return w.checks && w.checks[c.id]; }).map(function (c) { return c.label; });
+    var ownerHtml = esc(owners.join(', ')) + (w.ownerManual ? '' : ' <span class="wz-rec">추천</span>') + ' · ' + esc(rec.category);
+    var rows = [
+      { k: '올릴 곳', v: esc(pLabels.join(', ') || '—'), go: 1 },
+      { k: '유형 · 세부', v: esc(w.type + ' · ' + w.sub), go: 2 },
+      { k: '길이', v: esc(w.length), go: 2 },
+      { k: '전개 · 말투', v: esc(w.struct + ' · ' + w.tone), go: 3 },
+      { k: '소리', v: esc('음성 ' + w.voice + ' · ' + w.speed + ' · 자막 ' + w.captions + ' · BGM ' + w.bgm), go: 3 },
+      { k: '주제', v: esc(String(w.topic || '').trim() || '—'), go: 4 },
+      { k: 'CTA', v: esc(cta), go: 4 },
+      { k: '연속성 체크', v: esc(onChecks.length ? onChecks.length + '개 · ' + onChecks.join(' · ') : '없음'), go: 4 },
+      { k: '담당 · 분류', v: ownerHtml, go: 4 }
+    ];
+    var trs = rows.map(function (r) {
+      return '<tr><th scope="row">' + esc(r.k) + '</th><td>' + r.v + '</td>' +
+        '<td class="wz-edit-cell"><button type="button" class="wz-edit" data-wzgoto="' + r.go + '" aria-label="' + esc(r.k) + ' 수정">수정 ›</button></td></tr>';
+    }).join('');
+    var core = wizCoreParts_(w).map(function (p) {
+      return '<li><b>' + esc(p.label) + '</b> — ' + esc(p.text) + '</li>';
+    }).join('');
+    return '<div class="wz-step" data-step="5">' +
+      '<div class="wz-stephead"><span class="wz-stepno">STEP 5</span><h3 class="wz-h">요약 — 확인하고 채우기</h3></div>' +
+      '<table class="wz-sum" id="wzSummary"><tbody>' + trs + '</tbody></table>' +
+      '<div class="wz-core" id="wzCore"><div class="wz-core-h">핵심 체크 3줄</div><ol class="wz-core-list">' + core + '</ol></div>' +
+      '</div>';
+  }
+  function wizStepHtml_(w) {
+    if (w.step === 1) return wizStep1Html_(w);
+    if (w.step === 2) return wizStep2Html_(w);
+    if (w.step === 3) return wizStep3Html_(w);
+    if (w.step === 4) return wizStep4Html_(w);
+    return wizStep5Html_(w);
+  }
+  function wizRender_(resetScroll) {
+    var w = state.wizard; if (!w) return;
+    var prog = $('#wzProg'); if (prog) prog.innerHTML = wizProgHtml_(w);
+    var host = $('#wzStep'); if (host) host.innerHTML = wizStepHtml_(w);
+    var err = $('#wzErr');
+    if (err) { if (w.err) { err.textContent = w.err; err.hidden = false; } else { err.textContent = ''; err.hidden = true; } }
+    var prev = $('#btnWzPrev'), next = $('#btnWzNext');
+    if (prev) prev.hidden = w.step <= 1;
+    if (next) next.textContent = w.step >= 5 ? '✨ 작업 내용에 채우기' : '다음 →';
+    if (resetScroll) { var body = $('#wizardPanel .sheet-body'); if (body) body.scrollTop = 0; }
+  }
+  function wizApplyTab_() {
+    var w = state.wizard;
+    var tab = (w && w.tab === 'wizard' && state.formMode === 'create') ? 'wizard' : 'direct';
+    var tf = $('#taskForm'), wp = $('#wizardPanel');
+    if (tf) tf.hidden = (tab === 'wizard');
+    if (wp) wp.hidden = (tab !== 'wizard');
+    var bd = $('#formTabDirect'), bw = $('#formTabWizard');
+    if (bd) { bd.classList.toggle('on', tab === 'direct'); bd.setAttribute('aria-selected', tab === 'direct' ? 'true' : 'false'); }
+    if (bw) { bw.classList.toggle('on', tab === 'wizard'); bw.setAttribute('aria-selected', tab === 'wizard' ? 'true' : 'false'); }
+    if (tab === 'wizard') wizRender_(true);
+  }
+  function wizSetTab(tab) {
+    var w = state.wizard; if (!w || state.formMode !== 'create') return;
+    w.tab = tab === 'wizard' ? 'wizard' : 'direct';
+    w.err = '';
+    wizApplyTab_();
+  }
+  function wizGoto_(n) {
+    var w = state.wizard; if (!w) return;
+    n = Number(n) || 1;
+    if (n > 1 && !w.platforms.length) {
+      w.step = 1; w.err = '올릴 곳을 하나 이상 골라 주세요.';
+      w.tab = 'wizard'; wizApplyTab_();
+      return;
+    }
+    if (n > w.maxStep) return;
+    w.step = n; w.err = '';
+    wizRender_(true);
+  }
+  function wizNext_() {
+    var w = state.wizard; if (!w) return;
+    if (w.step === 1) {
+      if (!w.platforms.length) { w.err = '올릴 곳을 하나 이상 골라 주세요.'; wizRender_(false); return; }
+      w.err = ''; w.step = 2;
+    } else if (w.step === 2) {
+      wizEnsureLen_(w);
+      w.err = ''; w.step = 3;
+    } else if (w.step === 3) {
+      w.err = ''; w.step = 4;
+    } else if (w.step === 4) {
+      var ti = $('#wzTopic'); if (ti) w.topic = ti.value;
+      if (!String(w.topic || '').trim()) {
+        w.topic = '';
+        w.err = '주제를 한 줄 적어 주세요.';
+        wizRender_(false);
+        var tf = $('#wzTopic'); if (tf) { try { tf.focus(); } catch (e) {} }
+        return;
+      }
+      w.topic = String(w.topic).trim();
+      w.err = ''; w.step = 5;
+    } else {
+      wizFillForm_(); return;
+    }
+    if (w.step > w.maxStep) w.maxStep = w.step;
+    wizRender_(true);
+  }
+  function wizTogglePlatform_(id) {
+    var w = state.wizard; if (!w) return;
+    if (!WZ_PLATFORMS.some(function (p) { return p.id === id; })) return;
+    var i = w.platforms.indexOf(id);
+    if (i >= 0) w.platforms.splice(i, 1); else w.platforms.push(id);
+    wizEnsureLen_(w);
+    w.err = ''; wizRender_(false);
+  }
+  function wizSyncOwners_() {
+    var w = state.wizard; if (!w) return;
+    var host = $('#wzOwners'); if (!host) return;
+    var owners = wizEffectiveOwners_(w);
+    WZ_OWNER_POOL.forEach(function (n) {
+      var b = host.querySelector('[data-wzowner="' + n + '"]');
+      if (b) b.setAttribute('aria-pressed', owners.indexOf(n) >= 0 ? 'true' : 'false');
+    });
+    var rec = wizRecommend_(w);
+    var ch = $('#wzCatHint'); if (ch) ch.textContent = '분류: ' + rec.category;
+  }
+  function wizSyncCtaChips_() {
+    var w = state.wizard; if (!w) return;
+    var host = $('#wzCtas'); if (!host) return;
+    var custom = String(w.ctaCustom || '').trim();
+    $all('[data-wzcta]', host).forEach(function (b) {
+      var on = !custom && w.cta === b.getAttribute('data-wzcta');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function wizChipClick_(e) {
+    var w = state.wizard; if (!w) return false;
+    var t = e.target;
+    if (!t || !t.closest) return false;
+    var el;
+    el = t.closest('[data-wzplat]');
+    if (el) { wizTogglePlatform_(el.getAttribute('data-wzplat')); return true; }
+    el = t.closest('[data-wzstep]');
+    if (el) { if (!el.disabled) wizGoto_(el.getAttribute('data-wzstep')); return true; }
+    el = t.closest('[data-wzgoto]');
+    if (el) { wizGoto_(el.getAttribute('data-wzgoto')); return true; }
+    el = t.closest('[data-wztype]');
+    if (el) {
+      var tn = el.getAttribute('data-wztype');
+      var tobj = WZ_TYPES.filter(function (x) { return x.name === tn; })[0];
+      if (tobj) {
+        w.type = tobj.name; w.sub = tobj.subs[0];
+        w.checks = wizAutoChecks_(w.type, w.sub);
+        w.err = ''; wizRender_(false);
+      }
+      return true;
+    }
+    el = t.closest('[data-wzsub]');
+    if (el) {
+      w.sub = el.getAttribute('data-wzsub');
+      w.checks = wizAutoChecks_(w.type, w.sub);
+      w.err = ''; wizRender_(false); return true;
+    }
+    el = t.closest('[data-wzlen]');
+    if (el) {
+      var ln = el.getAttribute('data-wzlen');
+      var lo = wizLengthOpts_(w);
+      if (lo.opts.indexOf(ln) < 0) return true;
+      w.length = ln;
+      w.err = ''; wizRender_(false); return true;
+    }
+    el = t.closest('[data-wzstruct]');
+    if (el) { w.struct = el.getAttribute('data-wzstruct'); wizRender_(false); return true; }
+    el = t.closest('[data-wztone]');
+    if (el) { w.tone = el.getAttribute('data-wztone'); wizRender_(false); return true; }
+    el = t.closest('[data-wzvoice]');
+    if (el) { w.voice = el.getAttribute('data-wzvoice'); wizRender_(false); return true; }
+    el = t.closest('[data-wzspeed]');
+    if (el) { w.speed = el.getAttribute('data-wzspeed'); wizRender_(false); return true; }
+    el = t.closest('[data-wzcap]');
+    if (el) { w.captions = el.getAttribute('data-wzcap') === '끄기' ? '끄기' : '켜기'; wizRender_(false); return true; }
+    el = t.closest('[data-wzbgm]');
+    if (el) { w.bgm = el.getAttribute('data-wzbgm'); wizRender_(false); return true; }
+    el = t.closest('[data-wzcta]');
+    if (el) {
+      var cv = el.getAttribute('data-wzcta');
+      w.cta = (w.cta === cv) ? '' : cv;
+      w.ctaCustom = '';
+      wizRender_(false); return true;
+    }
+    el = t.closest('[data-wzcheck]');
+    if (el) {
+      var cid = el.getAttribute('data-wzcheck');
+      if (w.checks) w.checks[cid] = !w.checks[cid];
+      wizRender_(false); return true;
+    }
+    el = t.closest('[data-wzowner]');
+    if (el) {
+      var on = el.getAttribute('data-wzowner');
+      if (!w.ownerManual) { w.ownerManual = true; w.owners = wizEffectiveOwners_(w).slice(); }
+      var oi = w.owners.indexOf(on);
+      if (oi >= 0) w.owners.splice(oi, 1); else w.owners.push(on);
+      wizRender_(false); return true;
+    }
+    return false;
+  }
+  function wizBriefText_(w) {
+    var pLabels = wizPlatforms_(w).map(function (p) { return p.label; });
+    var rec = wizRecommend_(w);
+    var owners = wizEffectiveOwners_(w);
+    var cta = wizEffCta_(w);
+    var onChecks = WZ_CHECKS.filter(function (c) { return w.checks && w.checks[c.id]; }).map(function (c) { return c.label; });
+    var structObj = WZ_STRUCTS.filter(function (s) { return s.name === w.struct; })[0];
+    var lines = [];
+    lines.push('🎬 기획 마법사 브리프');
+    lines.push('· 올릴 곳: ' + pLabels.join(', '));
+    lines.push('· 유형: ' + w.type + ' · ' + w.sub);
+    lines.push('· 길이: ' + w.length);
+    lines.push('· 전개: ' + w.struct + (structObj && structObj.sub ? ' (' + structObj.sub + ')' : ''));
+    lines.push('· 말투: ' + w.tone);
+    lines.push('· 소리: 음성 ' + w.voice + ' · 배속 ' + w.speed + ' · 자막 ' + w.captions + ' · BGM ' + w.bgm);
+    lines.push('· 주제: ' + String(w.topic || '').trim());
+    lines.push('· CTA: ' + cta);
+    lines.push('· 연속성 체크: ' + (onChecks.length ? onChecks.join(' / ') : '없음'));
+    lines.push('· 담당: ' + owners.join(', ') + ' · 분류: ' + rec.category);
+    lines.push('');
+    lines.push('핵심 체크 3줄');
+    wizCoreParts_(w).forEach(function (p, i) { lines.push((i + 1) + '. ' + p.label + ' — ' + p.text); });
+    return lines.join('\n');
+  }
+  function wizFillForm_() {
+    var w = state.wizard; if (!w) return;
+    var topic = String(w.topic || '').trim();
+    if (!topic) {
+      w.step = 4; w.err = '주제를 한 줄 적어 주세요.'; wizRender_(true);
+      var ti = $('#wzTopic'); if (ti) { try { ti.focus(); } catch (e) {} }
+      return;
+    }
+    var rec = wizRecommend_(w);
+    var owners = wizEffectiveOwners_(w);
+    var title = topic.length > 80 ? topic.slice(0, 80) : topic;
+    $('#fTitle').value = title;
+    if (CATEGORIES.indexOf(rec.category) >= 0) $('#fCategory').value = rec.category;
+    state.formOwners = OWNERS.filter(function (n) { return owners.indexOf(n) >= 0; });
+    if (!state.formOwners.length) state.formOwners = ['일마'];
+    syncOwnerChips_();
+    $('#fDesc').value = wizBriefText_(w);
+    var fe = $('#formErr'); if (fe) { fe.hidden = true; fe.textContent = ''; }
+    w.tab = 'direct'; w.err = '';
+    wizApplyTab_();
+    showToast('작업 내용을 채웠어요 · 확인하고 [작업 만들기]를 눌러 주세요', 2600);
   }
   $('#taskForm').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -5559,6 +6133,17 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       renderChatList();
     }
     if (el.id === 'chatTopic') state.chatTopicDraft = el.value;
+    /* v2.2 기획 마법사 — 주제·CTA 직접 입력 (입력 중에는 다시 그리지 않아 커서·글자를 지킨다) */
+    if (el.id === 'wzTopic' && state.wizard) {
+      state.wizard.topic = el.value;
+      if (state.wizard.err) { state.wizard.err = ''; var wze = $('#wzErr'); if (wze) { wze.hidden = true; wze.textContent = ''; } }
+      if (!state.wizard.ownerManual) wizSyncOwners_();
+    }
+    if (el.id === 'wzCtaCustom' && state.wizard) {
+      state.wizard.ctaCustom = el.value;
+      if (String(el.value || '').trim()) state.wizard.cta = '';
+      wizSyncCtaChips_();
+    }
   });
   document.addEventListener('keydown', function (e) {
     var lb = $('#lightboxOverlay');
@@ -5579,11 +6164,23 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       if (cid) saveEditComment(cid);
     }
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && t.id === 'chatText') { e.preventDefault(); sendChatAction(); return; }
+    if (e.key === 'Enter' && t.id === 'wzTopic') { e.preventDefault(); wizNext_(); return; }
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && t.id === 'chatEditText') {
       e.preventDefault();
       var chId = t.closest('.chat-item') ? t.closest('.chat-item').getAttribute('data-chat-id') : null;
       if (chId) saveEditChat(chId);
     }
+  });
+  /* v2.2: 🎬 기획 마법사 — 탭 전환 · 이전/다음 · 칩 클릭 */
+  $('#formTabDirect').addEventListener('click', function () { wizSetTab('direct'); });
+  $('#formTabWizard').addEventListener('click', function () { wizSetTab('wizard'); });
+  $('#btnWzPrev').addEventListener('click', function () {
+    var w = state.wizard; if (!w || w.step <= 1) return;
+    w.step--; w.err = ''; wizRender_(true);
+  });
+  $('#btnWzNext').addEventListener('click', wizNext_);
+  $('#wizardPanel').addEventListener('click', function (e) {
+    if (wizChipClick_(e)) e.preventDefault();
   });
   $('#btnNew').addEventListener('click', function () { openTaskForm('create', null); });
   $('#btnSettings').addEventListener('click', openSettings);
@@ -5694,6 +6291,8 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     toggleCheckins: function () { return toggleCheckinsOpen(); },
     chatFolded: function () { return Object.keys(state.chatFolded).filter(function (k) { return state.chatFolded[k]; }); },
     formOwners: function () { return state.formOwners.slice(); },
+    wizard: function () { return state.wizard ? JSON.parse(JSON.stringify(state.wizard)) : null; },
+    wizardRecommend: function () { return state.wizard ? Object.assign({}, wizRecommend_(state.wizard)) : null; },
     driveFileId: driveFileId,
     toDirectDriveUrl: toDirectDriveUrl,
     directLinksOf: directLinksOf,
