@@ -1114,7 +1114,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       <ul id="memArchList" class="mem-list arch-list" hidden></ul>
     </div>
   </section>
-  <footer class="foot">AI 팀 작업 보드 v2.3 · © 2026 일마</footer>
+  <footer class="foot">AI 팀 작업 보드 v2.4 · © 2026 일마</footer>
 </main>
 
 <!-- ================= 상세 ================= -->
@@ -1454,7 +1454,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
      상수 · 기본값
      ========================================================= */
   var APP_ID = 'ai-team-board';
-  var APP_VERSION = 'v2.3';
+  var APP_VERSION = 'v2.4';
   var MEMBERS = ['민기', '일마', '몽실이', '미르', '데이몬'];
   var ASSIGNEES = ['일마', '몽실이', '미르', '데이몬'];
   /* v2.0: 담당은 팀원 누구나 · 여러 명을 고를 수 있다 (', '로 이어 저장 — 예: '몽실이, 미르') */
@@ -1820,7 +1820,59 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     }
     return map;
   }
-  /* 작업 하나의 영상 · 파일 항목 — [{ id, url, kind:'video'|'file', no, hint, from }] */
+  /* =========================================================
+     v2.4 여러 장 묶음(2개 이상)의 첫 링크가 영상인 경우 자동 인식
+     · 몽실이 v8 · v9 처럼 versions[].link 첫 줄에 완성 영상, 뒤 줄에 프레임 사진을 묶어 올린 경우
+       note(또는 같은 버전 댓글)의 단서 — ‘첫 링크’ + 영상·완성·mp4·재생 / ‘완성 영상’ + Drive·드라이브·링크 —,
+       첫 링크에만 붙은 ?usp=drivesdk, 첫 링크 주소 안의 mp4 글자로 첫 링크를 영상으로 판정한다.
+     · 단서가 없는 사진 묶음(10컷 만화 · 컷 사진 · 프레임 사진만)은 영상으로 보지 않는다.
+     ========================================================= */
+  var DRIVE_FIRST_LINK_RE = /첫\s*(?:번째\s*|번\s*)?(?:링크|주소)|맨\s*(?:위|앞)(?:의)?\s*링크/;
+  var DRIVE_FIRST_CLUE_RE = /영상|완성|mp4|재생|동영상|비디오|\bvideo\b/i;
+  var DRIVE_DONE_VIDEO_RE = /완성\s*(?:영상|동영상|mp4|비디오|video)/i;
+  var DRIVE_STORE_RE = /drive|드라이브|링크/i;
+  function driveBlockFirstVideo_(b, t) {
+    var note = String((b && b.text) || '');
+    var urls = (b && b.urls) || [];
+    if (!b || b.ids.length < 2 || !urls.length) return null;
+    /* 같은 버전에 달린 댓글도 단서로 본다 (예: "새 버전 첫 링크 눌러 바로 재생해 보세요") */
+    var cmts = '';
+    if (b.ver != null) {
+      ((t && t.comments) || []).forEach(function (c) {
+        if (c && String(c.ver) === String(b.ver) && c.text) cmts += '\n' + c.text;
+      });
+    }
+    var all = note + cmts;
+    var first = String(urls[0] || '');
+    var why = '';
+    if (DRIVE_FIRST_LINK_RE.test(all) && DRIVE_FIRST_CLUE_RE.test(all)) why = '첫 링크 단서';
+    else if (DRIVE_DONE_VIDEO_RE.test(note) && DRIVE_STORE_RE.test(note)) why = '완성 영상 · Drive 링크 단서';
+    else if (/\busp=drivesdk\b/i.test(first)) {
+      var only = true;
+      for (var i = 1; i < urls.length; i++) if (/\busp=drivesdk\b/i.test(String(urls[i] || ''))) { only = false; break; }
+      if (only) why = '첫 링크에만 drivesdk';
+    }
+    if (!why && /mp4/i.test(first)) why = '주소에 mp4';
+    if (!why) return null;
+    return { label: driveAutoVideoLabel_(note, b.tag), why: why };
+  }
+  /* 자동 인식한 영상의 이름 — note 앞머리(대시 전) + ‘완성 영상’ (예: "v9 역동 버전 완성 영상" · "v8 완성 영상") */
+  function driveAutoVideoLabel_(note, tag) {
+    var s = String(note || '').replace(/\r/g, '');
+    var line = String(s.split('\n')[0] || '').trim();
+    var head = String(line.split(/\s*[—–]\s*/)[0] || '').trim();
+    if (head.length > 20) head = String(tag || '').trim();
+    head = head.replace(/[\s:：·,;.!]+$/, '').trim();
+    var suffix = '';
+    if (DRIVE_DONE_VIDEO_RE.test(s)) suffix = '완성 영상';
+    else if (/mp4/i.test(s)) suffix = 'MP4 영상';
+    else if (VIDEO_WORD_RE.test(s)) suffix = '영상';
+    if (suffix && head.indexOf('영상') < 0 && !/mp4/i.test(head)) head = head ? (head + ' ' + suffix) : suffix;
+    if (!head) head = suffix || String(tag || '');
+    if (head.length > DRIVE_LABEL_MAX) head = head.slice(0, DRIVE_LABEL_MAX - 1) + '…';
+    return head;
+  }
+  /* 작업 하나의 영상 · 파일 항목 — [{ id, url, kind:'video'|'file', no, hint, from, bundle }] */
   function driveVideoItems_(t) {
     if (!t) return [];
     var ev = {}, hintOf = {};
@@ -1851,36 +1903,39 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     });
     /* 3) 링크 칸 — 대표 링크 → 최신 버전 → 이전 버전 */
     var blocks = [];
-    function pushBlock(text, linkStr, dls, tag) {
-      var ids = [], seen = {};
-      function addId(id) { if (id && DRIVE_ID_RE.test(id) && !seen[id]) { seen[id] = true; ids.push(id); } }
+    function pushBlock(text, linkStr, dls, tag, ver) {
+      var ids = [], urls = [], seen = {};
+      function addId(id, u) { if (id && DRIVE_ID_RE.test(id) && !seen[id]) { seen[id] = true; ids.push(id); urls.push(String(u || '')); } }
       function isLh3(u) { return /^https?:\/\/(?:www\.)?lh3\.googleusercontent\.com\//i.test(String(u || '')); }
-      parseLinks(linkStr).forEach(function (u) { if (!isLh3(u)) addId(driveFileId(u)); });
+      parseLinks(linkStr).forEach(function (u) { if (!isLh3(u)) addId(driveFileId(u), u); });
       /* directLinks 는 같은 파일의 lh3 사진 주소라(이미지) 영상 목록엔 넣지 않는다 — 링크 칸에 없는 drive 주소만 보충한다 */
-      if (Array.isArray(dls)) dls.forEach(function (u) { if (!isLh3(u)) addId(driveFileId(u)); });
-      if (ids.length) blocks.push({ text: String(text || ''), ids: ids, tag: tag });
+      if (Array.isArray(dls)) dls.forEach(function (u) { if (!isLh3(u)) addId(driveFileId(u), u); });
+      if (ids.length) blocks.push({ text: String(text || ''), ids: ids, urls: urls, tag: tag, ver: ver });
     }
-    pushBlock((t.title || '') + '\n' + (t.description || ''), t.link, t.directLinks, '대표 링크');
+    pushBlock((t.title || '') + '\n' + (t.description || ''), t.link, t.directLinks, '대표 링크', null);
     var vers = (t.versions || []).slice().sort(function (a, b) { return (Number(b.no) || 0) - (Number(a.no) || 0); });
-    vers.forEach(function (v) { pushBlock(v.note || '', v.link, v.directLinks, 'v' + (v.no == null ? '' : v.no)); });
+    vers.forEach(function (v) { pushBlock(v.note || '', v.link, v.directLinks, 'v' + (v.no == null ? '' : v.no), v.no); });
     var items = [], itemSeen = {};
     blocks.forEach(function (b) {
       var n = b.ids.length;
       var hint = VIDEO_WORD_RE.test(b.text);
+      /* v2.4: 여러 장 묶음에서도 첫 링크가 영상이면 영상으로 뽑는다 (몽실이 v8·v9) */
+      var firstVid = (n >= 2) ? driveBlockFirstVideo_(b, t) : null;
       for (var i = 0; i < n; i++) {
         var id = b.ids[i];
         if (itemSeen[id]) continue;
         var e = ev[id] || '';
         if (e === 'image') continue;             /* 사진 · 비교 시트 → 갤러리/본문 그대로 */
-        var kind = '';
+        var kind = '', autoHint = '';
         if (e === 'video') kind = 'video';
+        else if (i === 0 && firstVid) { kind = 'video'; autoHint = firstVid.label || ''; }   /* v2.4 묶음 첫 링크 = 영상 */
         else if (e === 'file') kind = 'file';    /* 본문·댓글에 적힌 드라이브 주소 */
         else if (n === 1) {                      /* 링크 한 개짜리 칸 — 문맥으로 영상/파일을 나눈다 */
           if (isComicCategory(t.category) && !hint) continue;
           kind = hint ? 'video' : 'file';
         } else continue;                         /* 여러 장 한 묶음 = 이미지 갤러리 (중복 방지) */
         itemSeen[id] = true;
-        items.push({ id: id, url: driveViewUrl(id), kind: kind, from: b.tag, hint: hintOf[id] || '' });
+        items.push({ id: id, url: driveViewUrl(id), kind: kind, from: b.tag, hint: hintOf[id] || autoHint || '', bundle: n >= 2 });
       }
     });
     /* 영상으로 확인된 항목을 앞에 — 각자 순서는 그대로 */
@@ -4205,17 +4260,25 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     var draft = state.drafts[t.id] || '';
     var hiddenComments = comments.filter(function (c) { return !pendingHidden('comment', t.id, c.id); });
     var visibleVers = vers.filter(function (x) { return !pendingHidden('version', t.id, x.id); });
-    var mainLinks = parseLinks(t.link);
+    var mainLinksAll = parseLinks(t.link);
     /* v1.8: [📧 미르 메일로 보내기]는 한 곳에만 — 최신 버전이 따로 사진을 가지고 있으면 그 버전 갤러리에,
        아니면(사진이 대표 링크 하나뿐이면) 대표 갤러리에 둔다. 서버도 latest 버전 → 없으면 대표 링크 순으로 읽는다. */
-    var lvLinks = v ? parseLinks(v.link) : [];
-    var lvOwn = !!(v && driveLinkCount(lvLinks) > 0 && !(mainLinks.length && linksKey(lvLinks) === linksKey(mainLinks)) && mailAttachIds(t).length);
-    var mainDirectBtn = directCopyBtnHtml(mainLinks, 'main', '', false) + (lvOwn ? '' : mailBtnHtml(t, false));
-    var href = mainLinks.length === 1 ? mainLinks[0] : '';
-    var mainGallery = mainLinks.length ? mediaBlockHtml(mainLinks, { title: t.title, category: t.category, gid: t.id + ':main', compact: false, directBtn: mainDirectBtn }) : '';
+    var lvLinksAll = v ? parseLinks(v.link) : [];
+    var lvOwn = !!(v && driveLinkCount(lvLinksAll) > 0 && !(mainLinksAll.length && linksKey(lvLinksAll) === linksKey(mainLinksAll)) && mailAttachIds(t).length);
     /* v2.3: Google Drive 영상 · 파일 바로 보기 박스 — 카드 맨 위(설명 아래 · 갤러리 위) */
     var vidItems = driveVideoItems_(t);
     var vidBox = vidItems.length ? driveVideoBoxHtml_(vidItems) : '';
+    /* v2.4: 묶음 안에서 영상으로 판정된 링크는 사진 갤러리에서 뺀다 (mp4 썸네일 엑박 · 중복 방지) */
+    var vidGallerySkip = {};
+    vidItems.forEach(function (x) { if (x && x.bundle && x.kind === 'video') vidGallerySkip[x.id] = true; });
+    function galleryLinks_(arr) {
+      return (arr || []).filter(function (u) { var id = driveFileId(u); return !(id && vidGallerySkip[id]); });
+    }
+    var mainLinks = galleryLinks_(mainLinksAll);
+    var lvLinks = galleryLinks_(lvLinksAll);
+    var mainDirectBtn = directCopyBtnHtml(mainLinks, 'main', '', false) + (lvOwn ? '' : mailBtnHtml(t, false));
+    var href = mainLinks.length === 1 ? mainLinks[0] : '';
+    var mainGallery = mainLinks.length ? mediaBlockHtml(mainLinks, { title: t.title, category: t.category, gid: t.id + ':main', compact: false, directBtn: mainDirectBtn }) : '';
 
     var html = '';
     /* --- 머리 --- */
@@ -4269,7 +4332,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     /* v1.9: 최신 버전 1개만 바로 보이고 이전 버전(v1 ~ vN-1)은 접어 둔다 (2개 이상일 때만 접기 버튼) */
     var verItems = visibleVers.map(function (x, i) {
       var isLatest = i === 0;
-      var vlinks = parseLinks(x.link);
+      var vlinks = galleryLinks_(parseLinks(x.link));
       var vlink = vlinks.length === 1 ? vlinks[0] : '';
       var sameAsMain = vlinks.length > 0 && linksKey(vlinks) === linksKey(mainLinks);
       var vDirectBtn = directCopyBtnHtml(vlinks, 'ver', x.id, true) + (lvOwn && v && x.id === v.id ? mailBtnHtml(t, true) : '');
