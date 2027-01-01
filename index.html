@@ -489,15 +489,6 @@ button.checkin-title:hover{color:#ffffff}
 .direct-copy-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .gallery-head .direct-copy-btn{margin-left:auto}
 .direct-copy-btn.compact{padding:0 10px;font-size:12px;border-radius:10px}
-/* ---------- v1.8 미르 메일로 보내기 (사진을 메일 첨부로) ---------- */
-.mail-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;min-width:44px;padding:0 13px;border-radius:11px;border:1px solid #2f6b55;background:#12261e;color:#c9f5df;font-size:12.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,transform .1s}
-.mail-btn:hover{border-color:#45d69a;background:#163328}
-.mail-btn:active{transform:scale(.96)}
-.mail-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.mail-btn:disabled{opacity:.5;cursor:not-allowed}
-.mail-btn.compact{padding:0 10px;font-size:12px;border-radius:10px}
-.mail-sheet .field{margin-top:2px}
-.mail-sheet .dlg-msg{white-space:pre-line}
 .lb-direct{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border-radius:11px;border:1px solid #2b3d55;background:rgba(18,28,41,.86);color:#8ec0ff;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap}
 .lb-direct:hover{border-color:#48688f;color:#cbe2ff}
 .lb-direct:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
@@ -816,9 +807,9 @@ select.input{
 .photo-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .chat-link-wrap .photo-row{margin-top:7px}
 /* ---------- v1.7 손가락 탭 반응 (안드로이드 더블탭 지연 제거 · 누르는 즉시 피드백) ---------- */
-button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card,.lb-btn,.gallery-thumb,a[href],.reply-quote,.chat-thumb,.media-thumb,.mail-btn,input,select,textarea,[role="button"]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.lb-btn,.direct-copy-btn,.mail-btn,.task-card,.gallery-thumb{transition:transform 60ms ease,opacity 60ms ease,background .15s,border-color .15s,filter .15s}
-.btn:active:not(:disabled),.icon-btn:active,.tab:active,.chip:active,.btab:active,.vtab:active,.sbtn:active:not(:disabled),.mini-btn:active,.mini-ic:active,.lb-btn:active:not(:disabled),.direct-copy-btn:active,.mail-btn:active:not(:disabled),.task-card:active,.lb-direct:active,.reply-quote:active{transform:scale(.96);opacity:.85}
+button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card,.lb-btn,.gallery-thumb,a[href],.reply-quote,.chat-thumb,.media-thumb,input,select,textarea,[role="button"]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.lb-btn,.direct-copy-btn,.task-card,.gallery-thumb{transition:transform 60ms ease,opacity 60ms ease,background .15s,border-color .15s,filter .15s}
+.btn:active:not(:disabled),.icon-btn:active,.tab:active,.chip:active,.btab:active,.vtab:active,.sbtn:active:not(:disabled),.mini-btn:active,.mini-ic:active,.lb-btn:active:not(:disabled),.direct-copy-btn:active,.task-card:active,.lb-direct:active,.reply-quote:active{transform:scale(.96);opacity:.85}
 .btn.is-busy{opacity:.55;pointer-events:none}
 .list-loading{display:flex;align-items:center;gap:7px;margin:6px 2px 0;padding:14px 6px;color:#9fb3ce;font-size:13px;font-weight:700}
 .list-loading .ic{color:#7cb3ff;animation:atbSpin 1s linear infinite}
@@ -1114,7 +1105,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       <ul id="memArchList" class="mem-list arch-list" hidden></ul>
     </div>
   </section>
-  <footer class="foot">AI 팀 작업 보드 v2.4 · © 2026 일마</footer>
+  <footer class="foot">AI 팀 작업 보드 v2.5 · © 2026 일마</footer>
 </main>
 
 <!-- ================= 상세 ================= -->
@@ -1268,11 +1259,6 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
           </div>
           <p class="set-desc" id="keyDesc"></p>
         </div>
-        <div class="field" id="setMailToField">
-          <label for="setMailTo">미르 메일 주소 <span class="muted">(기본 메일 수신 주소)</span></label>
-          <input id="setMailTo" class="input" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="rkfalsrl@naver.com">
-          <p class="set-desc">작업 상세의 [📧 미르 메일로 보내기]를 누르면 이 주소로 사진을 첨부해 보내요. 보낼 때 팝업에서 주소를 바꿀 수도 있어요.</p>
-        </div>
       </section>
       <section class="set-sec" id="serverSec">
         <h3 class="set-h">서버 연결 (구글 시트)</h3>
@@ -1384,27 +1370,6 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
   </div>
 </div>
 
-<!-- ================= v1.8 미르 메일로 보내기 확인 팝업 ================= -->
-<div class="overlay" id="mailOverlay" role="dialog" aria-modal="true" aria-labelledby="mailTitle">
-  <div class="sheet dialog-sheet mail-sheet" id="mailSheet">
-    <div class="dlg-top">
-      <div class="dlg-ic" id="mailIcon" style="--c:#45d69a" aria-hidden="true"></div>
-      <h2 class="dlg-title" id="mailTitle">📧 미르 메일로 보내기</h2>
-    </div>
-    <p class="dlg-msg" id="mailMsg"></p>
-    <div class="field">
-      <label for="mailTo">받는 사람 메일 주소</label>
-      <input class="input dlg-input" id="mailTo" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="rkfalsrl@naver.com">
-    </div>
-    <p class="dlg-hint">미르(네이버 버드)가 메일 첨부파일로 사진을 받아요. 주소는 여기서 바꿀 수 있고, 바꾼 주소는 다음에도 쓰여요.</p>
-    <p class="dlg-err" id="mailErr" hidden></p>
-    <div class="dlg-actions">
-      <button type="button" class="btn" id="mailCancel">취소</button>
-      <button type="button" class="btn primary" id="mailSend">보내기</button>
-    </div>
-  </div>
-</div>
-
 <!-- ================= 이미지 라이트박스 ================= -->
 <div class="overlay lightbox-overlay" id="lightboxOverlay" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
   <div class="lightbox-in">
@@ -1454,29 +1419,28 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
      상수 · 기본값
      ========================================================= */
   var APP_ID = 'ai-team-board';
-  var APP_VERSION = 'v2.4';
-  var MEMBERS = ['민기', '일마', '몽실이', '미르', '데이몬'];
-  var ASSIGNEES = ['일마', '몽실이', '미르', '데이몬'];
-  /* v2.0: 담당은 팀원 누구나 · 여러 명을 고를 수 있다 (', '로 이어 저장 — 예: '몽실이, 미르') */
-  var OWNERS = ['민기', '일마', '몽실이', '미르', '데이몬'];
+  var APP_VERSION = 'v2.5';
+  var MEMBERS = ['민기', '일마', '몽실이', '데이몬'];   /* v2.5: 미르 제외 */
+  var ASSIGNEES = ['일마', '몽실이', '데이몬'];
+  /* v2.0: 담당은 팀원 누구나 · 여러 명을 고를 수 있다 (', '로 이어 저장 — 예: '몽실이, 데이몬') */
+  var OWNERS = ['민기', '일마', '몽실이', '데이몬'];
   var CHAT_FOLDED_KEY = 'atb_chat_folded';   /* v2.0.1: 접어 둔 대화 id 목록 (기기에 기억 · JSON 배열) */
   var CHECKINS_OPEN_KEY = 'atb_checkins_open';   /* v2.0: AI 접속 현황 띠 펼침 상태 (기본 접힘) */
   /* v2.1: 기억·규칙 탭 · 받는이 칩 · 요약 복사 */
   var MEM_CATS = ['규칙', '스타일', '일정', '메모'];
   var MEM_STATUS_LABEL = { pending: '확인 대기', active: '확정', archived: '보관' };
   var MEM_CAT_COLOR = { '규칙': '#ffc857', '스타일': '#b388ff', '일정': '#5aa2ff', '메모': '#45d69a' };
-  var RECIPIENTS = [{ n: '전체', label: '모두' }, { n: '일마', label: '일마' }, { n: '몽실이', label: '몽실이' }, { n: '미르', label: '미르' }, { n: '데이몬', label: '데이몬' }];
+  var RECIPIENTS = [{ n: '전체', label: '모두' }, { n: '일마', label: '일마' }, { n: '몽실이', label: '몽실이' }, { n: '데이몬', label: '데이몬' }];
   var BOARD_URL = 'https://rkfalsrl-afk.github.io/ai-team-board/';
   var AGENDA_HINT = '의논은 한 주제에 각자 3번까지만 주고받고, 결론을 1번만 남겨 주세요.';
   var CATEGORIES = ['주간 만화', '쇼츠/영상', '블로그', '크몽/앱', '이모티콘', '네크로맨서', '기타'];
   var STATUSES = ['업로드', '검토중', '수정요청', '재수정완료', '최종승인'];
+  /* v2.5: '미르'는 2027-01-01 팀에서 빠졌다 — 예전 작업·댓글·대화 기록이 원래 배지 색으로 보이도록 색만 남겨 둔다 */
   var MEMBER_COLOR = { '민기': '#ffc857', '일마': '#5aa2ff', '몽실이': '#ff7ab6', '미르': '#45d69a', '데이몬': '#b388ff' };
   var STATUS_COLOR = { '업로드': '#9aa8bd', '검토중': '#5aa2ff', '수정요청': '#ff9a4d', '재수정완료': '#35d0c0', '최종승인': '#4ade80' };
   var CAT_ICON = { '주간 만화': 'image', '쇼츠/영상': 'play', '블로그': 'file', '크몽/앱': 'bag', '이모티콘': 'smile', '네크로맨서': 'book', '기타': 'folder' };
   var CAT_COLOR = { '주간 만화': '#ff7ab6', '쇼츠/영상': '#5aa2ff', '블로그': '#45d69a', '크몽/앱': '#ffc857', '이모티콘': '#b388ff', '네크로맨서': '#35d0c0', '기타': '#9aa8bd' };
   var DEMO_OWNER_KEY = '1234';
-  var DEFAULT_MAIL_TO = 'rkfalsrl@naver.com';   /* v1.8: 미르(네이버 버드) 기본 메일 주소 — 설정·팝업에서 바꿀 수 있다 */
-  var MAIL_DEMO_MSG = '서버 연결 후 사용할 수 있어요';
   var BLOCK_WORDS = ['태극당', '대외비', '수불일지', '배합비', '배합표'];
   var NOTICE_TEXT = '태극당 대외비·앱 수정본 업로드 금지';
   var CFG_KEY = 'atb_cfg';
@@ -1721,33 +1685,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     var label = '📥 직접 이미지 주소 복사' + (n > 1 ? ' (' + n + (allDrive ? '장' : '개') + ')' : '');
     return '<button type="button" class="direct-copy-btn' + (compact ? ' compact' : '') + '" data-act="copy-direct" data-dwhere="' + esc(where) + '"' +
       (vid ? ' data-vid="' + esc(vid) + '"' : '') +
-      ' title="미르(네이버 버드)에 붙여넣으면 바로 보여요" aria-label="' + esc(label.replace('📥 ', '')) + '">' + esc(label) + '</button>';
-  }
-  /* v1.8: 메일로 보낼 드라이브 파일 id 목록 — 서버 mailSourceOf_ 와 같은 순서
-     (최신 버전의 링크 → 없으면 작업 대표 링크 · 중복 제거 · 순서 유지) */
-  function mailAttachIds(t) {
-    function idsOf(obj) {
-      var out = [], seen = {};
-      var links = directLinksFor_(obj);
-      for (var i = 0; i < links.length; i++) {
-        var id = driveFileId(links[i]);
-        if (id && !seen[id]) { seen[id] = true; out.push(id); }
-      }
-      return out;
-    }
-    if (!t) return [];
-    var lv = latestVersion(t);
-    var ids = lv ? idsOf(lv) : [];
-    if (!ids.length) ids = idsOf(t);
-    return ids;
-  }
-  /* v1.8: 드라이브 사진이 하나라도 있으면 ‘📧 미르 메일로 보내기’ 버튼 HTML */
-  function mailBtnHtml(t, compact) {
-    var ids = mailAttachIds(t);
-    if (!ids.length) return '';
-    var label = '📧 미르 메일로 보내기' + (ids.length > 1 ? ' (' + ids.length + '장)' : '');
-    return '<button type="button" class="mail-btn' + (compact ? ' compact' : '') + '" data-act="mail-task" data-mid="' + esc(t.id) + '"' +
-      ' title="미르(네이버 버드) 메일 주소로 사진을 첨부해 보내요" aria-label="' + esc(label.replace('📧 ', '')) + '">' + esc(label) + '</button>';
+      ' title="사진 바로열기 주소를 복사해요" aria-label="' + esc(label.replace('📥 ', '')) + '">' + esc(label) + '</button>';
   }
   /* =========================================================
      v2.3 Google Drive 영상 · 파일 바로 보기
@@ -2258,7 +2196,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
      상태
      ========================================================= */
   var state = {
-    cfg: { mode: 'demo', url: '', name: '민기', key: '', mailTo: DEFAULT_MAIL_TO },
+    cfg: { mode: 'demo', url: '', name: '민기', key: '' },
     tasks: [],
     chat: [],
     memories: [],            /* v2.1: 기억·규칙 (기억규칙 시트 · 체험 모드는 atb_demo.memories) */
@@ -2326,9 +2264,6 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     toastUndo: null,
     setMode: 'demo',
     photoBusy: false,
-    mailInFlight: false,
-    mailTaskId: null,
-    mailLast: null,
     checkins: [],
     checkinFocus: '',
     optimisticChat: {},
@@ -2350,8 +2285,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
           mode: j.mode === 'server' ? 'server' : 'demo',
           url: String(j.url || ''),
           name: MEMBERS.indexOf(j.name) >= 0 ? j.name : '민기',
-          key: String(j.key || ''),
-          mailTo: isEmailAddr(j.mailTo) ? String(j.mailTo).trim() : DEFAULT_MAIL_TO
+          key: String(j.key || '')
         };
       }
     } catch (e) {}
@@ -2360,13 +2294,6 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     try { localStorage.setItem(CFG_KEY, JSON.stringify(state.cfg)); } catch (e) {}
   }
   function isServer() { return state.cfg.mode === 'server'; }
-  /* v1.8: 이메일 주소 한 개 형식 검사 (서버 mailAddress_ 와 같은 규칙) */
-  function isEmailAddr(raw) {
-    var s = String(raw == null ? '' : raw).trim();
-    if (!s || s.length > 254) return false;
-    if (/[\s,;<>"']/.test(s)) return false;
-    return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/.test(s);
-  }
 
   /* =========================================================
      예시 데이터 (체험 모드 · 태극당 자료 절대 없음)
@@ -2396,8 +2323,8 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
         ],
         comments: [
           { id: 'demo-t1-c1', by: '일마', ver: 1, text: '1컷 대사가 조금 길어요. "오늘도 출근" 정도로 줄이면 더 웃겨요.', at: '2026-12-22T13:05:00+09:00' },
-          { id: 'demo-t1-c2', by: '미르', ver: 1, text: '2컷 표정이 살짝 무서워 보여요. 눈썹만 내려 주면 좋겠어요.', at: '2026-12-22T14:30:00+09:00' },
-          { id: 'demo-t1-c3', by: '데이몬', ver: 1, text: '마무리 대사가 길어서 한 번에 안 읽혀요. 짧게 딱 떨어지게!', at: '2026-12-22T18:12:00+09:00' },
+          { id: 'demo-t1-c2', by: '데이몬', ver: 1, text: '2컷 표정이 살짝 무서워 보여요. 눈썹만 내려 주면 좋겠어요.', at: '2026-12-22T14:30:00+09:00' },
+          { id: 'demo-t1-c3', by: '일마', ver: 1, text: '마무리 대사가 길어서 한 번에 안 읽혀요. 짧게 딱 떨어지게!', at: '2026-12-22T18:12:00+09:00' },
           { id: 'demo-t1-c4', by: '일마', ver: 2, text: 'v2 표정 좋아졌어요! 마무리 대사도 깔끔해요. 이대로 올리면 될 것 같아요.', at: '2026-12-24T18:05:00+09:00' }
         ]
       },
@@ -2422,16 +2349,16 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
         id: 'demo-t3',
         title: '블로그 글 — 회비 장부 앱 소개 초안',
         category: '블로그',
-        assignee: '미르',
+        assignee: '일마',
         description: '네이버 블로그에 올릴 회비 장부 앱 소개 글 초안입니다. 도입부와 기능 세 가지를 정리했어요.',
         link: 'https://example.com/blog/dues-app-draft',
         status: '검토중',
-        createdBy: '미르',
+        createdBy: '일마',
         createdAt: '2026-12-26T09:40:00+09:00',
         updatedAt: '2026-12-28T10:05:00+09:00',
         approvedBy: '', approvedAt: '', prevStatus: '',
         versions: [
-          { id: 'demo-t3-v1', no: 1, note: '초안. 제목 두 안 중 1안으로 작성.', link: '', by: '미르', at: '2026-12-26T09:40:00+09:00' }
+          { id: 'demo-t3-v1', no: 1, note: '초안. 제목 두 안 중 1안으로 작성.', link: '', by: '일마', at: '2026-12-26T09:40:00+09:00' }
         ],
         comments: [
           { id: 'demo-t3-c1', by: '민기', ver: 1, text: '제목이 조금 길어요. "카톡방 회비 정산, 이제 앱으로"는 어때요?', at: '2026-12-27T08:50:00+09:00' },
@@ -2505,7 +2432,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       { id: 'demo-ch1', author: '민기', text: '다음 주 만화 주제 뭐가 좋을까요? 회사에서 웃긴 일 있으면 알려 주세요 ㅋㅋ', link: '', kind: 'agenda', replyTo: '', createdAt: '2026-12-28T14:05:00+09:00', updatedAt: '2026-12-28T14:05:00+09:00', deleted: '' },
       { id: 'demo-ch2', author: '몽실이', text: '‘연차 던전 2화 — 연차가 쌓이면 생기는 일’ 어떠세요? 10컷으로 딱 좋아요. 1화처럼 마무리 대사는 짧게 넣을게요.', link: 'https://example.com/muse/comic/ep1-cut01.png', kind: 'msg', replyTo: 'demo-ch1', createdAt: '2026-12-28T14:12:00+09:00', updatedAt: '2026-12-28T14:12:00+09:00', deleted: '' },
       { id: 'demo-ch3', author: '일마', text: '저는 ‘월요일 아침 회의’ 편에 한 표요. 1컷 훅만 짧게 가면 읽는 사람이 바로 웃을 것 같아요.', link: '', kind: 'msg', replyTo: 'demo-ch1', createdAt: '2026-12-28T14:20:00+09:00', updatedAt: '2026-12-28T14:20:00+09:00', deleted: '' },
-      { id: 'demo-ch4', author: '미르', text: '연차 던전 2화 좋아요! 대신 마무리 대사를 한 줄로 줄이면 더 깔끔해요. 블로그에도 연계하기 좋겠어요.', link: '', kind: 'msg', replyTo: 'demo-ch2', createdAt: '2026-12-28T14:31:00+09:00', updatedAt: '2026-12-28T14:31:00+09:00', deleted: '' },
+      { id: 'demo-ch4', author: '일마', text: '연차 던전 2화 좋아요! 대신 마무리 대사를 한 줄로 줄이면 더 깔끔해요. 블로그에도 연계하기 좋겠어요.', link: '', kind: 'msg', replyTo: 'demo-ch2', createdAt: '2026-12-28T14:31:00+09:00', updatedAt: '2026-12-28T14:31:00+09:00', deleted: '' },
       { id: 'demo-ch5', author: '데이몬', text: '회의 편에 동의해요. 캐릭터 표정 차이를 크게 두면 훨씬 웃겨요. 제가 참고 그림 한 장 붙여 둘게요.', link: 'https://example.com/deimon/emoticon-set-1.png', kind: 'msg', replyTo: 'demo-ch3', createdAt: '2026-12-28T14:44:00+09:00', updatedAt: '2026-12-28T14:44:00+09:00', deleted: '' },
       { id: 'demo-ch6', author: '몽실이', text: '@전체 그럼 두 안 모두 러프로 잡아서 내일 작업 보드에 올릴게요. 의견 더 있으면 여기에 답글로 달아 주세요!', link: 'https://example.com/muse/weekly-comic-ep1-v2', kind: 'msg', replyTo: '', createdAt: '2026-12-28T15:02:00+09:00', updatedAt: '2026-12-28T15:02:00+09:00', deleted: '' }
     ];
@@ -2689,14 +2616,14 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
   /* =========================================================
      v1.6 접속(출석) 현황 — 서버 list 의 checkins + 없으면 최근 활동으로 대신
      ========================================================= */
-  var CHECKIN_AI = ['일마', '몽실이', '미르', '데이몬'];
+  var CHECKIN_AI = ['일마', '몽실이', '데이몬'];
   var CHECKIN_ACTION_LABEL = {
     list: '목록 확인', getAll: '목록 확인', ping: '연결 확인', checkin: '출석 체크',
     createTask: '새 작업 등록', updateTask: '작업 수정', deleteTask: '작업 삭제',
     addVersion: '새 버전 올림', editVersion: '버전 수정', deleteVersion: '버전 삭제',
     addComment: '의견 남김', editComment: '의견 수정', deleteComment: '의견 삭제',
     setStatus: '상태 변경', approve: '최종승인', addChat: '대화방 글', updateChat: '대화 수정',
-    deleteChat: '대화 삭제', uploadImage: '사진 올리기', sendMail: '메일로 보내기'
+    deleteChat: '대화 삭제', uploadImage: '사진 올리기'
   };
   function normalizeCheckin(c) {
     var o = Object.assign({ name: '', lastSeenAt: '', lastAction: '', note: '', count: 0 }, c || {});
@@ -2709,7 +2636,6 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       { name: '민기', lastSeenAt: isoFromMs_(now - 8 * 60000), lastAction: 'list', note: '', count: 42 },
       { name: '일마', lastSeenAt: isoFromMs_(now - 14 * 60000), lastAction: 'addComment', note: '', count: 37 },
       { name: '몽실이', lastSeenAt: isoFromMs_(now - 38 * 60000), lastAction: 'addVersion', note: '', count: 21 },
-      { name: '미르', lastSeenAt: isoFromMs_(now - 115 * 60000), lastAction: 'list', note: '', count: 16 },
       { name: '데이몬', lastSeenAt: isoFromMs_(now - 320 * 60000), lastAction: 'list', note: '', count: 9 }
     ];
   }
@@ -3436,10 +3362,6 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       var ln = $('#lightboxNav'); if (ln) ln.hidden = true;
       var ld = $('#lightboxDirect'); if (ld) { ld.setAttribute('href', '#'); ld.hidden = true; }
     }
-    if (id === 'mailOverlay') {
-      state.mailTaskId = null;
-      var me = $('#mailErr'); if (me) { me.hidden = true; me.textContent = ''; }
-    }
     if (id === 'videoOverlay') {
       /* v2.3: iframe 을 통째로 지우면 재생이 멈추고, iframe 이 남긴 브라우저 방문 기록도 함께 사라진다
          (남아 있으면 뒤로가기·닫기 때 history.go(-1) 이 iframe 기록으로 가 버린다) */
@@ -4146,7 +4068,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
   function updateChatComposerUI() {
     var who = $('#chatWho');
     if (who) who.innerHTML = memberBadge(state.cfg.name || '') + '<span class="muted">· 내 이름은 [설정]에서 바뀌어요 · Ctrl+Enter로도 보내요</span>';
-    /* v2.1: 받는이 1탭 칩 — 모두(@전체) · 일마 · 몽실이 · 미르 · 데이몬 (누르면 @멘션 넣고 빼기) */
+    /* v2.1: 받는이 1탭 칩 — 모두(@전체) · 일마 · 몽실이 · 데이몬 (누르면 @멘션 넣고 빼기) */
     var ment = $('#chatMentions');
     if (ment) {
       var draft = $('#chatText') ? String($('#chatText').value || '') : String(state.chatDraft || '');
@@ -4261,10 +4183,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     var hiddenComments = comments.filter(function (c) { return !pendingHidden('comment', t.id, c.id); });
     var visibleVers = vers.filter(function (x) { return !pendingHidden('version', t.id, x.id); });
     var mainLinksAll = parseLinks(t.link);
-    /* v1.8: [📧 미르 메일로 보내기]는 한 곳에만 — 최신 버전이 따로 사진을 가지고 있으면 그 버전 갤러리에,
-       아니면(사진이 대표 링크 하나뿐이면) 대표 갤러리에 둔다. 서버도 latest 버전 → 없으면 대표 링크 순으로 읽는다. */
     var lvLinksAll = v ? parseLinks(v.link) : [];
-    var lvOwn = !!(v && driveLinkCount(lvLinksAll) > 0 && !(mainLinksAll.length && linksKey(lvLinksAll) === linksKey(mainLinksAll)) && mailAttachIds(t).length);
     /* v2.3: Google Drive 영상 · 파일 바로 보기 박스 — 카드 맨 위(설명 아래 · 갤러리 위) */
     var vidItems = driveVideoItems_(t);
     var vidBox = vidItems.length ? driveVideoBoxHtml_(vidItems) : '';
@@ -4276,7 +4195,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     }
     var mainLinks = galleryLinks_(mainLinksAll);
     var lvLinks = galleryLinks_(lvLinksAll);
-    var mainDirectBtn = directCopyBtnHtml(mainLinks, 'main', '', false) + (lvOwn ? '' : mailBtnHtml(t, false));
+    var mainDirectBtn = directCopyBtnHtml(mainLinks, 'main', '', false);
     var href = mainLinks.length === 1 ? mainLinks[0] : '';
     var mainGallery = mainLinks.length ? mediaBlockHtml(mainLinks, { title: t.title, category: t.category, gid: t.id + ':main', compact: false, directBtn: mainDirectBtn }) : '';
 
@@ -4335,7 +4254,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
       var vlinks = galleryLinks_(parseLinks(x.link));
       var vlink = vlinks.length === 1 ? vlinks[0] : '';
       var sameAsMain = vlinks.length > 0 && linksKey(vlinks) === linksKey(mainLinks);
-      var vDirectBtn = directCopyBtnHtml(vlinks, 'ver', x.id, true) + (lvOwn && v && x.id === v.id ? mailBtnHtml(t, true) : '');
+      var vDirectBtn = directCopyBtnHtml(vlinks, 'ver', x.id, true);
       var vprev = (vlinks.length && !sameAsMain) ? mediaBlockHtml(vlinks, { title: t.title + ' v' + x.no, category: t.category, gid: t.id + ':v:' + x.id, compact: true, directBtn: vDirectBtn }) : '';
       return '<li class="ver-item' + (isLatest ? ' latest' : '') + '" data-vid="' + esc(x.id) + '">' +
         '<div class="ver-badge">v' + esc(String(x.no)) + '</div>' +
@@ -4633,7 +4552,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     { id: 'hook', label: '첫 1초 훅·핵심 숫자 강조' },
     { id: 'sub', label: '자막 2줄 이내·얼굴 가림 금지' }
   ];
-  var WZ_OWNER_POOL = ['일마', '몽실이', '미르', '데이몬'];
+  var WZ_OWNER_POOL = ['일마', '몽실이', '데이몬'];
   var WZ_STEP_LABELS = ['1', '2', '3', '4', '완료'];
   var WZ_LEN_WARN = '짧은 주제는 30~45초가 이탈이 훨씬 적어요!';
 
@@ -4694,7 +4613,7 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     var topic = String(w.topic || '');
     var low = topic.toLowerCase();
     var owners;
-    if (w.sub === '블로그 10컷 만화' || w.type === '만화' || w.platforms.indexOf('blog-10') >= 0) owners = ['몽실이', '미르'];
+    if (w.sub === '블로그 10컷 만화' || w.type === '만화' || w.platforms.indexOf('blog-10') >= 0) owners = ['몽실이'];
     else if (w.sub === '게임 하이라이트' || w.type === '게임' || /3d|모나카|게임/.test(low)) owners = ['데이몬'];
     else owners = ['몽실이'];
     var cat = '쇼츠/영상';
@@ -5549,84 +5468,13 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     var text = links.join('\n');
     copyToClipboard(text).then(function (ok) {
       if (ok) {
-        showToast('사진 바로열기 주소 ' + links.length + '개를 복사했어요 (미르에 바로 붙여넣기 가능)', 2800);
+        showToast('사진 바로열기 주소 ' + links.length + '개를 복사했어요', 2800);
       } else {
         showDialog({ kind: 'alert', title: '복사하지 못했어요', message: '아래 내용을 길게 눌러 직접 복사해 주세요.\n\n' + text, okText: '알았어요' });
       }
     });
   }
 
-  /* =========================================================
-     v1.8 미르 메일로 보내기 — 확인 팝업 → sendMail → 토스트
-     ========================================================= */
-  function mailDefaultTo() {
-    return isEmailAddr(state.cfg.mailTo) ? String(state.cfg.mailTo).trim() : DEFAULT_MAIL_TO;
-  }
-  function mailModalBusy(busy) {
-    state.mailInFlight = !!busy;
-    var btn = $('#mailSend');
-    if (!btn) return;
-    btn.disabled = !!busy;
-    btn.classList.toggle('is-busy', !!busy);
-    btn.textContent = busy ? '보내는 중…' : '보내기';
-  }
-  function openMailModal() {
-    var t = findTask(state.detailId); if (!t) return;
-    if (!isServer()) {
-      /* 체험 모드 — 거짓 성공 없이 안내만 */
-      showDialog({
-        kind: 'alert', title: '체험 모드예요', icon: 'info',
-        message: MAIL_DEMO_MSG + '.\n[⚙ 설정 → 서버 연결]에서 구글 시트 주소와 내 키를 넣으면 메일로 사진을 보낼 수 있어요.',
-        okText: '알았어요'
-      });
-      return;
-    }
-    var ids = mailAttachIds(t);
-    if (!ids.length) { showToast('메일로 보낼 사진이 없어요', 2000); return; }
-    if (state.mailInFlight) return;   /* 보내는 중 — 중복 열기 금지 */
-    state.mailTaskId = t.id;
-    $('#mailMsg').textContent = '‘' + t.title + '’\n사진 ' + ids.length + '장을 메일 첨부파일로 보내요.';
-    $('#mailTo').value = mailDefaultTo();
-    $('#mailErr').hidden = true; $('#mailErr').textContent = '';
-    mailModalBusy(false);
-    openOverlay('mailOverlay');
-    setTimeout(function () { try { var inp = $('#mailTo'); inp.focus(); if (inp.select) inp.select(); } catch (e) {} }, 40);
-  }
-  function sendMailAction() {
-    if (state.mailInFlight) return;   /* 연타·더블탭 방지 — 보내는 중이면 두 번 보내지 않는다 */
-    var t = findTask(state.mailTaskId || state.detailId);
-    if (!t) return;
-    if (!isServer()) { showToast(MAIL_DEMO_MSG, 2400); return; }
-    var inp = $('#mailTo'), errEl = $('#mailErr');
-    var to = String(inp ? inp.value : '').trim();
-    if (!isEmailAddr(to)) {
-      if (errEl) { errEl.textContent = '메일 주소 형식을 확인해 주세요. (예: ' + DEFAULT_MAIL_TO + ')'; errEl.hidden = false; }
-      if (inp) inp.focus();
-      return;
-    }
-    if (errEl) { errEl.textContent = ''; errEl.hidden = true; }
-    mailModalBusy(true);
-    api('sendMail', { id: t.id, to: to }).then(function (r) {
-      mailModalBusy(false);
-      var sent = Number(r.sentCount) || 0;
-      var parts = Number(r.partCount) || 1;
-      var skipped = (r.skipped && r.skipped.length) ? r.skipped.length : (Number(r.skippedCount) || 0);
-      if (state.cfg.mailTo !== to) { state.cfg.mailTo = to; saveCfg(); }
-      state.mailLast = { taskId: t.id, to: to, sent: sent, parts: parts, skipped: skipped, at: Date.now() };
-      closeOverlay('mailOverlay');
-      var msg = '메일로 ' + sent + '장 보냈어요 (' + to + ')';
-      if (parts > 1) msg += ' · ' + parts + '통으로 나눠 보냄';
-      if (skipped > 0) msg += ' · ' + skipped + '건 건너뜀';
-      showToast(msg, 3600);
-    }).catch(function (err) {
-      mailModalBusy(false);
-      var m = netErrMsg(err);
-      /* 서버(Code.gs)가 아직 v1.8 로 안 바뀐 경우를 알아보기 쉽게 */
-      if (/알 수 없는 요청/.test(m)) m = '서버(Code.gs)가 아직 이 기능(v1.8)을 모르는 버전이에요. 새 Code.gs 를 붙여넣고 다시 배포한 뒤 시도해 주세요.';
-      var e2 = $('#mailErr'); if (e2) { e2.textContent = m; e2.hidden = false; }
-      showToast('메일을 보내지 못했어요: ' + m, 3200);
-    });
-  }
 
   /* =========================================================
      대화방 동작 (v1.3) — 보내기 · 답글 · 멘션 · 수정 · 삭제 · 작업으로 등록 · 복사
@@ -6237,7 +6085,6 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     $('#setKey').type = 'password';
     $('#btnShowKey').textContent = '보기';
     $('#setUrl').value = state.cfg.url || '';
-    $('#setMailTo').value = mailDefaultTo();
     $('#testResult').textContent = ''; $('#testResult').className = 'set-test';
     $('#setErr').hidden = true; $('#setErr').textContent = '';
     updateSettingsUI();
@@ -6262,16 +6109,14 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     var url = $('#setUrl').value.trim();
     var name = $('#setName').value;
     var key = $('#setKey').value.trim();
-    var mailTo = String($('#setMailTo').value || '').trim();
     var errEl = $('#setErr');
     function fail(m) { errEl.textContent = m; errEl.hidden = false; }
     if (mode === 'server') {
       if (!URL_RE.test(url)) { fail('서버 주소는 https://script.google.com/macros/s/…/exec 형식이어야 해요.'); return; }
       if (!key) { fail('내 키를 넣어 주세요. (민기님은 승인 키)'); return; }
     }
-    if (!isEmailAddr(mailTo)) { fail('미르 메일 주소 형식을 확인해 주세요. (예: ' + DEFAULT_MAIL_TO + ')'); return; }
     errEl.hidden = true;
-    state.cfg = { mode: mode, url: url, name: MEMBERS.indexOf(name) >= 0 ? name : '민기', key: key, mailTo: mailTo };
+    state.cfg = { mode: mode, url: url, name: MEMBERS.indexOf(name) >= 0 ? name : '민기', key: key };
     state.boardTab = 'ongoing'; state.filterStatus = '전체';
     state.excludedCounts = {}; state.extraCats = {}; state.lazyLoadingCat = '';   /* v1.7: 새 연결에는 목록 캐시 필터를 초기화 */
     saveCfg();
@@ -6301,12 +6146,6 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
   $('#setName').addEventListener('change', updateSettingsUI);
   $('#btnTest').addEventListener('click', testConnection);
   $('#btnSaveSettings').addEventListener('click', saveSettings);
-  /* v1.8: 미르 메일로 보내기 팝업 */
-  $('#mailSend').addEventListener('click', sendMailAction);
-  $('#mailCancel').addEventListener('click', function () { if (state.mailInFlight) return; closeOverlay('mailOverlay'); });
-  $('#mailTo').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); sendMailAction(); }
-  });
   $('#btnResetDemo').addEventListener('click', function () {
     showDialog({ kind: 'confirm', title: '예시 데이터로 되돌릴까요?', message: '체험 모드에서 바꾼 내용이 모두 사라지고 처음 예시 6개로 돌아가요.', okText: '되돌리기', danger: true, icon: 'refresh' }).then(function (yes) {
       if (!yes) return;
@@ -6339,7 +6178,6 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     if (act === 'open-lightbox') { openLightbox(actEl); return; }
     if (act === 'play-drive') { openVideoModal(actEl.getAttribute('data-fid'), actEl.getAttribute('data-label') || '', actEl.getAttribute('data-url') || ''); return; }
     if (act === 'copy-direct') { copyDirectAction(actEl); return; }
-    if (act === 'mail-task') { openMailModal(); return; }
     if (!t) return;
     if (act === 'edit-task') { openTaskForm('edit', t); return; }
     if (act === 'del-task') { askDeleteTask(t.id); return; }
@@ -6589,7 +6427,6 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     $('#icLink').innerHTML = ic('link', 14);
     $('#icSend').innerHTML = ic('send', 14);
     $('#chatEmptyIcon').innerHTML = ic('message', 24);
-    var mIcon = $('#mailIcon'); if (mIcon) mIcon.innerHTML = ic('send', 20);
   }
 
   function startPolling() {
@@ -6656,8 +6493,6 @@ button,.btn,.icon-btn,.tab,.chip,.btab,.vtab,.sbtn,.mini-btn,.mini-ic,.task-card
     ackChat: function (cid) { return ackChatAction(cid); },
     toggleRecipient: function (name) { return toggleRecipientMention(name); },
     photo: function () { return { busy: !!state.photoBusy }; },
-    mail: function () { return { inFlight: !!state.mailInFlight, to: String(state.cfg.mailTo || ''), last: state.mailLast ? Object.assign({}, state.mailLast) : null }; },
-    mailAttachIds: function (id) { var t = findTask(id || state.detailId); return t ? mailAttachIds(t) : []; },
     preparePhoto: preparePhoto,
     appendPhotoLinks: appendPhotoLinks,
     buildChatCopyText: buildChatCopyText,
